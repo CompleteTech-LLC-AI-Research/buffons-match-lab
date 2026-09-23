@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A reproducible laboratory for Buffon's needle: wooden matches, rigorous Monte Carlo statistics, and transparent astronomical-scale aggregation.">
+<meta name="theme-color" content="#14241e"><title>Buffon's Match Lab — Chance at every scale</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231c3028'/%3E%3Cpath d='M19 49 43 15' stroke='%23d3b47e' stroke-width='6'/%3E%3Ccircle cx='43' cy='15' r='6' fill='%23c4704c'/%3E%3C/svg%3E">
+<script src="./src/ui/theme.js"></script>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","@dimforge/rapier3d-compat":"./node_modules/@dimforge/rapier3d-compat/rapier.es.js"}}</script>
+<script type="module" src="./src/main.js"></script>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#" aria-label="Buffon's Match Lab home"><span class="brand-icon" aria-hidden="true"><i></i><b></b></span><span>BUFFON’S <strong>MATCH LAB</strong><small>AN EXPERIMENT IN CHANCE</small></span></a>
+ <nav aria-label="Laboratory utilities"><select id="themeSelect" class="outline-btn" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system" selected>System</option></select><button id="helpBtn" class="text-btn">The mathematics <span>↗</span></button><button id="manualBtn" class="text-btn">Manual experiment</button><button id="exportBtn" class="outline-btn">Export run <span>↓</span></button></nav>
+</header>
+<div class="app-shell">
+<aside class="sidebar" aria-label="Experiment controls">
+ <div class="section-kicker">01 / CONFIGURE</div>
+ <h2>Your experiment.</h2><p class="muted intro">From a single match to a very<br>questionable number of truckloads.</p>
+ <form id="controls" novalidate>
+ <fieldset class="mode-switch"><legend>Experiment mode</legend><label><input type="radio" name="mode" value="ideal" checked><span>Ideal</span></label><label><input type="radio" name="mode" value="physics"><span>Physical</span></label><label><input type="radio" name="mode" value="hybrid"><span title="Explicit-to-aggregate statistical switching; does not extrapolate physical outcomes">Hybrid</span></label></fieldset>
+ <label class="field">HOW MANY MATCHES?<select id="preset" name="preset"></select></label>
+ <label class="field"><span>Exact quantity <small>integers or scientific notation</small></span><input id="quantity" name="quantity" type="text" inputmode="decimal" value="163" autocomplete="off"></label>
+ <div id="scaleContext" class="scale-context">163 individual matches</div>
+ <div class="divider"></div>
+ <div class="field-row"><label class="field">MATCH LENGTH <span class="unit-input"><input name="lengthMm" type="number" min="1" max="500" step="0.1" value="45"><i>mm</i></span></label><label class="field">LINE SPACING <span class="unit-input"><input name="spacingMm" type="number" min="0.1" max="5000" step="0.1" value="90"><i>mm</i></span></label></div>
+ <div class="formula-mini"><span id="ratioLabel">D = 2 × L</span><strong id="probabilityLabel">P(cross) = 1 / π</strong></div>
+ <label class="field">COMPUTATION<select name="backend"><option value="auto">Automatic, scale-aware</option><option value="explicit">Explicit geometric Monte Carlo</option><option value="aggregate">Model-based aggregate draw</option></select></label>
+ <label class="field"><span>REPRODUCIBLE SEED <button id="newSeedBtn" type="button" class="inline-btn" title="Generate a new seed">↻ New</button></span><input name="seed" id="seed" value="match-lab-163" maxlength="256" spellcheck="false"></label>
+ <details><summary>Packaging assumptions <span>+</span></summary><p class="muted">Editable scenario values, not universal capacities.</p><div class="field-row"><label class="field">MATCHES / BOX<input name="matchesPerBox" value="40" inputmode="numeric"></label><label class="field">BOXES / CASE<input name="boxesPerCase" value="100" inputmode="numeric"></label></div><div class="field-row"><label class="field">CASES / PALLET<input name="casesPerPallet" value="100" inputmode="numeric"></label><label class="field">PALLETS / TRUCK<input name="palletsPerTruck" value="20" inputmode="numeric"></label></div></details>
+ <details id="physicsDetails"><summary>Physical match & throw <span>+</span></summary>
+ <div id="physicsAvailability" class="note">Checking the installed physics engine…</div>
+ <label class="field">RELEASE PATTERN<select name="throwPattern"><option value="scatter">Scatter — nonoverlapping batch</option><option value="gentle">Gentle drop</option><option value="handful">Handful toss</option><option value="pour">Pour</option><option value="rain">Rain</option></select></label>
+ <label class="check"><input type="checkbox" name="independent">Drop, measure, remove one at a time</label>
+ <div class="field-row"><label class="field">HEIGHT (mm)<input name="dropHeightMm" type="number" value="160"></label><label class="field">GRAVITY (m/s²)<input name="gravity" type="number" step="0.001" value="9.80665"></label></div>
+ <div class="field-row"><label class="field">FRICTION<input name="friction" type="number" min="0" max="2" step="0.05" value="0.55"></label><label class="field">RESTITUTION<input name="restitution" type="number" min="0" max="1" step="0.01" value="0.22"></label></div>
+ <div class="field-row"><label class="field">SHAFT WIDTH (mm)<input name="shaftWidthMm" type="number" step="0.1" value="2"></label><label class="field">HEAD RADIUS (mm)<input name="headRadiusMm" type="number" step="0.05" value="1.65"></label></div>
+ <div class="field-row"><label class="field">WOOD (kg/m³)<input name="density" type="number" value="550"></label><label class="field">HEAD (kg/m³)<input name="headDensity" type="number" value="1500"></label></div>
+ <div class="field-row"><label class="field">SPIN (rad/s)<input name="angularSpeed" type="number" value="8"></label><label class="field">LATERAL (m/s)<input name="lateralSpeed" type="number" value="0.12" step="0.01"></label></div>
+ <div class="field-row"><label class="field">WIND X (m/s)<input name="windX" type="number" value="0" step="0.1"></label><label class="field">WIND Z (m/s)<input name="windZ" type="number" value="0" step="0.1"></label></div>
+ <div class="field-row"><label class="field">DAMPING (s⁻¹)<input name="drag" type="number" value="0.08" step="0.01"></label><label class="field">TILT (degrees)<input name="tiltDeg" type="number" value="0" step="1"></label></div>
+ <p class="muted">Advanced values, including angular damping, vertical speed, fixed timestep and settling thresholds, are editable in the configuration JSON.</p>
+ </details>
+ <details><summary>Geometry, edges & statistics <span>+</span></summary>
+ <label class="field">CROSSING RULE<select name="crossing"><option value="centerline">Mathematical centerline</option><option value="physical">Physical shape / ideal line plane</option><option value="visual">Top-down projection / painted stripe</option></select></label>
+ <label class="field">BOARD BOUNDARY<select name="boundary"><option value="infinite">Infinite mathematical plane</option><option value="finite">Finite physical board</option></select></label>
+ <label class="field">OUT-OF-BOUNDS POLICY<select name="edgePolicy"><option value="discard">Discard from statistical denominator</option><option value="failed">Count as failed throw</option><option value="keep">Keep and evaluate</option><option value="retry">Retry (ideal mode only)</option></select></label>
+ <div class="field-row"><label class="field">BOARD W (mm)<input name="boardWidthMm" type="number" value="900"></label><label class="field">BOARD D (mm)<input name="boardDepthMm" type="number" value="620"></label></div>
+ <label class="field">STRIPE WIDTH (mm)<input name="lineWidthMm" type="number" step="0.1" value="0.7"></label>
+ <label class="field">UNCERTAINTY INTERVAL<select name="interval"><option value="wilson">Wilson 95% (default)</option><option value="clopper-pearson">Clopper–Pearson (N ≤ 1e6)</option><option value="normal">Normal 95% (advanced)</option></select></label>
+ <label class="check"><input name="challenge" type="checkbox">Anytime-valid confidence challenge</label>
+ <label class="field">TARGET HALF-WIDTH<input name="targetError" type="number" min="0.000001" max="1" step="0.001" value="0.01"></label><p id="targetProjection" class="muted"></p>
+ </details>
+ <details><summary>Performance & display <span>+</span></summary>
+ <label class="field">EXPLICIT / AGGREGATE THRESHOLD<input name="explicitLimit" value="10000000"></label>
+ <label class="field">RECORDED / DISPLAY SAMPLE CAP<input name="renderLimit" type="number" min="1" max="50000" value="1800"></label>
+ <label class="field">CPU BATCH SIZE<input name="batchSize" type="number" min="100" max="1000000" value="50000"></label>
+ <label class="field">BOARD MATERIAL<select name="surface"><option value="paper">Kraft paper</option><option value="cardboard">Cardboard</option><option value="wood">Wood</option><option value="lab">Laboratory board</option></select></label>
+ <label class="check"><input type="checkbox" name="reducedMotion">Reduced motion</label>
+ <button id="benchmarkBtn" type="button" class="outline-btn full">Benchmark explicit CPU</button><p id="benchmarkOutput" class="muted">One CPU worker. GPU simulation and CPU/GPU utilization telemetry are not implemented.</p>
+ </details>
+ <button type="submit" id="runBtn" class="throw-btn"><span>THROW THEM ALL</span><b aria-hidden="true">↗</b></button>
+ <div id="formError" role="alert" class="form-error" hidden></div>
+ </form>
+ <div class="config-actions"><button id="saveConfigBtn">Save configuration</button><button id="loadConfigBtn">Load</button><button id="shareBtn">Share</button></div>
+ <p class="sidebar-foot">All computation runs locally.<br>No account. No remote simulation service.</p>
+</aside>
+<main>
+ <section class="hero-heading"><div><div class="section-kicker">02 / OBSERVE</div><h1>Chance, at every scale.</h1><p>A wooden match. A few parallel lines. An unlikely way to meet π.</p></div><div class="live-chip"><span></span><b id="runStatus">READY</b></div></section>
+ <section class="scene-card" aria-label="Experiment visualization">
+  <div class="scene-toolbar"><div class="scene-title"><span id="modeLabel">IDEAL BUFFON EXPERIMENT</span><small id="rendererLabel">Initializing visualization…</small></div><div class="scene-actions"><select id="camera" aria-label="Camera"><option value="tabletop">Tabletop ↘</option><option value="top">Top-down ↓</option><option value="macro">Macro ⊕</option><option value="free">Free camera ↔</option></select><select id="quality" aria-label="Rendering quality"><option value="performance">Performance</option><option value="balanced">Balanced</option><option value="high" selected>High quality</option><option value="ultra">Ultra</option><option value="cinematic">Cinematic*</option></select><button id="captureBtn" title="Export board PNG" aria-label="Export board PNG">▣</button></div></div>
+  <div id="boardHost"></div>
+  <div class="scene-footer"><span id="renderedLabel">0 MATCHES DISPLAYED</span><span id="representationLabel">Actual geometric trials will appear here</span><span id="drawStats"></span></div>
+ </section>
+ <div class="playback"><div><button id="pauseBtn" class="outline-btn" disabled>Ⅱ Pause</button><button id="cancelBtn" class="text-btn" disabled>Cancel</button><button id="replayBtn" class="text-btn" disabled>↻ Replay seed</button><select id="speed" aria-label="Physical simulation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1× physical time</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></div><div><label class="check compact"><input id="highlight" type="checkbox">Mark crossings ×</label><select id="overlay" aria-label="Analytical overlay"><option value="none">No overlay</option><option value="centers">Center density*</option><option value="parameter">Parameter space*</option></select></div></div>
+ <div class="progress-track"><div id="progressBar"></div></div>
+ <section class="metrics" aria-label="Live experimental results" aria-live="polite">
+  <article><span>TRIALS INCLUDED</span><strong id="trialsValue">—</strong><small id="trialsNote">Waiting for your first throw</small></article>
+  <article><span>CROSSINGS</span><strong id="crossingsValue">—</strong><small id="crossingRate">C / N</small></article>
+  <article class="pi-metric"><span>ESTIMATED π <em id="piQualifier"></em></span><strong id="piValue">—</strong><small>Reference <span>3.141592653589793…</span></small></article>
+  <article><span>95% INTERVAL</span><strong id="intervalValue" class="interval-value">—</strong><small id="intervalNote">Wilson · fixed sample</small></article>
+ </section>
+ <section class="detail-metrics"><div>ABSOLUTE ERROR <b id="errorValue">—</b></div><div>STANDARD ERROR <b id="seValue">—</b></div><div>COMPUTE TIME <b id="timeValue">—</b></div><div id="rateTitle">TRIALS / SECOND <b id="rateValue">—</b></div></section>
+ <section id="methodNotice" class="method-notice"><span>↗</span><p><strong>Honest by design.</strong> Geometric trials, physical drops, and model-based aggregate draws are always labeled separately.</p></section>
+ <section class="analytics-card">
+  <header><div><div class="section-kicker">03 / UNDERSTAND</div><h2>Watch randomness find its rhythm.</h2></div><label class="check"><input id="logX" type="checkbox" checked>Log trial axis</label></header>
+  <div class="tabs" role="tablist" aria-label="Analytics"><button class="active" role="tab" aria-selected="true" data-chart="convergence">Convergence</button><button role="tab" aria-selected="false" data-chart="error">Error scaling</button><button role="tab" aria-selected="false" data-chart="orientation">Orientation</button><button role="tab" aria-selected="false" data-chart="position">Line-relative position</button><button role="tab" aria-selected="false" data-chart="parameter">Parameter space</button></div>
+  <div id="chartHost" class="chart-host"><p class="empty-state">Every point will come from an actual computed checkpoint.</p></div>
+  <footer class="chart-legend"><span><i class="legend-line"></i>Current experiment</span><span><i class="legend-dash"></i>Reference / theory</span><span id="chartExplanation">More trials reduce uncertainty, not necessarily the error at every step.</span></footer>
+ </section>
+ <section class="research-grid">
+  <article class="research-card"><div class="section-kicker">REPEAT & COMPARE</div><h3>One lucky run isn’t evidence.</h3><p>Repeat independent seeded experiments and inspect the spread of estimates.</p><div class="inline-controls"><input id="repetitions" type="number" min="1" max="1000" value="100" aria-label="Number of repeated experiments"><span>runs at the current settings</span><button id="studyBtn" class="outline-btn">Run study →</button></div><div id="studyStatus" class="muted"></div><div id="studyOutput"></div></article>
+  <article class="research-card"><div class="section-kicker">MODEL HEALTH</div><h3>Inspect the assumptions.</h3><dl id="diagnostics"><div><dt>Orientation distribution</dt><dd>—</dd></div><div><dt>Position distribution</dt><dd>—</dd></div><div><dt>Edges rejected</dt><dd>—</dd></div><div><dt>Settled / unresolved</dt><dd>—</dd></div></dl><p class="muted">Marginal histograms do not prove independence. Physical, finite-board, and non-centerline intervals are descriptive only.</p></article>
+ </section>
+ <section class="history-card"><header><h3>Your laboratory notebook</h3><button id="clearHistoryBtn" class="text-btn">Clear comparisons</button></header><div id="historyTable"><p class="muted">Finished runs stay here for comparison during this session.</p></div></section>
+ <footer class="main-footer"><span>BUFFON’S MATCH LAB / v1.0.0</span><span>Reproducible mathematics. Explicit assumptions.</span><button id="scopeBtn" class="text-btn">Implementation & validation status ↗</button></footer>
+</main>
+</div>
+<dialog id="modal"><div class="modal-top"><h2 id="modalTitle"></h2><button id="closeModalBtn" aria-label="Close dialog">×</button></div><div id="modalBody"></div></dialog>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden></div>
+<noscript><p>This application needs JavaScript. Run <code>npm start</code> and open the local address shown.</p></noscript>
+</body></html>

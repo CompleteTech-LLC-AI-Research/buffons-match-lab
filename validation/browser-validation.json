@@ -1,0 +1,301 @@
+{
+  "harness": "standalone real app via set_content; local navigation blocked by managed policy",
+  "checks": [
+    {
+      "name": "real seeded startup completes without page errors",
+      "passed": true
+    },
+    {
+      "name": "startup is computed, not the manually entered 163/52 example",
+      "passed": true
+    },
+    {
+      "name": "one: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "one: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "box: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "box: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "demonstration: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "demonstration: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "thousand: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "thousand: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "million: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "million: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "truck: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "truck: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "billion: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "billion: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "trillion: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "trillion: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "all-hypothetical: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "all-hypothetical: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "extreme: browser count and estimate match headless engine",
+      "passed": true
+    },
+    {
+      "name": "extreme: truthful representation label",
+      "passed": true
+    },
+    {
+      "name": "camera, crossing highlighting and quality preserve counts",
+      "passed": true
+    },
+    {
+      "name": "error chart renders SVG",
+      "passed": true
+    },
+    {
+      "name": "orientation chart renders SVG",
+      "passed": true
+    },
+    {
+      "name": "position chart renders SVG",
+      "passed": true
+    },
+    {
+      "name": "parameter chart renders SVG",
+      "passed": true
+    },
+    {
+      "name": "convergence chart renders SVG",
+      "passed": true
+    },
+    {
+      "name": "manual calculator preserves 163/52",
+      "passed": true
+    },
+    {
+      "name": "manual zero-crossing outcome is undefined and unbounded",
+      "passed": true
+    },
+    {
+      "name": "replicated study computes all 30 runs",
+      "passed": true
+    },
+    {
+      "name": "actual run.json export produced nonempty bytes",
+      "passed": true
+    },
+    {
+      "name": "actual convergence.csv export produced nonempty bytes",
+      "passed": true
+    },
+    {
+      "name": "actual chart.svg export produced nonempty bytes",
+      "passed": true
+    },
+    {
+      "name": "actual report.html export produced nonempty bytes",
+      "passed": true
+    },
+    {
+      "name": "actual config.json export produced nonempty bytes",
+      "passed": true
+    },
+    {
+      "name": "actual board.png export produced nonempty bytes",
+      "passed": true
+    },
+    {
+      "name": "manifest preserves exact crossing count",
+      "passed": true
+    },
+    {
+      "name": "CSV has raw crossings and estimate values",
+      "passed": true
+    },
+    {
+      "name": "valid manifest is verified by browser SHA-256",
+      "passed": true
+    },
+    {
+      "name": "tampered manifest is rejected",
+      "passed": true
+    },
+    {
+      "name": "unavailable rigid-body engine fails closed",
+      "passed": true
+    },
+    {
+      "name": "pause leaves completed count stable",
+      "passed": true
+    },
+    {
+      "name": "resume completes all requested trials",
+      "passed": true
+    },
+    {
+      "name": "cancel produces an actual partial count",
+      "passed": true
+    },
+    {
+      "name": "mobile page does not overflow horizontally",
+      "passed": true
+    },
+    {
+      "name": "no uncaught JavaScript errors",
+      "passed": true
+    }
+  ],
+  "checksPassed": 47,
+  "pageErrors": [],
+  "captures": [
+    {
+      "scenario": "one",
+      "screenshot": "screenshots/one.png",
+      "id": "b148187b-80f0-4d47-9f98-9078146d5662",
+      "n": "1",
+      "crossings": "0",
+      "pi": null,
+      "backend": "explicit",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "box",
+      "screenshot": "screenshots/box.png",
+      "id": "978d116f-3b70-42b9-a234-144104905e2a",
+      "n": "40",
+      "crossings": "13",
+      "pi": "3.076923076923076923076923076923076923076923076923076923076923",
+      "backend": "explicit",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "demonstration",
+      "screenshot": "screenshots/demonstration.png",
+      "id": "2b2c81b3-2d1c-41e2-98f1-a134c0143f21",
+      "n": "163",
+      "crossings": "40",
+      "pi": "4.075",
+      "backend": "explicit",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "thousand",
+      "screenshot": "screenshots/thousand.png",
+      "id": "3a6d88f3-3b7b-408f-a129-5fec02d3a9f8",
+      "n": "1000",
+      "crossings": "306",
+      "pi": "3.267973856209150326797385620915032679738562091503267973856209",
+      "backend": "explicit",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "million",
+      "screenshot": "screenshots/million.png",
+      "id": "1d56db2c-4041-4b8b-afb2-cde33a3a7913",
+      "n": "1000000",
+      "crossings": "318140",
+      "pi": "3.14327025837681523857421261080027660778273715974099453070975",
+      "backend": "explicit",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "truck",
+      "screenshot": "screenshots/truck.png",
+      "id": "f2ffff6d-8a2b-45dc-a617-aa66bae99fd1",
+      "n": "8000000",
+      "crossings": "2545504",
+      "pi": "3.142796082818962374445296491382453140910405169270997020629313",
+      "backend": "explicit",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "billion",
+      "screenshot": "screenshots/billion.png",
+      "id": "18d911eb-c49e-471d-8758-d081e11eae11",
+      "n": "1000000000",
+      "crossings": "318297790",
+      "pi": "3.141712042675508365923621398690829741544859610869431421437139",
+      "backend": "aggregate",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "trillion",
+      "screenshot": "screenshots/trillion.png",
+      "id": "d9cc4791-8f5d-4f2b-970c-41390424c674",
+      "n": "1000000000000",
+      "crossings": "318309882144",
+      "pi": "3.14159269346092953577113935422512560571896386420220910249617",
+      "backend": "aggregate",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "all-hypothetical",
+      "screenshot": "screenshots/all-hypothetical.png",
+      "id": "a3262128-f495-470c-8895-59363e05317b",
+      "n": "1000000000000000000000000",
+      "crossings": "318309886183063290469595",
+      "pi": "3.141592653596972201854364436937801498836791592744307235062199",
+      "backend": "aggregate",
+      "renderer": "Canvas preview"
+    },
+    {
+      "scenario": "extreme",
+      "screenshot": "screenshots/extreme.png",
+      "id": "cdcff2b1-92cc-4a6c-a14a-8e12f915451a",
+      "n": "1000000000000000000000000000000000000000000000000",
+      "crossings": "318309886183790671537767244441432260423055865964",
+      "pi": "3.141592653589793238462646169504320985150679041305128187890733",
+      "backend": "aggregate",
+      "renderer": "Canvas preview"
+    }
+  ],
+  "limitations": [
+    "No real WebGL or Rapier dependency integration was exercised in the packaging environment.",
+    "Exports were read from the application-generated Blob; managed browser download policy was not changed."
+  ]
+}

@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A reproducible laboratory for Buffon's needle: wooden matches, rigorous Monte Carlo statistics, and transparent astronomical-scale aggregation.">
+<meta name="theme-color" content="#14241e"><title>Buffon's Match Lab — Chance at every scale</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231c3028'/%3E%3Cpath d='M19 49 43 15' stroke='%23d3b47e' stroke-width='6'/%3E%3Ccircle cx='43' cy='15' r='6' fill='%23c4704c'/%3E%3C/svg%3E">
+
+<script>(() => {
+ const key = 'buffon-theme-v1';
+ const system = window.matchMedia('(prefers-color-scheme: dark)');
+ let preference;
+ try { preference = localStorage.getItem(key); } catch {}
+ if (preference !== 'light' && preference !== 'dark') preference = 'system';
+ function apply() {
+  const dark = preference === 'system' ? system.matches : preference === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111c18' : '#f7f5ee');
+  const selector = document.getElementById('themeSelect');
+  if (selector) selector.value = preference;
+ }
+ apply();
+ system.addEventListener('change', apply);
+ document.addEventListener('DOMContentLoaded', () => {
+  apply();
+  document.getElementById('themeSelect').addEventListener('change', (event) => {
+   preference = event.target.value;
+   try { localStorage.setItem(key, preference); } catch {}
+   apply();
+  });
+ });
+})();
+</script><style>:root{--ink:#213d30;--muted:#7c8577;--paper:#f7f5ee;--surface:#fffef9;--line:#e4e5d9;--green:#244c38;--gold:#c9a464;--soft:#edf0e6;--warning:#916b31;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,select,input{outline-offset:3px}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #c48f48}a{color:inherit}button{border:0;color:inherit;background:none}input,select{color:var(--ink)}.topbar{height:96px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 38px;background:#fcfbf5}.brand{display:flex;gap:14px;align-items:center;text-decoration:none;font-size:18px;letter-spacing:1.2px;font-weight:400}.brand strong{font-weight:750}.brand small{display:block;font-size:8px;letter-spacing:2.35px;margin-top:7px;color:#7c816d}.brand-icon{width:42px;height:48px;position:relative}.brand-icon:before,.brand-icon:after{content:"";position:absolute;left:1px;right:1px;height:1px;background:#c9ccbd;transform:rotate(-18deg);top:15px}.brand-icon:after{top:34px}.brand-icon i{position:absolute;left:21px;top:7px;width:4px;height:36px;background:#b89359;transform:rotate(30deg);border-radius:2px}.brand-icon b{position:absolute;left:26px;top:5px;width:9px;height:10px;background:#8c462f;transform:rotate(30deg);border-radius:50%}.topbar nav{display:flex;gap:24px;align-items:center;font-size:12px}.text-btn{padding:8px 0;font-size:12px}.text-btn span{margin-left:6px}.outline-btn{border:1px solid #cdd3c3;border-radius:5px;padding:10px 14px;font-size:12px;font-weight:550;white-space:nowrap;background:#ffffff35}.outline-btn:hover:not(:disabled){background:#e8eddf}.full{width:100%}.app-shell{display:grid;grid-template-columns:304px minmax(0,1fr);max-width:1920px;margin:0 auto}.sidebar{border-right:1px solid var(--line);padding:32px 26px;min-width:0;background:#f4f3e9}.section-kicker{font-size:9px;letter-spacing:2.1px;color:#909982;font-weight:600}.sidebar h2{font-family:Georgia,serif;font-weight:400;font-size:27px;margin:13px 0 9px;letter-spacing:-.6px}.muted{font-size:11px;line-height:1.7;color:var(--muted)}.intro{font-size:12px;margin-bottom:26px}.mode-switch{padding:4px;margin:0 0 25px;display:flex;border:1px solid #dbdecd;border-radius:6px;background:#eceee3}.mode-switch legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.mode-switch label{flex:1}.mode-switch input{position:absolute;opacity:0;width:0}.mode-switch span{display:block;padding:9px 4px;text-align:center;font-size:11px;border-radius:4px;color:#7e8b79;cursor:pointer}.mode-switch input:checked+span{background:var(--green);color:white;box-shadow:0 2px 4px #1b332020}.mode-switch input:focus-visible+span{outline:2px solid var(--gold)}.field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;font-size:9px;letter-spacing:.85px;font-weight:650;color:#6d7b68}.field>span:not(.unit-input){display:flex;justify-content:space-between;align-items:center}.field small{font-size:8px;letter-spacing:0;color:#959d8b;font-weight:400}.field input,.field select,.inline-controls input{width:100%;height:40px;border:1px solid #d7dccb;border-radius:5px;background:#fcfcf6;padding:0 10px;font-size:12px;font-weight:450;letter-spacing:0;min-width:0}.field input:focus,.field select:focus{border-color:#929f7f}.field select{appearance:auto;font-size:11px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.unit-input{position:relative}.unit-input input{padding-right:32px;font-family:var(--mono);font-size:12px}.unit-input i{position:absolute;right:9px;top:14px;font-size:9px;letter-spacing:0;font-weight:400;font-style:normal}.scale-context{margin-top:-5px;color:#939b85;font-size:10px;line-height:1.6}.divider{height:1px;background:#dee2d0;margin:23px 0}.formula-mini{display:flex;align-items:center;justify-content:space-between;background:#e8edde;border:1px solid #dce2cf;border-radius:4px;padding:12px 9px;margin-bottom:22px;font-size:10px;gap:5px}.formula-mini strong{font-family:Georgia,serif;font-size:13px;font-weight:500}.inline-btn{font-size:9px;color:#657852;padding:0;letter-spacing:0}details{border-top:1px solid #dde2d0}details summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;font-size:11px;padding:17px 0;font-weight:500}details summary::-webkit-details-marker{display:none}details summary span{color:#8b997f}details[open] summary{padding-bottom:14px}details[open] summary span{transform:rotate(45deg)}details .field{margin-bottom:12px}.check{display:flex;gap:7px;align-items:center;font-size:10px;color:#7b876f;line-height:1.4}.check input{accent-color:var(--green);width:13px;height:13px;margin:0}.check.compact{font-size:10px}details .check{margin:5px 0 17px}.note{background:#e7eddc;border-left:2px solid #a8b58c;padding:10px;font-size:10px;line-height:1.6;margin-bottom:15px}.throw-btn{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--green);color:#f8f5e9;padding:18px 17px;border-radius:5px;font-size:11px;letter-spacing:1.7px;margin-top:20px;box-shadow:0 4px 8px #233a2418}.throw-btn b{font-size:22px;font-weight:400;line-height:10px;color:#c6d2b0}.throw-btn:hover{background:#315b41}.form-error{font-size:11px;color:#9b3e27;line-height:1.6;padding-top:12px}.config-actions{display:flex;justify-content:space-between;margin-top:15px}.config-actions button{font-size:9px;padding:4px 0;color:#7b866d}.sidebar-foot{font-size:9px;color:#9ba28f;line-height:1.7;margin-top:28px}main{padding:31px 35px 0;min-width:0}.hero-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:26px}.hero-heading h1{font-family:Georgia,serif;font-size:35px;font-weight:400;letter-spacing:-1px;margin:12px 0 9px}.hero-heading p{font-size:12px;color:#858c7b;margin:0}.live-chip{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1.2px;padding:8px 10px;border:1px solid #dce3ce;background:#f0f3e7;border-radius:20px;color:#6c805c;white-space:nowrap}.live-chip span{width:5px;height:5px;border-radius:50%;background:#7f9a69}.live-chip b{font-weight:500}.scene-card{border-radius:7px;background:#192920;overflow:hidden;border:1px solid #22392a;box-shadow:0 4px 9px #17261813}.scene-toolbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;gap:8px;background:#1d3025;border-bottom:1px solid #3b4b37}.scene-title span{display:block;color:#bec7af;font-size:9px;letter-spacing:1.5px}.scene-title small{display:block;color:#75896d;font-size:9px;margin-top:6px}.scene-actions{display:flex;gap:10px;align-items:center}.scene-actions select{background:#233729;border:1px solid #41503c;border-radius:4px;color:#c2ccb4;font-size:9px;padding:7px;max-width:126px}.scene-actions button{font-size:21px;line-height:1;color:#b1bea3}.scene-footer{display:flex;align-items:center;gap:13px;justify-content:space-between;padding:12px 17px;border-top:1px solid #354732;color:#a6b59b;font-size:8px;letter-spacing:.6px;background:#1b2c22}.scene-footer span:nth-child(2){color:#7e9177;font-size:8px;letter-spacing:.15px;max-width:65%;line-height:1.4}.scene-footer span:last-child:empty{display:none}#boardHost{height:460px;position:relative;overflow:hidden}#boardHost canvas{display:block;touch-action:none}.playback{display:flex;align-items:center;justify-content:space-between;margin-top:14px;margin-bottom:14px;gap:8px}.playback>div{display:flex;align-items:center;gap:13px}.playback .outline-btn{padding:6px 10px;font-size:10px}.playback .text-btn{font-size:10px}.playback select{font-size:10px;color:#7b866e;background:transparent;border:0;max-width:150px;padding:4px}.progress-track{height:2px;background:#e1e5d7;margin:0 0 22px;overflow:hidden}.progress-track>div{height:100%;width:0;background:#99aa77;transition:width .15s}.metrics{display:grid;grid-template-columns:1fr .85fr 1.6fr 1.3fr;gap:18px;align-items:start;padding-bottom:25px;border-bottom:1px solid var(--line)}.metrics article{min-width:0}.metrics article>span{font-size:8px;font-weight:600;letter-spacing:1.1px;color:#8b947f;display:block;margin-bottom:12px}.metrics article>strong{font-family:var(--mono);font-size:26px;font-weight:400;letter-spacing:-1px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metrics article>small{display:block;margin-top:11px;font-size:8px;color:#909881;line-height:1.6}.metrics .pi-metric>strong{font-size:31px;color:#244f37;letter-spacing:-1.5px}.metrics .pi-metric small span{font-family:var(--mono);font-size:8px}.metrics .interval-value{font-size:14px;letter-spacing:-.5px;padding-top:7px;line-height:1.45;white-space:normal;word-break:break-word}.pi-metric em{font-style:normal;letter-spacing:0;font-size:8px;color:#9c7343;margin-left:3px}.detail-metrics{display:flex;justify-content:space-between;gap:12px;padding:19px 0;font-size:8px;letter-spacing:.5px;color:#8c957f}.detail-metrics b{font-family:var(--mono);font-weight:400;color:#52684b;letter-spacing:-.2px;margin-left:9px;font-size:10px}.method-notice{display:flex;gap:12px;align-items:flex-start;background:#eeefe2;border:1px solid #e0e4d1;border-radius:5px;padding:12px 16px;margin:2px 0 28px}.method-notice>span{font-size:19px;color:#8a9d6c}.method-notice p{margin:0;font-size:10px;line-height:1.75;color:#879375}.method-notice strong{color:#607b4d;font-weight:600}.method-notice.aggregate{background:#f4edde;border-color:#e3d6b7}.method-notice.aggregate p,.method-notice.aggregate strong{color:#90733f}.analytics-card{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:23px 24px 0;overflow:hidden}.analytics-card header{display:flex;align-items:center;justify-content:space-between;gap:16px}.analytics-card h2{font-family:Georgia,serif;font-size:23px;font-weight:400;letter-spacing:-.45px;margin:12px 0 23px}.tabs{display:flex;gap:20px;border-bottom:1px solid #e5e8da}.tabs button{padding:0 0 13px;font-size:10px;color:#8a957d;border-bottom:2px solid transparent;white-space:nowrap}.tabs button.active{color:#4d6e3e;border-bottom-color:#668852}.chart-host{height:248px;padding-top:14px}.chart-host svg{width:100%;height:100%;overflow:visible}.empty-state{font-size:12px;color:#9aa28f;text-align:center;margin-top:70px}.chart-legend{display:flex;gap:21px;align-items:center;flex-wrap:wrap;border-top:1px solid #eaecdf;padding:15px 0;font-size:9px;color:#939e86}.chart-legend>span{display:flex;align-items:center;gap:7px}.chart-legend>span:last-child{font-size:8px;margin-left:auto;max-width:48%;line-height:1.5}.legend-line{width:15px;height:2px;background:#638751}.legend-dash{width:15px;border-top:1px dashed #b6b79a}.research-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:23px}.research-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:23px;min-width:0}.research-card h3{font-family:Georgia,serif;font-size:20px;letter-spacing:-.3px;font-weight:400;margin:12px 0}.research-card p{font-size:10px;line-height:1.8;color:#89927d;margin:0 0 15px}.inline-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.inline-controls input{width:60px;height:32px}.inline-controls>span{font-size:9px;color:#8c9780;flex:1}.inline-controls button{padding:8px 12px;font-size:10px}#studyStatus{margin-top:10px}#studyOutput{font-size:11px;line-height:1.6}#studyOutput svg{width:100%;height:100px}dl{margin:15px 0}dl>div{display:flex;justify-content:space-between;gap:10px;margin-bottom:11px;font-size:10px}dt{color:#87947b}dd{margin:0;font-family:var(--mono);font-size:9px;color:#5e7651;text-align:right}.history-card{border:1px solid var(--line);border-radius:6px;margin-top:24px;padding:15px 23px;background:#fcfcf5}.history-card>header{display:flex;align-items:center;justify-content:space-between}.history-card h3{font-family:Georgia,serif;font-size:19px;font-weight:400;margin:0}.history-card table{width:100%;border-collapse:collapse;font-size:10px;margin-top:14px}th{text-align:left;color:#919c86;font-size:8px;letter-spacing:.6px;font-weight:500}td,th{padding:10px 5px;border-top:1px solid #e8eadf}td{font-family:var(--mono);color:#607153}td button{font-size:10px;color:#48693d}.main-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:8px;color:#a0a792;letter-spacing:.8px}.main-footer span:nth-child(2){letter-spacing:0}.main-footer .text-btn{font-size:8px;color:#929f85}.form-error[hidden],[hidden]{display:none!important}dialog{border:1px solid #dce2ce;background:#fbfcf5;box-shadow:0 25px 90px #111d1845;color:var(--ink);border-radius:10px;max-width:740px;width:calc(100% - 36px);padding:25px;max-height:85vh;overflow:auto}dialog::backdrop{background:#14201788;backdrop-filter:blur(3px)}.modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}.modal-top h2{font-family:Georgia,serif;font-size:26px;font-weight:400;margin:0}.modal-top button{font-size:25px;color:#718267}.modal-top+div{font-size:12px;line-height:1.8}dialog pre{background:#ebf0e4;padding:15px;font-size:10px;overflow:auto;max-height:300px;border-radius:4px}dialog textarea{width:100%;height:160px;padding:12px;font-family:var(--mono);font-size:11px;border:1px solid #cbd5bb;background:white}dialog .button-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}dialog .button-grid button{padding:18px;text-align:left}dialog .button-grid small{display:block;font-size:10px;color:#879778;margin-top:5px}dialog h3{font-family:Georgia,serif;font-size:19px;font-weight:400;margin-bottom:8px}dialog .formula{font-family:var(--mono);font-size:14px;background:#edf1e4;padding:15px;border-left:3px solid #9eaf83}dialog code{background:#e8eddf;padding:2px 4px;border-radius:3px}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:13px 22px;background:#263f2d;color:#f7f6e9;border-radius:6px;box-shadow:0 4px 16px #14231733;font-size:12px;z-index:10;max-width:80vw}.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.status-grid p{background:#edf1e4;padding:10px;margin:0;font-size:11px}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.danger-note{color:#93603c!important}.config-list button{display:block;width:100%;text-align:left;margin:8px 0;padding:10px;border:1px solid #dce3ce;border-radius:4px}
+@media(min-width:1500px){.app-shell{grid-template-columns:330px minmax(0,1fr)}.sidebar{padding:35px 33px}main{padding:34px 44px 0}#boardHost{height:510px}.hero-heading h1{font-size:39px}.metrics article>strong{font-size:30px}.metrics .pi-metric>strong{font-size:38px}.metrics .interval-value{font-size:16px}}
+@media(max-width:1150px){.topbar{padding:0 24px}.topbar nav{gap:15px}.app-shell{grid-template-columns:265px minmax(0,1fr)}.sidebar{padding:25px 19px}main{padding:27px 22px 0}.hero-heading h1{font-size:29px}.hero-heading p{font-size:10px}#boardHost{height:380px}.scene-toolbar{padding:14px 13px}.scene-actions{gap:5px}.scene-actions select{max-width:105px;font-size:8px}.metrics{gap:12px;grid-template-columns:1fr .8fr 1.5fr 1.2fr}.metrics article>strong{font-size:21px}.metrics .pi-metric>strong{font-size:25px}.metrics .interval-value{font-size:11px}.detail-metrics{flex-wrap:wrap;gap:15px;justify-content:flex-start}.detail-metrics>div{width:46%}.playback>div{gap:9px}.playback select{max-width:115px;font-size:9px}.tabs{gap:13px}.tabs button{font-size:9px}.research-grid{grid-template-columns:1fr}.main-footer{flex-wrap:wrap}.topbar nav .text-btn{font-size:10px}.brand{font-size:16px}.chart-legend>span:last-child{max-width:100%;margin-left:0}}
+@media(max-width:800px){.topbar{height:77px;padding:0 17px}.brand{font-size:13px;gap:8px}.brand small{font-size:7px;letter-spacing:1.2px}.brand-icon{transform:scale(.85);width:33px}.topbar nav{gap:12px}.topbar nav #manualBtn{display:none}.topbar nav #helpBtn{font-size:9px}.topbar .outline-btn{font-size:10px;padding:8px}.app-shell{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:24px}.sidebar h2{margin-top:9px}.sidebar .intro{margin:5px 0 18px}.sidebar form{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.mode-switch,.sidebar .divider,.sidebar .formula-mini,.sidebar .scale-context,.sidebar details,.sidebar .throw-btn,.sidebar .form-error{grid-column:1/-1}.sidebar .field-row{grid-column:1/-1}.sidebar .sidebar-foot{display:none}.sidebar .divider{margin:16px 0}.sidebar details summary{padding:13px 0}.sidebar details#physicsDetails:not([open]){display:block}.sidebar .throw-btn{margin-top:14px}.sidebar .config-actions{justify-content:flex-start;gap:25px}.sidebar .mode-switch{margin-bottom:19px}.sidebar .field{margin-bottom:13px}.sidebar .scale-context{margin-bottom:4px}main{padding:27px 20px 0}.hero-heading h1{font-size:30px}.hero-heading p{font-size:11px}.live-chip{font-size:8px}#boardHost{height:350px}.scene-title span{font-size:8px}.scene-actions select{max-width:93px}.scene-actions #quality{display:none}.scene-footer{font-size:7px;padding:9px 12px}.scene-footer span:nth-child(2){font-size:7px}.metrics{grid-template-columns:1fr 1fr;gap:23px;padding:9px 0 25px}.metrics article>strong{font-size:27px}.metrics .pi-metric>strong{font-size:30px}.metrics .interval-value{font-size:14px}.metrics article>span{margin-bottom:7px}.metrics article>small{margin-top:6px}.detail-metrics{font-size:7px}.playback{align-items:flex-start}.playback>div{flex-wrap:wrap;gap:7px}.playback>div:first-child{max-width:58%}.playback>div:last-child{justify-content:flex-end;max-width:40%}.analytics-card{padding:21px 16px 0}.analytics-card h2{font-size:21px}.tabs{overflow-x:auto;gap:18px}.tabs button{font-size:9px}.analytics-card header>.check{font-size:8px;white-space:nowrap}.chart-host{height:220px}.research-grid{gap:15px}.history-card{padding:14px;overflow:auto}.history-card>header{gap:10px}.history-card h3{font-size:18px}.history-card table{font-size:8px}.history-card th{font-size:7px}.main-footer{font-size:7px;gap:12px}.method-notice{padding:12px}.method-notice p{font-size:9px}dialog .button-grid{grid-template-columns:1fr}.status-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Theme colors keep the wooden board and export artwork independent of UI preference. */
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e0e8da;--muted:#a7b39f;--paper:#111c18;--surface:#1b2922;--line:#35463a;--green:#365d43;--gold:#d3b47e;--soft:#24362b;--warning:#dbb776}
+#themeSelect{color:var(--ink);background:var(--surface)}
+[data-theme="dark"] .topbar,[data-theme="dark"] .sidebar{background:#17231d}
+[data-theme="dark"] :is(.history-card,dialog){background:var(--surface);border-color:var(--line)}
+[data-theme="dark"] :is(.mode-switch,.formula-mini,.note,.method-notice,dialog pre,dialog code,dialog .formula,.status-grid p){background:var(--soft);border-color:var(--line)}
+[data-theme="dark"] :is(.field input,.field select,.inline-controls input,dialog textarea){background:#142019;color:var(--ink);border-color:#4b604d}
+[data-theme="dark"] :is(.outline-btn,details,.tabs,.chart-legend,td,th,.config-list button){border-color:var(--line)}
+[data-theme="dark"] .outline-btn:hover:not(:disabled){background:#304634}
+[data-theme="dark"] :is(.divider,.progress-track){background:var(--line)}
+[data-theme="dark"] :is(.brand small,.section-kicker,.field,.field small,.scale-context,.inline-btn,details summary span,.check,.config-actions button,.sidebar-foot,.hero-heading p,.playback select,.metrics article>span,.metrics article>small,.detail-metrics,.method-notice p,.tabs button,.empty-state,.chart-legend,.research-card p,.inline-controls>span,dt,th,.main-footer,.main-footer .text-btn,.modal-top button,dialog .button-grid small){color:var(--muted)}
+[data-theme="dark"] :is(.metrics .pi-metric>strong,.detail-metrics b,.method-notice strong,dd,td,td button,.tabs button.active){color:#bed5a9}
+[data-theme="dark"] .tabs button.active{border-bottom-color:#bed5a9}
+[data-theme="dark"] .live-chip{background:#24362b;border-color:#42593c;color:#bed5a9}
+[data-theme="dark"] .method-notice.aggregate{background:#342e20;border-color:#675335}
+[data-theme="dark"] :is(.method-notice.aggregate p,.method-notice.aggregate strong,.pi-metric em){color:var(--gold)}
+[data-theme="dark"] .danger-note{color:#e2b081!important}
+[data-theme="dark"] .form-error{color:#f1a48a}
+[data-theme="dark"] .check input{accent-color:#92b77c}
+[data-theme="dark"] :is(.chart-host,.research-card) svg text{fill:#b5c2ab}
+[data-theme="dark"] :is(.chart-host,.research-card) svg [stroke="#e8ecdf"]{stroke:#35463a}
+[data-theme="dark"] :is(.chart-host,.research-card) svg [stroke="#62844f"]{stroke:#a4ca8b}
+[data-theme="dark"] :is(.chart-host,.research-card) svg [stroke="#648850"]{stroke:#a4ca8b}
+[data-theme="dark"] :is(.chart-host,.research-card) svg [fill="#fffdf5"]{fill:#1b2922}
+@media(max-width:600px){.topbar{height:auto;min-height:77px;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}.topbar nav{width:100%;justify-content:space-between;gap:8px}}
+</style>
+
+
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#" aria-label="Buffon's Match Lab home"><span class="brand-icon" aria-hidden="true"><i></i><b></b></span><span>BUFFON’S <strong>MATCH LAB</strong><small>AN EXPERIMENT IN CHANCE</small></span></a>
+ <nav aria-label="Laboratory utilities"><select id="themeSelect" class="outline-btn" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system" selected>System</option></select><button id="helpBtn" class="text-btn">The mathematics <span>↗</span></button><button id="manualBtn" class="text-btn">Manual experiment</button><button id="exportBtn" class="outline-btn">Export run <span>↓</span></button></nav>
+</header>
+<div class="app-shell">
+<aside class="sidebar" aria-label="Experiment controls">
+ <div class="section-kicker">01 / CONFIGURE</div>
+ <h2>Your experiment.</h2><p class="muted intro">From a single match to a very<br>questionable number of truckloads.</p>
+ <form id="controls" novalidate>
+ <fieldset class="mode-switch"><legend>Experiment mode</legend><label><input type="radio" name="mode" value="ideal" checked><span>Ideal</span></label><label><input type="radio" name="mode" value="physics"><span>Physical</span></label><label><input type="radio" name="mode" value="hybrid"><span title="Explicit-to-aggregate statistical switching; does not extrapolate physical outcomes">Hybrid</span></label></fieldset>
+ <label class="field">HOW MANY MATCHES?<select id="preset" name="preset"></select></label>
+ <label class="field"><span>Exact quantity <small>integers or scientific notation</small></span><input id="quantity" name="quantity" type="text" inputmode="decimal" value="163" autocomplete="off"></label>
+ <div id="scaleContext" class="scale-context">163 individual matches</div>
+ <div class="divider"></div>
+ <div class="field-row"><label class="field">MATCH LENGTH <span class="unit-input"><input name="lengthMm" type="number" min="1" max="500" step="0.1" value="45"><i>mm</i></span></label><label class="field">LINE SPACING <span class="unit-input"><input name="spacingMm" type="number" min="0.1" max="5000" step="0.1" value="90"><i>mm</i></span></label></div>
+ <div class="formula-mini"><span id="ratioLabel">D = 2 × L</span><strong id="probabilityLabel">P(cross) = 1 / π</strong></div>
+ <label class="field">COMPUTATION<select name="backend"><option value="auto">Automatic, scale-aware</option><option value="explicit">Explicit geometric Monte Carlo</option><option value="aggregate">Model-based aggregate draw</option></select></label>
+ <label class="field"><span>REPRODUCIBLE SEED <button id="newSeedBtn" type="button" class="inline-btn" title="Generate a new seed">↻ New</button></span><input name="seed" id="seed" value="match-lab-163" maxlength="256" spellcheck="false"></label>
+ <details><summary>Packaging assumptions <span>+</span></summary><p class="muted">Editable scenario values, not universal capacities.</p><div class="field-row"><label class="field">MATCHES / BOX<input name="matchesPerBox" value="40" inputmode="numeric"></label><label class="field">BOXES / CASE<input name="boxesPerCase" value="100" inputmode="numeric"></label></div><div class="field-row"><label class="field">CASES / PALLET<input name="casesPerPallet" value="100" inputmode="numeric"></label><label class="field">PALLETS / TRUCK<input name="palletsPerTruck" value="20" inputmode="numeric"></label></div></details>
+ <details id="physicsDetails"><summary>Physical match & throw <span>+</span></summary>
+ <div id="physicsAvailability" class="note">Checking the installed physics engine…</div>
+ <label class="field">RELEASE PATTERN<select name="throwPattern"><option value="scatter">Scatter — nonoverlapping batch</option><option value="gentle">Gentle drop</option><option value="handful">Handful toss</option><option value="pour">Pour</option><option value="rain">Rain</option></select></label>
+ <label class="check"><input type="checkbox" name="independent">Drop, measure, remove one at a time</label>
+ <div class="field-row"><label class="field">HEIGHT (mm)<input name="dropHeightMm" type="number" value="160"></label><label class="field">GRAVITY (m/s²)<input name="gravity" type="number" step="0.001" value="9.80665"></label></div>
+ <div class="field-row"><label class="field">FRICTION<input name="friction" type="number" min="0" max="2" step="0.05" value="0.55"></label><label class="field">RESTITUTION<input name="restitution" type="number" min="0" max="1" step="0.01" value="0.22"></label></div>
+ <div class="field-row"><label class="field">SHAFT WIDTH (mm)<input name="shaftWidthMm" type="number" step="0.1" value="2"></label><label class="field">HEAD RADIUS (mm)<input name="headRadiusMm" type="number" step="0.05" value="1.65"></label></div>
+ <div class="field-row"><label class="field">WOOD (kg/m³)<input name="density" type="number" value="550"></label><label class="field">HEAD (kg/m³)<input name="headDensity" type="number" value="1500"></label></div>
+ <div class="field-row"><label class="field">SPIN (rad/s)<input name="angularSpeed" type="number" value="8"></label><label class="field">LATERAL (m/s)<input name="lateralSpeed" type="number" value="0.12" step="0.01"></label></div>
+ <div class="field-row"><label class="field">WIND X (m/s)<input name="windX" type="number" value="0" step="0.1"></label><label class="field">WIND Z (m/s)<input name="windZ" type="number" value="0" step="0.1"></label></div>
+ <div class="field-row"><label class="field">DAMPING (s⁻¹)<input name="drag" type="number" value="0.08" step="0.01"></label><label class="field">TILT (degrees)<input name="tiltDeg" type="number" value="0" step="1"></label></div>
+ <p class="muted">Advanced values, including angular damping, vertical speed, fixed timestep and settling thresholds, are editable in the configuration JSON.</p>
+ </details>
+ <details><summary>Geometry, edges & statistics <span>+</span></summary>
+ <label class="field">CROSSING RULE<select name="crossing"><option value="centerline">Mathematical centerline</option><option value="physical">Physical shape / ideal line plane</option><option value="visual">Top-down projection / painted stripe</option></select></label>
+ <label class="field">BOARD BOUNDARY<select name="boundary"><option value="infinite">Infinite mathematical plane</option><option value="finite">Finite physical board</option></select></label>
+ <label class="field">OUT-OF-BOUNDS POLICY<select name="edgePolicy"><option value="discard">Discard from statistical denominator</option><option value="failed">Count as failed throw</option><option value="keep">Keep and evaluate</option><option value="retry">Retry (ideal mode only)</option></select></label>
+ <div class="field-row"><label class="field">BOARD W (mm)<input name="boardWidthMm" type="number" value="900"></label><label class="field">BOARD D (mm)<input name="boardDepthMm" type="number" value="620"></label></div>
+ <label class="field">STRIPE WIDTH (mm)<input name="lineWidthMm" type="number" step="0.1" value="0.7"></label>
+ <label class="field">UNCERTAINTY INTERVAL<select name="interval"><option value="wilson">Wilson 95% (default)</option><option value="clopper-pearson">Clopper–Pearson (N ≤ 1e6)</option><option value="normal">Normal 95% (advanced)</option></select></label>
+ <label class="check"><input name="challenge" type="checkbox">Anytime-valid confidence challenge</label>
+ <label class="field">TARGET HALF-WIDTH<input name="targetError" type="number" min="0.000001" max="1" step="0.001" value="0.01"></label><p id="targetProjection" class="muted"></p>
+ </details>
+ <details><summary>Performance & display <span>+</span></summary>
+ <label class="field">EXPLICIT / AGGREGATE THRESHOLD<input name="explicitLimit" value="10000000"></label>
+ <label class="field">RECORDED / DISPLAY SAMPLE CAP<input name="renderLimit" type="number" min="1" max="50000" value="1800"></label>
+ <label class="field">CPU BATCH SIZE<input name="batchSize" type="number" min="100" max="1000000" value="50000"></label>
+ <label class="field">BOARD MATERIAL<select name="surface"><option value="paper">Kraft paper</option><option value="cardboard">Cardboard</option><option value="wood">Wood</option><option value="lab">Laboratory board</option></select></label>
+ <label class="check"><input type="checkbox" name="reducedMotion">Reduced motion</label>
+ <button id="benchmarkBtn" type="button" class="outline-btn full">Benchmark explicit CPU</button><p id="benchmarkOutput" class="muted">One CPU worker. GPU simulation and CPU/GPU utilization telemetry are not implemented.</p>
+ </details>
+ <button type="submit" id="runBtn" class="throw-btn"><span>THROW THEM ALL</span><b aria-hidden="true">↗</b></button>
+ <div id="formError" role="alert" class="form-error" hidden></div>
+ </form>
+ <div class="config-actions"><button id="saveConfigBtn">Save configuration</button><button id="loadConfigBtn">Load</button><button id="shareBtn">Share</button></div>
+ <p class="sidebar-foot">All computation runs locally.<br>No account. No remote simulation service.</p>
+</aside>
+<main>
+ <section class="hero-heading"><div><div class="section-kicker">02 / OBSERVE</div><h1>Chance, at every scale.</h1><p>A wooden match. A few parallel lines. An unlikely way to meet π.</p></div><div class="live-chip"><span></span><b id="runStatus">READY</b></div></section>
+ <section class="scene-card" aria-label="Experiment visualization">
+  <div class="scene-toolbar"><div class="scene-title"><span id="modeLabel">IDEAL BUFFON EXPERIMENT</span><small id="rendererLabel">Initializing visualization…</small></div><div class="scene-actions"><select id="camera" aria-label="Camera"><option value="tabletop">Tabletop ↘</option><option value="top">Top-down ↓</option><option value="macro">Macro ⊕</option><option value="free">Free camera ↔</option></select><select id="quality" aria-label="Rendering quality"><option value="performance">Performance</option><option value="balanced">Balanced</option><option value="high" selected>High quality</option><option value="ultra">Ultra</option><option value="cinematic">Cinematic*</option></select><button id="captureBtn" title="Export board PNG" aria-label="Export board PNG">▣</button></div></div>
+  <div id="boardHost"></div>
+  <div class="scene-footer"><span id="renderedLabel">0 MATCHES DISPLAYED</span><span id="representationLabel">Actual geometric trials will appear here</span><span id="drawStats"></span></div>
+ </section>
+ <div class="playback"><div><button id="pauseBtn" class="outline-btn" disabled>Ⅱ Pause</button><button id="cancelBtn" class="text-btn" disabled>Cancel</button><button id="replayBtn" class="text-btn" disabled>↻ Replay seed</button><select id="speed" aria-label="Physical simulation speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1× physical time</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></div><div><label class="check compact"><input id="highlight" type="checkbox">Mark crossings ×</label><select id="overlay" aria-label="Analytical overlay"><option value="none">No overlay</option><option value="centers">Center density*</option><option value="parameter">Parameter space*</option></select></div></div>
+ <div class="progress-track"><div id="progressBar"></div></div>
+ <section class="metrics" aria-label="Live experimental results" aria-live="polite">
+  <article><span>TRIALS INCLUDED</span><strong id="trialsValue">—</strong><small id="trialsNote">Waiting for your first throw</small></article>
+  <article><span>CROSSINGS</span><strong id="crossingsValue">—</strong><small id="crossingRate">C / N</small></article>
+  <article class="pi-metric"><span>ESTIMATED π <em id="piQualifier"></em></span><strong id="piValue">—</strong><small>Reference <span>3.141592653589793…</span></small></article>
+  <article><span>95% INTERVAL</span><strong id="intervalValue" class="interval-value">—</strong><small id="intervalNote">Wilson · fixed sample</small></article>
+ </section>
+ <section class="detail-metrics"><div>ABSOLUTE ERROR <b id="errorValue">—</b></div><div>STANDARD ERROR <b id="seValue">—</b></div><div>COMPUTE TIME <b id="timeValue">—</b></div><div id="rateTitle">TRIALS / SECOND <b id="rateValue">—</b></div></section>
+ <section id="methodNotice" class="method-notice"><span>↗</span><p><strong>Honest by design.</strong> Geometric trials, physical drops, and model-based aggregate draws are always labeled separately.</p></section>
+ <section class="analytics-card">
+  <header><div><div class="section-kicker">03 / UNDERSTAND</div><h2>Watch randomness find its rhythm.</h2></div><label class="check"><input id="logX" type="checkbox" checked>Log trial axis</label></header>
+  <div class="tabs" role="tablist" aria-label="Analytics"><button class="active" role="tab" aria-selected="true" data-chart="convergence">Convergence</button><button role="tab" aria-selected="false" data-chart="error">Error scaling</button><button role="tab" aria-selected="false" data-chart="orientation">Orientation</button><button role="tab" aria-selected="false" data-chart="position">Line-relative position</button><button role="tab" aria-selected="false" data-chart="parameter">Parameter space</button></div>
+  <div id="chartHost" class="chart-host"><p class="empty-state">Every point will come from an actual computed checkpoint.</p></div>
+  <footer class="chart-legend"><span><i class="legend-line"></i>Current experiment</span><span><i class="legend-dash"></i>Reference / theory</span><span id="chartExplanation">More trials reduce uncertainty, not necessarily the error at every step.</span></footer>
+ </section>
+ <section class="research-grid">
+  <article class="research-card"><div class="section-kicker">REPEAT & COMPARE</div><h3>One lucky run isn’t evidence.</h3><p>Repeat independent seeded experiments and inspect the spread of estimates.</p><div class="inline-controls"><input id="repetitions" type="number" min="1" max="1000" value="100" aria-label="Number of repeated experiments"><span>runs at the current settings</span><button id="studyBtn" class="outline-btn">Run study →</button></div><div id="studyStatus" class="muted"></div><div id="studyOutput"></div></article>
+  <article class="research-card"><div class="section-kicker">MODEL HEALTH</div><h3>Inspect the assumptions.</h3><dl id="diagnostics"><div><dt>Orientation distribution</dt><dd>—</dd></div><div><dt>Position distribution</dt><dd>—</dd></div><div><dt>Edges rejected</dt><dd>—</dd></div><div><dt>Settled / unresolved</dt><dd>—</dd></div></dl><p class="muted">Marginal histograms do not prove independence. Physical, finite-board, and non-centerline intervals are descriptive only.</p></article>
+ </section>
+ <section class="history-card"><header><h3>Your laboratory notebook</h3><button id="clearHistoryBtn" class="text-btn">Clear comparisons</button></header><div id="historyTable"><p class="muted">Finished runs stay here for comparison during this session.</p></div></section>
+ <footer class="main-footer"><span>BUFFON’S MATCH LAB / v1.0.0</span><span>Reproducible mathematics. Explicit assumptions.</span><button id="scopeBtn" class="text-btn">Implementation & validation status ↗</button></footer>
+</main>
+</div>
+<dialog id="modal"><div class="modal-top"><h2 id="modalTitle"></h2><button id="closeModalBtn" aria-label="Close dialog">×</button></div><div id="modalBody"></div></dialog>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden></div>
+<noscript><p>This application needs JavaScript. Run <code>npm start</code> and open the local address shown.</p></noscript>
+<script>globalThis.__BUFFON_VALIDATION__={"testsPassed":28,"testsSkipped":2,"testsFailed":0,"generatedUTC":"2026-09-23T03:55:21.446Z","rng":"xoshiro128**/1; seed-expansion=xmur3-utf16/1; uniform=open52/1","environment":{"node":"v22.16.0","platform":"linux","architecture":"x64","logicalCPUs":5,"processor":"AMD EPYC 9V74 80-Core Processor","renderer":"none; headless numerical validation","physicsValidated":false,"webglValidated":false},"scenarios":[{"name":"one","seed":"validation:one","n":"1","crossings":"0","backend":"explicit","pi":null,"absoluteError":null,"ciLow":"1.260317771627005668979397525540382867527900036028388401639655","ciHigh":null,"workMs":0.19661700000006022,"elapsedMs":3.0782890000000407,"approximateIncrements":0,"recordedSamples":1,"sha256":"5eb0b3945a6a6fad2c1a155a096a61a45c160145eab35f832ac59a7c067cde56"},{"name":"box","seed":"validation:box","n":"40","crossings":"13","backend":"explicit","pi":"3.076923076923076923076923076923076923076923076923076923076923","absoluteError":"0.06466957666671631538572030635642596112024632245202889789802151538","ciLow":"2.084103852139267544849893085171615088661058446700170472615709","ciHigh":"4.978963324356383569555166189943792448945476141464900278746314","workMs":0.44836800000007315,"elapsedMs":3.2990120000000616,"approximateIncrements":0,"recordedSamples":40,"sha256":"febe87c9e191ea9353112a4937b2d0d43dd9e44f33e4d42753cbf8017bb84d14"},{"name":"demonstration","seed":"validation:demonstration","n":"163","crossings":"40","backend":"explicit","pi":"4.075","absoluteError":"0.93340734641020676153735661672049711580283060062489417902505540769","ciLow":"3.156364911135698199072909167432415967000540245549919108214175","ciHigh":"5.384983706222515882935155955248898586725197384140443454094725","workMs":0.4834929999999531,"elapsedMs":3.1734820000000354,"approximateIncrements":0,"recordedSamples":163,"sha256":"33e6c514ff2f6aee98593849a58fa2b373125f14bc565ea76f77adf7bd92d048"},{"name":"thousand","seed":"validation:thousand","n":"1000","crossings":"306","backend":"explicit","pi":"3.267973856209150326797385620915032679738562091503267973856209","absoluteError":"0.12638120261935708833474223763552979554139269212816215288126455801","ciLow":"2.982765441340231272028117037242901190342819261219779617605752","ciHigh":"3.594207718776541400430780987420290283517529414876993246725322","workMs":2.6040540000003602,"elapsedMs":5.615591999999992,"approximateIncrements":0,"recordedSamples":1000,"sha256":"47f318455e819b8e29911b90ec4f7e418ac34bc00764f43bb95ee4edf8a4ad5d"},{"name":"million","seed":"validation:million","n":"1000000","crossings":"318140","backend":"explicit","pi":"3.14327025837681523857421261080027660778273715974099453070975","absoluteError":"0.00167760478702200011156922752077372358556776036588870973480583203","ciLow":"3.134270009988924833029964734011581554404290195959795485571706","ciHigh":"3.152308460946071920353018279530648746840811059813673864463873","workMs":253.18824000000006,"elapsedMs":256.89865299999997,"approximateIncrements":0,"recordedSamples":1800,"sha256":"210c3628f24aeb8302c0d624b59381da04d5514c6ec42987dda34045388c44fd"},{"name":"ten-million-explicit","seed":"validation:ten-million-explicit","n":"10000000","crossings":"3181014","backend":"explicit","pi":"3.143651678364194561859834631347111329909267925259052616555601","absoluteError":"0.00205902477440132339719124806760844571209852588394679558065686056","ciLow":"3.140800852796810352486433636881243618767752519956424292723827","ciHigh":"3.146506300270880969220608787763939226601590296003753721281612","workMs":2234.939496000001,"elapsedMs":2254.1170410000004,"approximateIncrements":0,"recordedSamples":1800,"sha256":"3263121fb8c523164ef738e8b8daf88fa83b4b4fc296e2f843a3cf1259a4ff53"},{"name":"truck","seed":"validation:truck","n":"8000000","crossings":"2545504","backend":"explicit","pi":"3.142796082818962374445296491382453140910405169270997020629313","absoluteError":"0.00120342922916913598265310810295025671323576989589119965436889531","ciLow":"3.139610516414159665005125480327063565584486237857509445839938","ciHigh":"3.145986392065156803501629756402370775957866664779805586999757","workMs":1789.9366959999984,"elapsedMs":1806.3362739999998,"approximateIncrements":0,"recordedSamples":1800,"sha256":"37395f1ebbc8086ef164bcacf4541178b929bc0dccca6035b670fe1e42fc7342"},{"name":"billion","seed":"validation:billion","n":"1000000000","crossings":"318297790","backend":"aggregate","pi":"3.141712042675508365923621398690829741544859610869431421437139","absoluteError":"0.00011938908571512746097801541132685734769021149432560046219450941","ciLow":"3.141427094346578583412494678160416589554124572986767723296875","ciHigh":"3.141997028920998732838403239725518337812389614360588854083866","workMs":1.7104459999991377,"elapsedMs":2.4760620000006384,"approximateIncrements":0,"recordedSamples":1800,"sha256":"6c01f63d30533ea8297f9ebcb25556a5fadc9fea3b8ad650c2febf65c4dec481"},{"name":"trillion","seed":"validation:trillion","n":"1000000000000","crossings":"318309882144","backend":"aggregate","pi":"3.14159269346092953577113935422512560571896386420220910249617","absoluteError":"0.00000003987113629730849597094562272152179446482710328152122575668","ciLow":"3.141583682616457154038213472166491760558042420315692803826932","ciHigh":"3.14160170434331559734974509875167463505742097734524451045543","workMs":1.4754229999998643,"elapsedMs":2.104460999999901,"approximateIncrements":3,"recordedSamples":1800,"sha256":"f33f11429114f090bd328c71dbe08a40781a6198becfbba286ca6e890dc4942d"},{"name":"all-hypothetical","seed":"validation:all-hypothetical","n":"1000000000000000000000000","crossings":"318309886183063290469595","backend":"aggregate","pi":"3.141592653596972201854364436937801498836791592744307235062199","absoluteError":"0.00000000000717896339172105365829861463962219336920141408725464075","ciLow":"3.141592653587961338623386193136570158588824145885675445193901","ciHigh":"3.141592653605983065085380594417916338643397775358583250961173","workMs":1.1447850000013204,"elapsedMs":2.3447839999998905,"approximateIncrements":15,"recordedSamples":1800,"sha256":"0e8e801ff098578e0519ca55eb7ef5545eb5783444ec4b30a0e94713c60beb1d"},{"name":"extreme","seed":"validation:extreme","n":"1000000000000000000000000000000000000000000000000","crossings":"318309886183790671537767244441432260423055865964","backend":"aggregate","pi":"3.141592653589793238462646169504320985150679041305128187890733","absoluteError":"0.00000000000000000000000278622481810095350964193002236691578891223","ciLow":"3.141592653589793238462637158641090023644009691638565066647543","ciHigh":"3.141592653589793238462655180367551946657348391009604988017249","workMs":1.9579569999987143,"elapsedMs":4.6340530000006765,"approximateIncrements":39,"recordedSamples":1800,"sha256":"f77b61a7565f048cc1d94747898058466f8dfe9b7f24b3ecd68b1b3a616dbb6b"}],"ratioChecksPassed":24,"crossBackendMeanDifferenceZ":1.3181796254485068,"coverage":{"explicit":0.948,"aggregate":0.958},"notes":["The physics tests are skipped when Rapier is not installed.","WebGL and rigid-body integration were not executed in the packaging environment.","Aggregate runs use reference pi; normal-approximation increments are disclosed in each manifest.","Timing is measured for this container only, not a hardware-independent performance claim."]};globalThis.__BUFFON_STANDALONE__=true;globalThis.__BUFFON_WORKER_URL__=URL.createObjectURL(new Blob([atob('J3VzZSBzdHJpY3QnOwpjb25zdCBNMz0oKCk9PnsKLyoqIEJyb3dzZXItc2FmZSBwcm92ZW5hbmNlIGhlbHBlcnMuIE5hdGl2ZSBXZWJDcnlwdG8gd2hlbiBhdmFpbGFibGU7IGF1ZGl0ZWQtdmVjdG9yIGZhbGxiYWNrIGZvciBvZmZsaW5lIGZpbGVzLiAqLwpmdW5jdGlvbiB1dWlkKCkgewogaWYoZ2xvYmFsVGhpcy5jcnlwdG8/LnJhbmRvbVVVSUQpcmV0dXJuIGdsb2JhbFRoaXMuY3J5cHRvLnJhbmRvbVVVSUQoKTsKIGNvbnN0IGE9bmV3IFVpbnQ4QXJyYXkoMTYpO2dsb2JhbFRoaXMuY3J5cHRvLmdldFJhbmRvbVZhbHVlcyhhKTthWzZdPShhWzZdJjE1KXw2NDthWzhdPShhWzhdJjYzKXwxMjg7CiBjb25zdCBoPVsuLi5hXS5tYXAoeD0+eC50b1N0cmluZygxNikucGFkU3RhcnQoMiwnMCcpKS5qb2luKCcnKTtyZXR1cm4gYCR7aC5zbGljZSgwLDgpfS0ke2guc2xpY2UoOCwxMil9LSR7aC5zbGljZSgxMiwxNil9LSR7aC5zbGljZSgxNiwyMCl9LSR7aC5zbGljZSgyMCl9YDsKfQpmdW5jdGlvbiBzaGEyNTZCeXRlcyhieXRlcykgewogY29uc3QgSz1bMHg0MjhhMmY5OCwweDcxMzc0NDkxLDB4YjVjMGZiY2YsMHhlOWI1ZGJhNSwweDM5NTZjMjViLDB4NTlmMTExZjEsMHg5MjNmODJhNCwweGFiMWM1ZWQ1LDB4ZDgwN2FhOTgsMHgxMjgzNWIwMSwweDI0MzE4NWJlLDB4NTUwYzdkYzMsMHg3MmJlNWQ3NCwweDgwZGViMWZlLDB4OWJkYzA2YTcsMHhjMTliZjE3NCwweGU0OWI2OWMxLDB4ZWZiZTQ3ODYsMHgwZmMxOWRjNiwweDI0MGNhMWNjLDB4MmRlOTJjNmYsMHg0YTc0ODRhYSwweDVjYjBhOWRjLDB4NzZmOTg4ZGEsMHg5ODNlNTE1MiwweGE4MzFjNjZkLDB4YjAwMzI3YzgsMHhiZjU5N2ZjNywweGM2ZTAwYmYzLDB4ZDVhNzkxNDcsMHgwNmNhNjM1MSwweDE0MjkyOTY3LDB4MjdiNzBhODUsMHgyZTFiMjEzOCwweDRkMmM2ZGZjLDB4NTMzODBkMTMsMHg2NTBhNzM1NCwweDc2NmEwYWJiLDB4ODFjMmM5MmUsMHg5MjcyMmM4NSwweGEyYmZlOGExLDB4YTgxYTY2NGIsMHhjMjRiOGI3MCwweGM3NmM1MWEzLDB4ZDE5MmU4MTksMHhkNjk5MDYyNCwweGY0MGUzNTg1LDB4MTA2YWEwNzAsMHgxOWE0YzExNiwweDFlMzc2YzA4LDB4Mjc0ODc3NGMsMHgzNGIwYmNiNSwweDM5MWMwY2IzLDB4NGVkOGFhNGEsMHg1YjljY2E0ZiwweDY4MmU2ZmYzLDB4NzQ4ZjgyZWUsMHg3OGE1NjM2ZiwweDg0Yzg3ODE0LDB4OGNjNzAyMDgsMHg5MGJlZmZmYSwweGE0NTA2Y2ViLDB4YmVmOWEzZjcsMHhjNjcxNzhmMl07CiBjb25zdCBIPVsweDZhMDllNjY3LDB4YmI2N2FlODUsMHgzYzZlZjM3MiwweGE1NGZmNTNhLDB4NTEwZTUyN2YsMHg5YjA1Njg4YywweDFmODNkOWFiLDB4NWJlMGNkMTldOwogY29uc3Qgc2l6ZT1NYXRoLmNlaWwoKGJ5dGVzLmxlbmd0aCs5KS82NCkqNjQscGFkZGVkPW5ldyBVaW50OEFycmF5KHNpemUpO3BhZGRlZC5zZXQoYnl0ZXMpO3BhZGRlZFtieXRlcy5sZW5ndGhdPTEyODsKIGNvbnN0IHZpZXc9bmV3IERhdGFWaWV3KHBhZGRlZC5idWZmZXIpO3ZpZXcuc2V0VWludDMyKHNpemUtOCxNYXRoLmZsb29yKGJ5dGVzLmxlbmd0aC8weDIwMDAwMDAwKSk7dmlldy5zZXRVaW50MzIoc2l6ZS00LChieXRlcy5sZW5ndGgqOCk+Pj4wKTsKIGNvbnN0IHI9KHgsbik9Pih4Pj4+bil8KHg8PCgzMi1uKSksdz1uZXcgVWludDMyQXJyYXkoNjQpOwogZm9yKGxldCBvZmZzZXQ9MDtvZmZzZXQ8c2l6ZTtvZmZzZXQrPTY0KXsKICBmb3IobGV0IGk9MDtpPDE2O2krKyl3W2ldPXZpZXcuZ2V0VWludDMyKG9mZnNldCs0KmkpOwogIGZvcihsZXQgaT0xNjtpPDY0O2krKyl7Y29uc3QgYT13W2ktMTVdLGI9d1tpLTJdO3dbaV09KHdbaS0xNl0rKHIoYSw3KV5yKGEsMTgpXihhPj4+MykpK3dbaS03XSsocihiLDE3KV5yKGIsMTkpXihiPj4+MTApKSk+Pj4wO30KICBsZXQgW2EsYixjLGQsZSxmLGcsaF09SDsKICBmb3IobGV0IGk9MDtpPDY0O2krKyl7Y29uc3QgdDE9KGgrKHIoZSw2KV5yKGUsMTEpXnIoZSwyNSkpKygoZSZmKV4ofmUmZykpK0tbaV0rd1tpXSk+Pj4wLHQyPSgocihhLDIpXnIoYSwxMylecihhLDIyKSkrKChhJmIpXihhJmMpXihiJmMpKSk+Pj4wO2g9ZztnPWY7Zj1lO2U9KGQrdDEpPj4+MDtkPWM7Yz1iO2I9YTthPSh0MSt0Mik+Pj4wO30KICBmb3IoY29uc3QgW2ksdl0gb2YgW2EsYixjLGQsZSxmLGcsaF0uZW50cmllcygpKUhbaV09KEhbaV0rdik+Pj4wOwogfQogcmV0dXJuIEgubWFwKHg9PngudG9TdHJpbmcoMTYpLnBhZFN0YXJ0KDgsJzAnKSkuam9pbignJyk7Cn0KCnJldHVybiB7dXVpZCxzaGEyNTZCeXRlc307Cn0pKCk7CmNvbnN0IE00PSgoKT0+ewpjb25zdCBWRVJTSU9OID0gJzEuMC4wJzsKY29uc3QgREVGQVVMVFMgPSBPYmplY3QuZnJlZXplKHsKICBxdWFudGl0eTogJzE2MycsIHByZXNldDogJ3ZpZGVvJywgbW9kZTogJ2lkZWFsJywgYmFja2VuZDogJ2F1dG8nLCBzZWVkOiAnbWF0Y2gtbGFiLTE2MycsCiAgbGVuZ3RoTW06IDQ1LCBzcGFjaW5nTW06IDkwLCBzaGFmdFdpZHRoTW06IDIsIGhlYWRSYWRpdXNNbTogMS42NSwKICBib2FyZFdpZHRoTW06IDkwMCwgYm9hcmREZXB0aE1tOiA2MjAsIGxpbmVXaWR0aE1tOiAwLjcsCiAgY3Jvc3Npbmc6ICdjZW50ZXJsaW5lJywgYm91bmRhcnk6ICdpbmZpbml0ZScsIGVkZ2VQb2xpY3k6ICdkaXNjYXJkJywKICBtYXRjaGVzUGVyQm94OiAnNDAnLCBib3hlc1BlckNhc2U6ICcxMDAnLCBjYXNlc1BlclBhbGxldDogJzEwMCcsIHBhbGxldHNQZXJUcnVjazogJzIwJywKICBleHBsaWNpdExpbWl0OiAnMTAwMDAwMDAnLCByZW5kZXJMaW1pdDogMTgwMCwgYmF0Y2hTaXplOiA1MDAwMCwKICBpbnRlcnZhbDogJ3dpbHNvbicsIHF1YWxpdHk6ICdoaWdoJywgc3VyZmFjZTogJ3BhcGVyJywgY2FtZXJhOiAndGFibGV0b3AnLAogIGRyb3BIZWlnaHRNbTogMTYwLCBncmF2aXR5OiA5LjgwNjY1LCBmcmljdGlvbjogMC41NSwgcmVzdGl0dXRpb246IDAuMjIsCiAgZGVuc2l0eTogNTUwLCBoZWFkRGVuc2l0eTogMTUwMCwgYW5ndWxhclNwZWVkOiA4LCBsYXRlcmFsU3BlZWQ6IDAuMTIsIHZlcnRpY2FsU3BlZWQ6IDAsCiAgd2luZFg6IDAsIHdpbmRaOiAwLCBkcmFnOiAwLjA4LCBhbmd1bGFyRGFtcGluZzogMC4wOCwKICB0aWx0RGVnOiAwLCB0aHJvd1BhdHRlcm46ICdzY2F0dGVyJywgaW5kZXBlbmRlbnQ6IGZhbHNlLAogIHNldHRsZVNwZWVkOiAwLjAwNSwgc2V0dGxlQW5ndWxhcjogMC4xLCBzZXR0bGVTZWNvbmRzOiAwLjUsIG1heFBoeXNpY2FsU2Vjb25kczogMzAsCiAgdGltZVN0ZXA6IDEvMjQwLCBzcGVlZDogMSwgdGFyZ2V0RXJyb3I6IDAuMDEsIGNoYWxsZW5nZTogZmFsc2UsCiAgcmVkdWNlZE1vdGlvbjogZmFsc2UsIG92ZXJsYXk6ICdub25lJwp9KTsKZnVuY3Rpb24gcGFyc2VDb3VudCh2YWx1ZSkgewogIGNvbnN0IHMgPSBTdHJpbmcodmFsdWUpLnRyaW0oKS5yZXBsYWNlKC9bLF9cc10vZywgJycpOwogIGNvbnN0IG0gPSAvXihcZCspKD86XC4oXGQrKSk/KD86ZVwrPyhcZCspKT8kL2kuZXhlYyhzKTsKICBpZiAoIW0pIHRocm93IG5ldyBSYW5nZUVycm9yKCdFbnRlciBhIHBvc2l0aXZlIGludGVnZXIsIHN1Y2ggYXMgMTAwMCBvciAxZTI0LicpOwogIGNvbnN0IGZyYWMgPSBtWzJdIHx8ICcnLCBleHAgPSBOdW1iZXIobVszXSB8fCAwKSAtIGZyYWMubGVuZ3RoOwogIGlmIChNYXRoLmFicyhleHApID4gNjAgfHwgKG1bMV0gKyBmcmFjKS5sZW5ndGggPiAxMDApIHRocm93IG5ldyBSYW5nZUVycm9yKCdTdXBwb3J0ZWQgcmFuZ2U6IDEgdGhyb3VnaCAxZTQ4IG1hdGNoZXMuJyk7CiAgbGV0IG4gPSBCaWdJbnQobVsxXSArIGZyYWMpOwogIGlmIChleHAgPCAwKSB7IGNvbnN0IGQgPSAxMG4gKiogQmlnSW50KC1leHApOyBpZiAobiAlIGQgIT09IDBuKSB0aHJvdyBuZXcgUmFuZ2VFcnJvcignVHJpYWwgY291bnQgbXVzdCBiZSBhbiBpbnRlZ2VyLicpOyBuIC89IGQ7IH0KICBlbHNlIG4gKj0gMTBuICoqIEJpZ0ludChleHApOwogIGlmIChuIDwgMW4gfHwgbiA+IDEwbiAqKiA0OG4pIHRocm93IG5ldyBSYW5nZUVycm9yKCdTdXBwb3J0ZWQgcmFuZ2U6IDEgdGhyb3VnaCAxZTQ4IG1hdGNoZXMuJyk7CiAgcmV0dXJuIG47Cn0KZnVuY3Rpb24gcGFja2FnaW5nKGMpIHsKICBjb25zdCBib3ggPSBwYXJzZUNvdW50KGMubWF0Y2hlc1BlckJveCksIGNhc2VDb3VudCA9IGJveCAqIHBhcnNlQ291bnQoYy5ib3hlc1BlckNhc2UpOwogIGNvbnN0IHBhbGxldCA9IGNhc2VDb3VudCAqIHBhcnNlQ291bnQoYy5jYXNlc1BlclBhbGxldCksIHRydWNrID0gcGFsbGV0ICogcGFyc2VDb3VudChjLnBhbGxldHNQZXJUcnVjayk7CiAgcmV0dXJuIHtib3gsIGNhc2U6IGNhc2VDb3VudCwgcGFsbGV0LCB0cnVja307Cn0KY29uc3QgUFJFU0VUUyA9IFsKIFsnb25lJywnT25lIG1hdGNoJywnMSddLCBbJ3BvY2tldCcsJ0EgcG9ja2V0ZnVsJywnMTAnXSwgWydib3gnLCdPbmUgYm94JyxudWxsXSwgWydib3hlcycsJ1RlbiBib3hlcycsbnVsbF0sCiBbJ3ZpZGVvJywnMTYzLW1hdGNoIGRlbW9uc3RyYXRpb24nLCcxNjMnXSwgWydjbGFzc3Jvb20nLCdBIGNsYXNzcm9vbScsJzUwMCddLCBbJ3Rob3VzYW5kJywnT25lIHRob3VzYW5kJywnMTAwMCddLAogWydjYXNlJywnT25lIGNhc2UnLG51bGxdLCBbJ2Nhc2VzJywnMTAwIGNhc2VzJyxudWxsXSwgWydwYWxsZXQnLCdBIHBhbGxldCcsbnVsbF0sIFsncGFsbGV0cycsJ1RlbiBwYWxsZXRzJyxudWxsXSwKIFsndHJ1Y2snLCdBIHRydWNrbG9hZCcsbnVsbF0sIFsnZmxlZXQnLCdUZW4gdHJ1Y2tsb2FkcycsbnVsbF0sIFsnd2FyZWhvdXNlJywnMTAwIHRydWNrbG9hZHMnLG51bGxdLAogWydtaWxsaW9uJywnT25lIG1pbGxpb24nLCcxZTYnXSwgWyd0ZW5taWxsaW9uJywnVGVuIG1pbGxpb24nLCcxZTcnXSwgWydodW5kcmVkbWlsbGlvbicsJzEwMCBtaWxsaW9uJywnMWU4J10sCiBbJ2JpbGxpb24nLCdPbmUgYmlsbGlvbicsJzFlOSddLCBbJ3RlbmJpbGxpb24nLCdUZW4gYmlsbGlvbicsJzFlMTAnXSwgWydodW5kcmVkYmlsbGlvbicsJzEwMCBiaWxsaW9uJywnMWUxMSddLAogWyd0cmlsbGlvbicsJ09uZSB0cmlsbGlvbicsJzFlMTInXSwgWydxdWFkcmlsbGlvbicsJ09uZSBxdWFkcmlsbGlvbicsJzFlMTUnXSwgWydxdWludGlsbGlvbicsJ09uZSBxdWludGlsbGlvbicsJzFlMTgnXSwKIFsnc2V4dGlsbGlvbicsJ09uZSBzZXh0aWxsaW9uJywnMWUyMSddLCBbJ3NlcHRpbGxpb24nLCdPbmUgc2VwdGlsbGlvbicsJzFlMjQnXSwKIFsnYWxsJywnQWxsIG1hdGNoZXMgZXZlciBjcmVhdGVkKicsJzFlMjQnXSwgWydjdXN0b20nLCdDdXN0b20gcXVhbnRpdHknLG51bGxdCl07CmZ1bmN0aW9uIHByZXNldENvdW50KGtleSwgYykgewogY29uc3QgcCA9IHBhY2thZ2luZyhjKSwgaXRlbSA9IFBSRVNFVFMuZmluZCh4PT54WzBdPT09a2V5KTsKIGNvbnN0IG11bHRpcGxpZXJzID0ge2JveDpwLmJveCwgYm94ZXM6MTBuKnAuYm94LCBjYXNlOnAuY2FzZSwgY2FzZXM6MTAwbipwLmNhc2UsIHBhbGxldDpwLnBhbGxldCwgcGFsbGV0czoxMG4qcC5wYWxsZXQsIHRydWNrOnAudHJ1Y2ssIGZsZWV0OjEwbipwLnRydWNrLCB3YXJlaG91c2U6MTAwbipwLnRydWNrfTsKIHJldHVybiAobXVsdGlwbGllcnNba2V5XSB8fCAoaXRlbT8uWzJdID8gcGFyc2VDb3VudChpdGVtWzJdKSA6IHBhcnNlQ291bnQoYy5xdWFudGl0eSkpKS50b1N0cmluZygpOwp9CmZ1bmN0aW9uIHZhbGlkYXRlQ29uZmlnKGlucHV0ID0ge30pIHsKIGNvbnN0IGMgPSB7Li4uREVGQVVMVFN9OwogZm9yIChjb25zdCBrIG9mIE9iamVjdC5rZXlzKERFRkFVTFRTKSkgaWYgKE9iamVjdC5oYXNPd24oaW5wdXQsaykpIGNba109aW5wdXRba107CiBjLnF1YW50aXR5ID0gcGFyc2VDb3VudChjLnF1YW50aXR5KS50b1N0cmluZygpOyBjLnNlZWQ9U3RyaW5nKGMuc2VlZCkuc2xpY2UoMCwyNTYpOwogZm9yKGNvbnN0IGsgb2YgWydtYXRjaGVzUGVyQm94JywnYm94ZXNQZXJDYXNlJywnY2FzZXNQZXJQYWxsZXQnLCdwYWxsZXRzUGVyVHJ1Y2snLCdleHBsaWNpdExpbWl0J10pIGNba109cGFyc2VDb3VudChjW2tdKS50b1N0cmluZygpOwogY29uc3QgcmFuZ2VzID0ge2xlbmd0aE1tOlsxLDUwMF0sc3BhY2luZ01tOlswLjEsNTAwMF0sc2hhZnRXaWR0aE1tOlswLjEsMTBdLGhlYWRSYWRpdXNNbTpbMC4xLDE1XSxib2FyZFdpZHRoTW06WzEwMCwxMDAwMF0sYm9hcmREZXB0aE1tOlsxMDAsMTAwMDBdLGxpbmVXaWR0aE1tOlswLDIwXSxyZW5kZXJMaW1pdDpbMSw1MDAwMF0sYmF0Y2hTaXplOlsxMDAsMTAwMDAwMF0sZHJvcEhlaWdodE1tOlsxMCwyMDAwXSxncmF2aXR5OlswLjEsMzBdLGZyaWN0aW9uOlswLDJdLHJlc3RpdHV0aW9uOlswLDFdLGRlbnNpdHk6WzUwLDMwMDBdLGhlYWREZW5zaXR5Ols1MCwxMDAwMF0sYW5ndWxhclNwZWVkOlswLDEwMF0sbGF0ZXJhbFNwZWVkOlswLDVdLHZlcnRpY2FsU3BlZWQ6Wy01LDVdLHdpbmRYOlstMTAsMTBdLHdpbmRaOlstMTAsMTBdLGRyYWc6WzAsNV0sYW5ndWxhckRhbXBpbmc6WzAsNV0sdGlsdERlZzpbLTI1LDI1XSxzZXR0bGVTcGVlZDpbMC4wMDAxLDAuMDVdLHNldHRsZUFuZ3VsYXI6WzAuMDAxLDFdLHNldHRsZVNlY29uZHM6WzAuMSwzXSxtYXhQaHlzaWNhbFNlY29uZHM6WzEsMTIwXSx0aW1lU3RlcDpbMS8xMDAwLDEvNjBdLHNwZWVkOlswLjEsMjBdLHRhcmdldEVycm9yOlsxZS02LDFdfTsKIGZvcihjb25zdCBbayxbbG8saGldXSBvZiBPYmplY3QuZW50cmllcyhyYW5nZXMpKSB7IGNvbnN0IHY9TnVtYmVyKGNba10pOyBpZighTnVtYmVyLmlzRmluaXRlKHYpfHx2PGxvfHx2PmhpKSB0aHJvdyBuZXcgUmFuZ2VFcnJvcihgJHtrfSBtdXN0IGJlICR7bG994oCTJHtoaX0uYCk7IGNba109djsgfQogZm9yKGNvbnN0IGsgb2YgWydyZW5kZXJMaW1pdCcsJ2JhdGNoU2l6ZSddKSBpZighTnVtYmVyLmlzSW50ZWdlcihjW2tdKSkgdGhyb3cgbmV3IFJhbmdlRXJyb3IoYCR7a30gbXVzdCBiZSBhbiBpbnRlZ2VyLmApOwogY29uc3QgZW51bXMgPSB7bW9kZTpbJ2lkZWFsJywncGh5c2ljcycsJ2h5YnJpZCddLGJhY2tlbmQ6WydhdXRvJywnZXhwbGljaXQnLCdhZ2dyZWdhdGUnXSxpbnRlcnZhbDpbJ3dpbHNvbicsJ25vcm1hbCcsJ2Nsb3BwZXItcGVhcnNvbiddLGJvdW5kYXJ5OlsnaW5maW5pdGUnLCdmaW5pdGUnXSxlZGdlUG9saWN5OlsnZGlzY2FyZCcsJ2ZhaWxlZCcsJ2tlZXAnLCdyZXRyeSddLGNyb3NzaW5nOlsnY2VudGVybGluZScsJ3BoeXNpY2FsJywndmlzdWFsJ10sY2FtZXJhOlsndGFibGV0b3AnLCd0b3AnLCdtYWNybycsJ2ZyZWUnXSxzdXJmYWNlOlsncGFwZXInLCdjYXJkYm9hcmQnLCd3b29kJywnbGFiJ10scXVhbGl0eTpbJ3BlcmZvcm1hbmNlJywnYmFsYW5jZWQnLCdoaWdoJywndWx0cmEnLCdjaW5lbWF0aWMnXSx0aHJvd1BhdHRlcm46WydzY2F0dGVyJywnZ2VudGxlJywnaGFuZGZ1bCcsJ3BvdXInLCdyYWluJ10sb3ZlcmxheTpbJ25vbmUnLCdjcm9zc2luZ3MnLCdjZW50ZXJzJywncGFyYW1ldGVyJywnb3JpZW50YXRpb24nXX07CiBmb3IoY29uc3QgW2ssYWxsb3dlZF0gb2YgT2JqZWN0LmVudHJpZXMoZW51bXMpKSBpZighYWxsb3dlZC5pbmNsdWRlcyhjW2tdKSkgdGhyb3cgbmV3IFJhbmdlRXJyb3IoYEludmFsaWQgJHtrfS5gKTsKIGZvcihjb25zdCBrIG9mIFsnaW5kZXBlbmRlbnQnLCdjaGFsbGVuZ2UnLCdyZWR1Y2VkTW90aW9uJ10pIGNba109Qm9vbGVhbihjW2tdKTsKIGlmKGMuaGVhZFJhZGl1c01tKjI+PWMubGVuZ3RoTW0gfHwgYy5zaGFmdFdpZHRoTW0+PWMubGVuZ3RoTW0pIHRocm93IG5ldyBSYW5nZUVycm9yKCdUaGUgaGVhZC9zaGFmdCBtdXN0IGJlIHNtYWxsZXIgdGhhbiB0b3RhbCBtYXRjaCBsZW5ndGguJyk7CiBpZihjLm1vZGU9PT0ncGh5c2ljcycgJiYgIU51bWJlci5pc1NhZmVJbnRlZ2VyKE51bWJlcihjLnF1YW50aXR5KSkpIHRocm93IG5ldyBSYW5nZUVycm9yKCdQaHlzaWNhbCBib2R5IGNvdW50cyBtdXN0IGJlIGV4YWN0bHkgcmVwcmVzZW50YWJsZSBhcyBKYXZhU2NyaXB0IGludGVnZXJzIChhdCBtb3N0IDksMDA3LDE5OSwyNTQsNzQwLDk5MSkuJyk7CiBpZihjLm1vZGU9PT0ncGh5c2ljcycgJiYgYy5ib3VuZGFyeT09PSdpbmZpbml0ZScpIGMuYm91bmRhcnk9J2Zpbml0ZSc7CiBpZihjLmJvdW5kYXJ5PT09J2Zpbml0ZScgJiYgYy5lZGdlUG9saWN5PT09J3JldHJ5JyAmJiAoYy5sZW5ndGhNbT5NYXRoLm1pbihjLmJvYXJkV2lkdGhNbSxjLmJvYXJkRGVwdGhNbSkqMC45KSkgdGhyb3cgbmV3IFJhbmdlRXJyb3IoJ1JldHJ5IHJlcXVpcmVzIGEgYm9hcmQgYXBwcmVjaWFibHkgbGFyZ2VyIHRoYW4gYSBtYXRjaC4nKTsKIGlmKGMuY2hhbGxlbmdlICYmIChjLm1vZGU9PT0ncGh5c2ljcyd8fGMuY3Jvc3NpbmchPT0nY2VudGVybGluZSd8fGMuYm91bmRhcnkhPT0naW5maW5pdGUnKSkgdGhyb3cgbmV3IFJhbmdlRXJyb3IoJ1RoZSBjb25maWRlbmNlIGNoYWxsZW5nZSByZXF1aXJlcyBpZGVhbCwgaW5maW5pdGUtcGxhbmUsIGNlbnRlcmxpbmUgdHJpYWxzLicpOwogaWYoYy5wcmVzZXQhPT0nYWxsJyYmYy5wcmVzZXQhPT0nY3VzdG9tJyYmcHJlc2V0Q291bnQoYy5wcmVzZXQsYykhPT1jLnF1YW50aXR5KWMucHJlc2V0PSdjdXN0b20nOwogcmV0dXJuIGM7Cn0KZnVuY3Rpb24gY2hvb3NlQmFja2VuZChjKSB7CiBjb25zdCBuID0gQmlnSW50KGMucXVhbnRpdHkpOwogaWYoYy5tb2RlPT09J3BoeXNpY3MnKSByZXR1cm4gJ3BoeXNpY3MnOwogaWYoYy5iYWNrZW5kPT09J2FnZ3JlZ2F0ZScgfHwgKGMuYmFja2VuZD09PSdhdXRvJyAmJiBuPkJpZ0ludChjLmV4cGxpY2l0TGltaXQpKSkgewogIGlmKGMuYm91bmRhcnkhPT0naW5maW5pdGUnIHx8IGMuY3Jvc3NpbmchPT0nY2VudGVybGluZScpIHRocm93IG5ldyBSYW5nZUVycm9yKCdBZ2dyZWdhdGUgc2FtcGxpbmcgc3VwcG9ydHMgb25seSBpZGVhbCBpbmZpbml0ZS1wbGFuZSBjZW50ZXJsaW5lIGdlb21ldHJ5LicpOwogIGlmKGMubGVuZ3RoTW0+Yy5zcGFjaW5nTW0gJiYgbj4xMDAwMDAwMDAwbikgdGhyb3cgbmV3IFJhbmdlRXJyb3IoJ0xvbmctbmVlZGxlIGFnZ3JlZ2F0ZSBpcyBsaW1pdGVkIHRvIDFlOSB0cmlhbHMgYmVjYXVzZSBpdHMgY29lZmZpY2llbnQgdXNlcyBmbG9hdGluZy1wb2ludCB0cmlnb25vbWV0cnkuIFVzZSBMIOKJpCBEIGF0IGFzdHJvbm9taWNhbCBzY2FsZXMuJyk7CiAgcmV0dXJuICdhZ2dyZWdhdGUnOwogfQogaWYobj4xMDAwMDAwMDAwbikgdGhyb3cgbmV3IFJhbmdlRXJyb3IoJ0V4cGxpY2l0IHNhbXBsaW5nIGlzIGNhcHBlZCBhdCAxZTkgdHJpYWxzOyB1c2UgYWdncmVnYXRlIGZvciBsYXJnZXIgY291bnRzLicpOwogcmV0dXJuICdleHBsaWNpdCc7Cn0KCnJldHVybiB7VkVSU0lPTixERUZBVUxUUyxwYXJzZUNvdW50LHBhY2thZ2luZyxQUkVTRVRTLHByZXNldENvdW50LHZhbGlkYXRlQ29uZmlnLGNob29zZUJhY2tlbmR9Owp9KSgpOwpjb25zdCBNNT0oKCk9PnsKLyoqIHhvc2hpcm8xMjgqKiB2MSB3aXRoIGEgZGV0ZXJtaW5pc3RpYywgZG9tYWluLXNlcGFyYXRlZCBVVEYtMTYgc2VlZCBleHBhbnNpb24uCiAqIE5vdCBjcnlwdG9ncmFwaGljLiBPbmUgY29tcHV0YXRpb25hbCB3b3JrZXI7IG5vIGNsYWltIG9mIGFyYml0cmFyeSBwYXJhbGxlbCBzdHJlYW1zLgogKiBSZWZlcmVuY2U6IGh0dHBzOi8vcHJuZy5kaS51bmltaS5pdC94b3NoaXJvMTI4c3RhcnN0YXIuYwogKi8KZnVuY3Rpb24gaGFzaFNlZWQodGV4dCkgewogIGxldCBoID0gMTc3OTAzMzcwMyBeIHRleHQubGVuZ3RoOwogIGZvciAobGV0IGkgPSAwOyBpIDwgdGV4dC5sZW5ndGg7IGkrKykgeyBoID0gTWF0aC5pbXVsKGggXiB0ZXh0LmNoYXJDb2RlQXQoaSksIDM0MzI5MTgzNTMpOyBoID0gKGggPDwgMTMpIHwgKGggPj4+IDE5KTsgfQogIHJldHVybiAoKSA9PiB7IGggPSBNYXRoLmltdWwoaCBeIChoID4+PiAxNiksIDIyNDY4MjI1MDcpOyBoID0gTWF0aC5pbXVsKGggXiAoaCA+Pj4gMTMpLCAzMjY2NDg5OTA5KTsgcmV0dXJuIChoIF49IGggPj4+IDE2KSA+Pj4gMDsgfTsKfQpjb25zdCByb3RsID0gKHgsIGspID0+ICh4IDw8IGspIHwgKHggPj4+ICgzMiAtIGspKTsKY2xhc3MgUk5HIHsKICBzdGF0aWMgaWQgPSAneG9zaGlybzEyOCoqLzE7IHNlZWQtZXhwYW5zaW9uPXhtdXIzLXV0ZjE2LzE7IHVuaWZvcm09b3BlbjUyLzEnOwogIGNvbnN0cnVjdG9yKHNlZWQsIGRvbWFpbiA9ICdleHBlcmltZW50JykgewogICAgY29uc3QgaCA9IGhhc2hTZWVkKEpTT04uc3RyaW5naWZ5KFtTdHJpbmcoc2VlZCksIGRvbWFpbl0pKTsKICAgIHRoaXMucyA9IFtoKCksIGgoKSwgaCgpLCBoKCldOyBpZiAodGhpcy5zLmV2ZXJ5KHggPT4geCA9PT0gMCkpIHRoaXMuc1swXSA9IDE7CiAgfQogIHVpbnQzMigpIHsKICAgIGNvbnN0IHMgPSB0aGlzLnM7IGNvbnN0IHJlc3VsdCA9IE1hdGguaW11bChyb3RsKE1hdGguaW11bChzWzFdLCA1KSwgNyksIDkpID4+PiAwOyBjb25zdCB0ID0gc1sxXSA8PCA5OwogICAgc1syXSBePSBzWzBdOyBzWzNdIF49IHNbMV07IHNbMV0gXj0gc1syXTsgc1swXSBePSBzWzNdOyBzWzJdIF49IHQ7IHNbM10gPSByb3RsKHNbM10sIDExKTsKICAgIHJldHVybiByZXN1bHQ7CiAgfQogIC8vIE9wZW4gKDAsMSkgdmFyaWF0ZXMgd2l0aCA1MiByYW5kb20gYml0cywgc2FmZSBmb3IgbG9nKCkgYW5kIGdhbW1hIHJlamVjdGlvbi4KICB1bmlmb3JtKCkgeyByZXR1cm4gKCh0aGlzLnVpbnQzMigpID4+PiA2KSAqIDY3MTA4ODY0ICsgKHRoaXMudWludDMyKCkgPj4+IDYpICsgMC41KSAvIDQ1MDM1OTk2MjczNzA0OTY7IH0KICBub3JtYWwoKSB7IHJldHVybiBNYXRoLnNxcnQoLTIgKiBNYXRoLmxvZyh0aGlzLnVuaWZvcm0oKSkpICogTWF0aC5jb3MoMiAqIE1hdGguUEkgKiB0aGlzLnVuaWZvcm0oKSk7IH0KICBxdWF0ZXJuaW9uKCkgewogICAgLy8gVW5pZm9ybSBTTygzKSwgbm90IHVuaWZvcm0gRXVsZXIgYW5nbGVzLiBTaG9lbWFrZSdzIGNvbnN0cnVjdGlvbi4KICAgIGNvbnN0IHUgPSB0aGlzLnVuaWZvcm0oKSwgYSA9IDIgKiBNYXRoLlBJICogdGhpcy51bmlmb3JtKCksIGIgPSAyICogTWF0aC5QSSAqIHRoaXMudW5pZm9ybSgpOwogICAgcmV0dXJuIHt4OiBNYXRoLnNxcnQoMS11KSpNYXRoLnNpbihhKSwgeTogTWF0aC5zcXJ0KDEtdSkqTWF0aC5jb3MoYSksIHo6IE1hdGguc3FydCh1KSpNYXRoLnNpbihiKSwgdzogTWF0aC5zcXJ0KHUpKk1hdGguY29zKGIpfTsKICB9Cn0KZnVuY3Rpb24gbmV3U2VlZCgpIHsKICBjb25zdCBhID0gbmV3IFVpbnQzMkFycmF5KDIpOyBnbG9iYWxUaGlzLmNyeXB0by5nZXRSYW5kb21WYWx1ZXMoYSk7IHJldHVybiBbLi4uYV0ubWFwKHggPT4geC50b1N0cmluZygxNikucGFkU3RhcnQoOCwnMCcpKS5qb2luKCcnKTsKfQoKcmV0dXJuIHtSTkcsbmV3U2VlZH07Cn0pKCk7CmNvbnN0IE03PSgoKT0+ewovKiogOTAtZGVjaW1hbCBmaXhlZC1wb2ludCBhcml0aG1ldGljIGZvciBjb3VudHMsIHByb2JhYmlsaXRpZXMsIGFuZCBpbnRlcnZhbHMuCiAqIE5vIGNvbnZlcnNpb24gb2YgYXN0cm9ub21pY2FsIGludGVnZXIgY291bnRzIHRvIGZsb2F0aW5nIHBvaW50IGluIGFyaXRobWV0aWMuCiAqIFRyYW5zY2VuZGVudGFsIGNhbGN1bGF0aW9ucyBvdXRzaWRlIHRoaXMgbW9kdWxlIGFyZSBleHBsaWNpdGx5IHByZWNpc2lvbi1saW1pdGVkLgogKi8KY29uc3QgRElHSVRTID0gOTA7CmNvbnN0IFNDQUxFID0gMTBuICoqIEJpZ0ludChESUdJVFMpOwpmdW5jdGlvbiBpc3FydChuKSB7CiAgaWYgKG4gPCAwbikgdGhyb3cgbmV3IFJhbmdlRXJyb3IoJ1NxdWFyZSByb290IG9mIG5lZ2F0aXZlIG51bWJlcicpOwogIGlmIChuIDwgMm4pIHJldHVybiBuOwogIGxldCB4ID0gMW4gPDwgQmlnSW50KE1hdGguY2VpbChuLnRvU3RyaW5nKDIpLmxlbmd0aCAvIDIpKTsKICBmb3IgKDs7KSB7IGNvbnN0IHkgPSAoeCArIG4gLyB4KSAvIDJuOyBpZiAoeSA+PSB4KSByZXR1cm4geDsgeCA9IHk7IH0KfQpjbGFzcyBGIHsKICBjb25zdHJ1Y3RvcihyYXcpIHsgdGhpcy5yYXcgPSByYXc7IH0KICBzdGF0aWMgb2YodmFsdWUpIHsKICAgIGlmICh2YWx1ZSBpbnN0YW5jZW9mIEYpIHJldHVybiB2YWx1ZTsKICAgIGlmICh0eXBlb2YgdmFsdWUgPT09ICdiaWdpbnQnKSByZXR1cm4gbmV3IEYodmFsdWUgKiBTQ0FMRSk7CiAgICBjb25zdCBzID0gU3RyaW5nKHZhbHVlKS50cmltKCk7CiAgICBjb25zdCBtID0gL14oWystXT8pKFxkKykoPzpcLihcZCopKT8oPzplKFsrLV0/XGQrKSk/JC9pLmV4ZWMocyk7CiAgICBpZiAoIW0pIHRocm93IG5ldyBUeXBlRXJyb3IoYE5vdCBhIGZpbml0ZSBkZWNpbWFsOiAke3N9YCk7CiAgICBjb25zdCBleHBvbmVudCA9IE51bWJlcihtWzRdIHx8IDApOwogICAgaWYgKCFOdW1iZXIuaXNTYWZlSW50ZWdlcihleHBvbmVudCkgfHwgTWF0aC5hYnMoZXhwb25lbnQpID4gNDAwKSB0aHJvdyBuZXcgUmFuZ2VFcnJvcignRGVjaW1hbCBleHBvbmVudCBvdXQgb2YgcmFuZ2UnKTsKICAgIGNvbnN0IGZyYWMgPSBtWzNdIHx8ICcnOyBjb25zdCBzaGlmdCA9IERJR0lUUyArIGV4cG9uZW50IC0gZnJhYy5sZW5ndGg7CiAgICBjb25zdCBhID0gQmlnSW50KG1bMl0gKyBmcmFjKTsgY29uc3Qgc2lnbiA9IG1bMV0gPT09ICctJyA/IC0xbiA6IDFuOwogICAgcmV0dXJuIG5ldyBGKHNpZ24gKiAoc2hpZnQgPj0gMCA/IGEgKiAxMG4gKiogQmlnSW50KHNoaWZ0KSA6IGEgLyAxMG4gKiogQmlnSW50KC1zaGlmdCkpKTsKICB9CiAgYWRkKGIpIHsgcmV0dXJuIG5ldyBGKHRoaXMucmF3ICsgRi5vZihiKS5yYXcpOyB9CiAgc3ViKGIpIHsgcmV0dXJuIG5ldyBGKHRoaXMucmF3IC0gRi5vZihiKS5yYXcpOyB9CiAgbXVsKGIpIHsgcmV0dXJuIG5ldyBGKHRoaXMucmF3ICogRi5vZihiKS5yYXcgLyBTQ0FMRSk7IH0KICBkaXYoYikgeyBjb25zdCBkID0gRi5vZihiKS5yYXc7IGlmIChkID09PSAwbikgdGhyb3cgbmV3IFJhbmdlRXJyb3IoJ0RpdmlzaW9uIGJ5IHplcm8nKTsgcmV0dXJuIG5ldyBGKHRoaXMucmF3ICogU0NBTEUgLyBkKTsgfQogIHNxcnQoKSB7IHJldHVybiBuZXcgRihpc3FydCh0aGlzLnJhdyAqIFNDQUxFKSk7IH0KICBhYnMoKSB7IHJldHVybiBuZXcgRih0aGlzLnJhdyA8IDBuID8gLXRoaXMucmF3IDogdGhpcy5yYXcpOyB9CiAgbWluKGIpIHsgYiA9IEYub2YoYik7IHJldHVybiB0aGlzLnJhdyA8IGIucmF3ID8gdGhpcyA6IGI7IH0KICBtYXgoYikgeyBiID0gRi5vZihiKTsgcmV0dXJuIHRoaXMucmF3ID4gYi5yYXcgPyB0aGlzIDogYjsgfQogIHJvdW5kSW50KCkgeyByZXR1cm4gdGhpcy5yYXcgPCAwbiA/IC0oKC10aGlzLnJhdyArIFNDQUxFIC8gMm4pIC8gU0NBTEUpIDogKHRoaXMucmF3ICsgU0NBTEUgLyAybikgLyBTQ0FMRTsgfQogIHRvTnVtYmVyKCkgeyByZXR1cm4gTnVtYmVyKHRoaXMucmF3KSAvIE51bWJlcihTQ0FMRSk7IH0KICB0b1N0cmluZyhwbGFjZXMgPSA0MCkgewogICAgY29uc3QgbmVnID0gdGhpcy5yYXcgPCAwbjsgY29uc3QgdiA9IG5lZyA/IC10aGlzLnJhdyA6IHRoaXMucmF3OwogICAgY29uc3QgZnJhYyA9ICh2ICUgU0NBTEUpLnRvU3RyaW5nKCkucGFkU3RhcnQoRElHSVRTLCAnMCcpLnNsaWNlKDAsIHBsYWNlcykucmVwbGFjZSgvMCskLywgJycpOwogICAgcmV0dXJuIGAke25lZyA/ICctJyA6ICcnfSR7diAvIFNDQUxFfSR7ZnJhYyA/ICcuJyArIGZyYWMgOiAnJ31gOwogIH0KfQpjb25zdCBQSSA9IEYub2YoJzMuMTQxNTkyNjUzNTg5NzkzMjM4NDYyNjQzMzgzMjc5NTAyODg0MTk3MTY5Mzk5Mzc1MTA1ODIwOTc0OTQ0NTkyMzA3ODE2NDA2Mjg2MjA4OTk4NjI4MDM0ODI1Jyk7CmNvbnN0IFo5NSA9IEYub2YoJzEuOTU5OTYzOTg0NTQwMDU0MjM1NTI0NTk0NDMwNTIwNTUxNTI4Jyk7CgpyZXR1cm4ge0RJR0lUUyxTQ0FMRSxpc3FydCxGLFBJLFo5NX07Cn0pKCk7CmNvbnN0IE02PSgoKT0+ewpjb25zdCB7RiwgUEl9PU03OwpmdW5jdGlvbiBjb2VmZmljaWVudChsZW5ndGgsIHNwYWNpbmcpIHsKIGNvbnN0IHI9Ri5vZihsZW5ndGgpLmRpdihzcGFjaW5nKTsKIGlmKHIucmF3PD1GLm9mKDEpLnJhdykgcmV0dXJuIHIubXVsKDIpOwogY29uc3QgeD1yLnRvTnVtYmVyKCksIHJvb3Q9TWF0aC5zcXJ0KCh4LTEpKih4KzEpKTsKIHJldHVybiBGLm9mKDIqKDEvKHgrcm9vdCkrTWF0aC5hY29zKDEveCkpKTsKfQpmdW5jdGlvbiBwcm9iYWJpbGl0eShsZW5ndGgsIHNwYWNpbmcpIHtyZXR1cm4gY29lZmZpY2llbnQobGVuZ3RoLHNwYWNpbmcpLmRpdihQSSk7fQpmdW5jdGlvbiBtb2R1bG8oeCxkKSB7cmV0dXJuICgoeCVkKStkKSVkO30KZnVuY3Rpb24gbmVhcmVzdERpc3RhbmNlKHgsZCkge2NvbnN0IHU9bW9kdWxvKHgsZCk7cmV0dXJuIE1hdGgubWluKHUsZC11KTt9CmZ1bmN0aW9uIHNlZ21lbnRDcm9zc2VzKHgxLHgyLGQsbGluZVdpZHRoPTApIHsKIGNvbnN0IGxvPU1hdGgubWluKHgxLHgyKS1saW5lV2lkdGgvMiwgaGk9TWF0aC5tYXgoeDEseDIpK2xpbmVXaWR0aC8yOwogLy8gRW5kcG9pbnQgdG91Y2hpbmcgY291bnRzLiBBIHRvbGVyYW5jZSBtdWNoIHNtYWxsZXIgdGhhbiB0aGUgcGh5c2ljYWwgc29sdmVyIHRvbGVyYW5jZS4KIGNvbnN0IGVwcz0xZS0xMipNYXRoLm1heCgxLGQsTWF0aC5hYnMobG8pLE1hdGguYWJzKGhpKSk7CiByZXR1cm4gTWF0aC5jZWlsKChsby1lcHMpL2QpPD1NYXRoLmZsb29yKChoaStlcHMpL2QpOwp9CmZ1bmN0aW9uIHF1YXRlcm5pb25BeGlzKHEpIHsgLy8gbG9jYWwgK1ggZXhwcmVzc2VkIGluIHdvcmxkIGNvb3JkaW5hdGVzCiByZXR1cm4ge3g6MS0yKihxLnkqcS55K3EueipxLnopLHk6MioocS54KnEueStxLncqcS56KSx6OjIqKHEueCpxLnotcS53KnEueSl9Owp9CmZ1bmN0aW9uIHJvdGF0ZVZlY3Rvcih2LHEpIHsKIGNvbnN0IHR4PTIqKHEueSp2LnotcS56KnYueSksdHk9MioocS56KnYueC1xLngqdi56KSx0ej0yKihxLngqdi55LXEueSp2LngpOwogcmV0dXJuIHt4OnYueCtxLncqdHgrcS55KnR6LXEueip0eSx5OnYueStxLncqdHkrcS56KnR4LXEueCp0eix6OnYueitxLncqdHorcS54KnR5LXEueSp0eH07Cn0KZnVuY3Rpb24gbWVhc3VyZWRDcm9zc2luZyhjZW50ZXIsIHEsIGMpIHsKIGNvbnN0IGF4aXM9cXVhdGVybmlvbkF4aXMocSksIEw9Yy5sZW5ndGhNbS8xMDAwLCBEPWMuc3BhY2luZ01tLzEwMDA7CiBpZihjLmNyb3NzaW5nPT09J2NlbnRlcmxpbmUnKSByZXR1cm4gc2VnbWVudENyb3NzZXMoY2VudGVyLngtYXhpcy54KkwvMixjZW50ZXIueCtheGlzLngqTC8yLEQpOwogLy8gR2VvbWV0cnkgbWF0Y2hlcyB0aGUgYWRhcHRlcjogc3F1YXJlLXNlY3Rpb24gc2hhZnQgcGx1cyBzcGhlcmljYWwgaGVhZCwgbm90IGEgdGhpY2tlbmVkIGNlbnRlcmxpbmUgYXBwcm94aW1hdGlvbi4KIGNvbnN0IHc9Yy5zaGFmdFdpZHRoTW0vMTAwMCwgcj1jLmhlYWRSYWRpdXNNbS8xMDAwLCBzaGFmdExlbj1MLTIqcjsKIGNvbnN0IHNoYWZ0Q2VudGVyPWNlbnRlci54LWF4aXMueCpyOwogY29uc3QgYXk9cm90YXRlVmVjdG9yKHt4OjAseToxLHo6MH0scSksIGF6PXJvdGF0ZVZlY3Rvcih7eDowLHk6MCx6OjF9LHEpOwogY29uc3Qgc2hhZnRFeHRlbnQ9TWF0aC5hYnMoYXhpcy54KSpzaGFmdExlbi8yKyhNYXRoLmFicyhheS54KStNYXRoLmFicyhhei54KSkqdy8yOwogY29uc3QgaGVhZENlbnRlcj1jZW50ZXIueCtheGlzLngqKEwvMi1yKSwgc3RyaXBlPWMuY3Jvc3Npbmc9PT0ndmlzdWFsJz9jLmxpbmVXaWR0aE1tLzEwMDA6MDsKIHJldHVybiBzZWdtZW50Q3Jvc3NlcyhzaGFmdENlbnRlci1zaGFmdEV4dGVudCxzaGFmdENlbnRlcitzaGFmdEV4dGVudCxELHN0cmlwZSl8fHNlZ21lbnRDcm9zc2VzKGhlYWRDZW50ZXItcixoZWFkQ2VudGVyK3IsRCxzdHJpcGUpOwp9Ci8qKiBXb3JsZC1heGlzIGJvdW5kcyBvZiB0aGUgYWN0dWFsIGNvbXBvdW5kIHNoYWZ0ICsgc3BoZXJpY2FsIGhlYWQsIGluIG1ldGVycy4gKi8KZnVuY3Rpb24gcGh5c2ljYWxCb3VuZHMoY2VudGVyLHEsYyl7CiBjb25zdCBhPXF1YXRlcm5pb25BeGlzKHEpLGI9cm90YXRlVmVjdG9yKHt4OjAseToxLHo6MH0scSksZD1yb3RhdGVWZWN0b3Ioe3g6MCx5OjAsejoxfSxxKSxyPWMuaGVhZFJhZGl1c01tLzEwMDAsTD1jLmxlbmd0aE1tLzEwMDAsdz1jLnNoYWZ0V2lkdGhNbS8xMDAwOwogY29uc3QgYm91bmRzPXttaW46e30sbWF4Ont9fTsKIGZvcihjb25zdCBrIG9mIFsneCcsJ3knLCd6J10pe2NvbnN0IHNoYWZ0Q2VudGVyPWNlbnRlcltrXS1hW2tdKnIsaGVhZENlbnRlcj1jZW50ZXJba10rYVtrXSooTC8yLXIpLGV4dGVudD1NYXRoLmFicyhhW2tdKSooTC0yKnIpLzIrKE1hdGguYWJzKGJba10pK01hdGguYWJzKGRba10pKSp3LzI7Ym91bmRzLm1pbltrXT1NYXRoLm1pbihzaGFmdENlbnRlci1leHRlbnQsaGVhZENlbnRlci1yKTtib3VuZHMubWF4W2tdPU1hdGgubWF4KHNoYWZ0Q2VudGVyK2V4dGVudCxoZWFkQ2VudGVyK3IpO30KIHJldHVybiBib3VuZHM7Cn0KZnVuY3Rpb24gdHJpYWwocm5nLGMsaWQpIHsKIGNvbnN0IEQ9Yy5zcGFjaW5nTW0vMTAwMCxMPWMubGVuZ3RoTW0vMTAwMDsKIC8vIHRoZXRhIG1lYXN1cmVkIGZyb20gYm9hcmQgbGluZXMgKHRoZSArWiBheGlzKSwgd2l0aCB4IHRoZSBwZXJwZW5kaWN1bGFyIGRpcmVjdGlvbi4KIGNvbnN0IHU9cm5nLnVuaWZvcm0oKSwgdGhldGE9TWF0aC5QSSpybmcudW5pZm9ybSgpOwogY29uc3QgeD1jLmJvdW5kYXJ5PT09J2luZmluaXRlJz91KkQ6KHUtMC41KSpjLmJvYXJkV2lkdGhNbS8xMDAwOwogY29uc3Qgej1jLmJvdW5kYXJ5PT09J2luZmluaXRlJz8wOihybmcudW5pZm9ybSgpLTAuNSkqYy5ib2FyZERlcHRoTW0vMTAwMDsKIGNvbnN0IGF4PU1hdGguc2luKHRoZXRhKSxhej1NYXRoLmNvcyh0aGV0YSksIHE9e3g6MCx5Ok1hdGguc2luKCh0aGV0YS1NYXRoLlBJLzIpLzIpLHo6MCx3Ok1hdGguY29zKCh0aGV0YS1NYXRoLlBJLzIpLzIpfTsKIGNvbnN0IGNyb3NzPWMuY3Jvc3Npbmc9PT0nY2VudGVybGluZSc/bmVhcmVzdERpc3RhbmNlKHgsRCk8PUwvMipNYXRoLmFicyhheCk6bWVhc3VyZWRDcm9zc2luZyh7eCx5OjAsen0scSxjKTsKIGxldCBvdXQ9Yy5ib3VuZGFyeT09PSdmaW5pdGUnJiYoTWF0aC5hYnMoeCkrTWF0aC5hYnMoYXgpKkwvMj5jLmJvYXJkV2lkdGhNbS8yMDAwfHxNYXRoLmFicyh6KStNYXRoLmFicyhheikqTC8yPmMuYm9hcmREZXB0aE1tLzIwMDApOwogaWYoYy5ib3VuZGFyeT09PSdmaW5pdGUnJiZjLmNyb3NzaW5nIT09J2NlbnRlcmxpbmUnKXtjb25zdCBiPXBoeXNpY2FsQm91bmRzKHt4LHk6MCx6fSxxLGMpO291dD1iLm1pbi54PC1jLmJvYXJkV2lkdGhNbS8yMDAwfHxiLm1heC54PmMuYm9hcmRXaWR0aE1tLzIwMDB8fGIubWluLno8LWMuYm9hcmREZXB0aE1tLzIwMDB8fGIubWF4Lno+Yy5ib2FyZERlcHRoTW0vMjAwMDt9CiByZXR1cm4ge2lkLHgseix0aGV0YSx1Om1vZHVsbyh4LEQpL0QsZGlzdGFuY2U6bmVhcmVzdERpc3RhbmNlKHgsRCksdGhyZXNob2xkOkwvMipNYXRoLmFicyhheCksY3Jvc3Msb3V0fTsKfQoKcmV0dXJuIHtjb2VmZmljaWVudCxwcm9iYWJpbGl0eSxtb2R1bG8sbmVhcmVzdERpc3RhbmNlLHNlZ21lbnRDcm9zc2VzLHF1YXRlcm5pb25BeGlzLHJvdGF0ZVZlY3RvcixtZWFzdXJlZENyb3NzaW5nLHBoeXNpY2FsQm91bmRzLHRyaWFsfTsKfSkoKTsKY29uc3QgTTg9KCgpPT57CmNvbnN0IHtGfT1NNzsKY29uc3Qge3Byb2JhYmlsaXR5fT1NNjsKLyoqIE1hcnNhZ2xpYeKAk1RzYW5nIGdhbW1hIHNhbXBsZXIuIFNoYXBlID49IDEgaW4gdGhlIGJldGEgc3BsaXR0aW5nIGFwcGxpY2F0aW9uLiAqLwpmdW5jdGlvbiBnYW1tYShzaGFwZSxybmcpIHsKIGlmKHNoYXBlPD0wKXRocm93IG5ldyBSYW5nZUVycm9yKCdHYW1tYSBzaGFwZSBtdXN0IGJlIHBvc2l0aXZlJyk7CiBpZihzaGFwZTwxKXJldHVybiBnYW1tYShzaGFwZSsxLHJuZykqcm5nLnVuaWZvcm0oKSoqKDEvc2hhcGUpOwogY29uc3QgZD1zaGFwZS0xLzMsYz0xL01hdGguc3FydCg5KmQpOwogZm9yKGxldCBhdHRlbXB0PTA7YXR0ZW1wdDwxMDAwMDA7YXR0ZW1wdCsrKXsKICBjb25zdCB4PXJuZy5ub3JtYWwoKSx2MD0xK2MqeDtpZih2MDw9MCljb250aW51ZTtjb25zdCB2PXYwKnYwKnYwLHU9cm5nLnVuaWZvcm0oKTsKICBpZih1PDEtMC4wMzMxKngqKjR8fE1hdGgubG9nKHUpPDAuNSp4KngrZCooMS12K01hdGgubG9nKHYpKSlyZXR1cm4gZCp2OwogfQogdGhyb3cgbmV3IEVycm9yKCdHYW1tYSBzYW1wbGVyIGl0ZXJhdGlvbiBzYWZldHkgbGltaXQgcmVhY2hlZCcpOwp9Ci8qKiBCaW5vbWlhbCBieSBvcmRlci1zdGF0aXN0aWMgYmV0YSBzcGxpdHRpbmc7IE5PVCBhIG5vcm1hbCBhcHByb3hpbWF0aW9uLgogKiBJZiBCIGlzIHRoZSBhLXRoIG9yZGVyIHN0YXRpc3RpYyBvZiBuIHVuaWZvcm1zLCBCfkJldGEoYSxuKzEtYSkuCiAqIENvbmRpdGlvbiBvbiBCIGFuZCByZWN1cnNlIGludG8gdGhlIGhhbGYgY29udGFpbmluZyBwLiBCYXNlIGNhc2U6IEJlcm5vdWxsaS4KICogJ0V4YWN0IGRpc3RyaWJ1dGlvbiBhbGdvcml0aG0nIG1lYW5zIG5vIGFzeW1wdG90aWMgYXBwcm94aW1hdGlvbjsgZmxvYXRpbmctcG9pbnQKICogZ2FtbWEvcmVqZWN0aW9uIGFyaXRobWV0aWMgYW5kIGEgZmluaXRlIHBzZXVkb3JhbmRvbSBnZW5lcmF0b3IgYXJlIHN0aWxsIHVzZWQuCiAqLwpmdW5jdGlvbiBiaW5vbWlhbChuLHAscm5nKSB7CiBpZighTnVtYmVyLmlzU2FmZUludGVnZXIobil8fG48MHx8bj4xZTl8fHA8MHx8cD4xKXRocm93IG5ldyBSYW5nZUVycm9yKCdCaW5vbWlhbCByYW5nZTogaW50ZWdlciBOIOKJpCAxZTksIDAg4omkIHAg4omkIDEnKTsKIGlmKHA9PT0wfHxuPT09MClyZXR1cm4gMDtpZihwPT09MSlyZXR1cm4gbjsKIGxldCByZXN1bHQ9MDsKIHdoaWxlKG4+NjQpewogIGNvbnN0IGE9MStNYXRoLmZsb29yKG4vMiksYj1uKzEtYSxnMT1nYW1tYShhLHJuZyksZzI9Z2FtbWEoYixybmcpLGJldGE9ZzEvKGcxK2cyKTsKICBpZihiZXRhPj1wKXtuPWEtMTtwPXAvYmV0YTt9ZWxzZXtyZXN1bHQrPWE7bj1iLTE7cD0ocC1iZXRhKS8oMS1iZXRhKTt9CiAgcD1NYXRoLm1heCgwLE1hdGgubWluKDEscCkpOwogfQogZm9yKGxldCBpPTA7aTxuO2krKylpZihybmcudW5pZm9ybSgpPHApcmVzdWx0Kys7CiByZXR1cm4gcmVzdWx0Owp9CmZ1bmN0aW9uIGFnZ3JlZ2F0ZURyYXcobixjb25maWcscm5nKSB7CiBuPUJpZ0ludChuKTtjb25zdCBwPXByb2JhYmlsaXR5KGNvbmZpZy5sZW5ndGhNbSxjb25maWcuc3BhY2luZ01tKTsKIGlmKG48PTEwMDAwMDAwMDBuKXJldHVybiB7Y3Jvc3NpbmdzOkJpZ0ludChiaW5vbWlhbChOdW1iZXIobikscC50b051bWJlcigpLHJuZykpLG1ldGhvZDonYmlub21pYWwgYmV0YS1zcGxpdHRpbmcgKGZsb2F0aW5nLXBvaW50LCBubyBhc3ltcHRvdGljIGFwcHJveGltYXRpb24pJyxhcHByb3hpbWF0aW9uOmZhbHNlLGNkZkVycm9yQm91bmQ6bnVsbH07CiBjb25zdCBxPUYub2YoMSkuc3ViKHApLHZhcmlhbmNlPUYub2YobikubXVsKHApLm11bChxKSxzZD12YXJpYW5jZS5zcXJ0KCk7CiBpZih2YXJpYW5jZS5yYXc8PUYub2YoMTAwMDApLnJhdyl0aHJvdyBuZXcgUmFuZ2VFcnJvcignVGhlIG5vcm1hbCBhcHByb3hpbWF0aW9uIHJlcXVpcmVzIE5wKDHiiJJwKSA+IDEwMDAwLicpOwogY29uc3Qgej1ybmcubm9ybWFsKCk7CiBjb25zdCB2YWx1ZT1GLm9mKG4pLm11bChwKS5hZGQoc2QubXVsKEYub2YoeikpKS5yb3VuZEludCgpOwogY29uc3QgY3Jvc3NpbmdzPXZhbHVlPDBuPzBuOnZhbHVlPm4/bjp2YWx1ZTsKIC8vIENvbnNlcnZhdGl2ZSBib3VuZDogQmVycnnigJNFc3NlZW4gZm9yIEJlcm5vdWxsaSBzdW0gcGx1cyBvbmUgcm91bmRpbmcgaW50ZXJ2YWwuCiBjb25zdCBib3VuZD1wLm11bChwKS5hZGQocS5tdWwocSkpLm11bCgnMC41NicpLmRpdihzZCkuYWRkKEYub2YoMSkuZGl2KHNkLm11bCgnMi41MDY2MjgyNzQ2MzEwMDA1JykpKTsKIHJldHVybiB7Y3Jvc3NpbmdzLG1ldGhvZDoncm91bmRlZCBub3JtYWwgYXBwcm94aW1hdGlvbiB0byBiaW5vbWlhbDsgOTAtZGVjaW1hbCBjb3VudCBhcml0aG1ldGljJyxhcHByb3hpbWF0aW9uOnRydWUsY2RmRXJyb3JCb3VuZDpib3VuZC50b1N0cmluZyg1NSksbm9ybWFsVmFyaWF0ZTp6fTsKfQoKcmV0dXJuIHtiaW5vbWlhbCxhZ2dyZWdhdGVEcmF3fTsKfSkoKTsKY29uc3QgTTk9KCgpPT57CmNvbnN0IHtGLCBQSSwgWjk1fT1NNzsKY29uc3Qge2NvZWZmaWNpZW50LCBwcm9iYWJpbGl0eX09TTY7CmNvbnN0IGxuR2FtbWE9KHopPT57CiBjb25zdCBwPVs2NzYuNTIwMzY4MTIxODg1MSwtMTI1OS4xMzkyMTY3MjI0MDI4LDc3MS4zMjM0Mjg3Nzc2NTMxLC0xNzYuNjE1MDI5MTYyMTQwNiwxMi41MDczNDMyNzg2ODY5MDUsLTAuMTM4NTcxMDk1MjY1NzIwMTIsOS45ODQzNjk1NzgwMTk1NzJlLTYsMS41MDU2MzI3MzUxNDkzMTE2ZS03XTsKIGlmKHo8MC41KSByZXR1cm4gTWF0aC5sb2coTWF0aC5QSSktTWF0aC5sb2coTWF0aC5zaW4oTWF0aC5QSSp6KSktbG5HYW1tYSgxLXopOwogei0tO2xldCB4PTAuOTk5OTk5OTk5OTk5ODA5OTtmb3IobGV0IGk9MDtpPHAubGVuZ3RoO2krKyl4Kz1wW2ldLyh6K2krMSk7CiBjb25zdCB0PXorcC5sZW5ndGgtMC41O3JldHVybiAwLjUqTWF0aC5sb2coMipNYXRoLlBJKSsoeiswLjUpKk1hdGgubG9nKHQpLXQrTWF0aC5sb2coeCk7Cn07CmZ1bmN0aW9uIGJldGFGcmFjdGlvbihhLGIseCkgewogY29uc3QgdGlueT0xZS0zMDA7bGV0IGM9MSxkPTEtKGErYikqeC8oYSsxKTtpZihNYXRoLmFicyhkKTx0aW55KWQ9dGlueTtkPTEvZDtsZXQgaD1kOwogZm9yKGxldCBtPTE7bTw9NDAwO20rKykgewogIGxldCBhYT1tKihiLW0pKngvKChhKzIqbS0xKSooYSsyKm0pKTtkPTErYWEqZDtpZihNYXRoLmFicyhkKTx0aW55KWQ9dGlueTtjPTErYWEvYztpZihNYXRoLmFicyhjKTx0aW55KWM9dGlueTtkPTEvZDtoKj1kKmM7CiAgYWE9LShhK20pKihhK2IrbSkqeC8oKGErMiptKSooYSsyKm0rMSkpO2Q9MSthYSpkO2lmKE1hdGguYWJzKGQpPHRpbnkpZD10aW55O2M9MSthYS9jO2lmKE1hdGguYWJzKGMpPHRpbnkpYz10aW55O2Q9MS9kO2NvbnN0IGRlbHRhPWQqYztoKj1kZWx0YTsKICBpZihNYXRoLmFicyhkZWx0YS0xKTwzZS0xNClyZXR1cm4gaDsKIH0KIHRocm93IG5ldyBFcnJvcignSW5jb21wbGV0ZSBiZXRhIGRpZCBub3QgY29udmVyZ2U7IGNob29zZSBXaWxzb24uJyk7Cn0KZnVuY3Rpb24gYmV0YUNERih4LGEsYikgewogaWYoeDw9MClyZXR1cm4gMDtpZih4Pj0xKXJldHVybiAxOwogY29uc3QgYnQ9TWF0aC5leHAobG5HYW1tYShhK2IpLWxuR2FtbWEoYSktbG5HYW1tYShiKSthKk1hdGgubG9nKHgpK2IqTWF0aC5sb2cxcCgteCkpOwogcmV0dXJuIHg8KGErMSkvKGErYisyKT9idCpiZXRhRnJhY3Rpb24oYSxiLHgpL2E6MS1idCpiZXRhRnJhY3Rpb24oYixhLDEteCkvYjsKfQpmdW5jdGlvbiBiZXRhUXVhbnRpbGUocCxhLGIpIHsKIGxldCBsbz0wLGhpPTE7Zm9yKGxldCBpPTA7aTw5MDtpKyspe2NvbnN0IG09KGxvK2hpKS8yO2lmKGJldGFDREYobSxhLGIpPHApbG89bTtlbHNlIGhpPW07fXJldHVybiAobG8raGkpLzI7Cn0KZnVuY3Rpb24gcHJvYmFiaWxpdHlJbnRlcnZhbChuLGMsbWV0aG9kPSd3aWxzb24nKSB7CiBuPUJpZ0ludChuKTtjPUJpZ0ludChjKTtpZihuPT09MG4pcmV0dXJuIHtsb3c6Ri5vZigwKSxoaWdoOkYub2YoMSksbWV0aG9kfTsKIGNvbnN0IE49Ri5vZihuKSwgcD1GLm9mKGMpLmRpdihOKSxxPUYub2YoMSkuc3ViKHApLHoyPVo5NS5tdWwoWjk1KTsKIGlmKG1ldGhvZD09PSdjbG9wcGVyLXBlYXJzb24nKSB7CiAgaWYobj4xMDAwMDAwbil0aHJvdyBuZXcgUmFuZ2VFcnJvcignQ2xvcHBlcuKAk1BlYXJzb24gaXMgc3VwcG9ydGVkIHRocm91Z2ggMWU2IHRyaWFsczsgY2hvb3NlIFdpbHNvbiBmb3IgbGFyZ2VyIGNvdW50cy4nKTsKICBjb25zdCBubj1OdW1iZXIobiksY2M9TnVtYmVyKGMpOwogIHJldHVybiB7bG93OkYub2YoY2M9PT0wPzA6YmV0YVF1YW50aWxlKC4wMjUsY2Msbm4tY2MrMSkpLGhpZ2g6Ri5vZihjYz09PW5uPzE6YmV0YVF1YW50aWxlKC45NzUsY2MrMSxubi1jYykpLG1ldGhvZDonY2xvcHBlci1wZWFyc29uIChudW1lcmljIGJldGEgaW52ZXJzaW9uKSd9OwogfQogaWYobWV0aG9kPT09J25vcm1hbCcpIHtjb25zdCBkPVo5NS5tdWwocC5tdWwocSkuZGl2KE4pLnNxcnQoKSk7cmV0dXJuIHtsb3c6cC5zdWIoZCkubWF4KDApLGhpZ2g6cC5hZGQoZCkubWluKDEpLG1ldGhvZDonbm9ybWFsICh1bnJlbGlhYmxlIGF0IHNtYWxsIE4gLyBleHRyZW1lcyknfTt9CiBjb25zdCBkZW5vbT1GLm9mKDEpLmFkZCh6Mi5kaXYoTikpLGNlbnRlcj1wLmFkZCh6Mi5kaXYoTi5tdWwoMikpKS5kaXYoZGVub20pOwogY29uc3QgaGFsZj1aOTUubXVsKHAubXVsKHEpLmRpdihOKS5hZGQoejIuZGl2KE4ubXVsKE4pLm11bCg0KSkpLnNxcnQoKSkuZGl2KGRlbm9tKTsKIHJldHVybiB7bG93OmM9PT0wbj9GLm9mKDApOmNlbnRlci5zdWIoaGFsZikubWF4KDApLGhpZ2g6Yz09PW4/Ri5vZigxKTpjZW50ZXIuYWRkKGhhbGYpLm1pbigxKSxtZXRob2Q6J3dpbHNvbid9Owp9CmZ1bmN0aW9uIGFueXRpbWVJbnRlcnZhbChuLGMpIHsKIC8vIEhvZWZmZGluZyArIHVuaW9uIGJvdW5kOiBhbHBoYV9uID0gLjA1LyhuKG4rMSkpLCBzdW1taW5nIHRvIC4wNS4KIC8vIFZhbGlkIHNpbXVsdGFuZW91c2x5IG92ZXIgQUxMIHBvc2l0aXZlIGludGVnZXIgdHJpYWwgY291bnRzIGZvciBpbmRlcGVuZGVudCBCZXJub3VsbGkgdHJpYWxzLgogbj1CaWdJbnQobik7Yz1CaWdJbnQoYyk7aWYobj09PTBuKXJldHVybiB7bG93OkYub2YoMCksaGlnaDpGLm9mKDEpLG1ldGhvZDonYW55dGltZSBIb2VmZmRpbmcnfTsKIGNvbnN0IHA9Ri5vZihjKS5kaXYobiksbG9nTj1NYXRoLmxvZyhOdW1iZXIobikpOwogY29uc3QgbG9nVGVybT1NYXRoLmxvZyg0MCkrbG9nTitNYXRoLmxvZyhOdW1iZXIobisxbikpOwogY29uc3QgcmFkaXVzPUYub2YobG9nVGVybSkuZGl2KEYub2YobikubXVsKDIpKS5zcXJ0KCk7CiByZXR1cm4ge2xvdzpwLnN1YihyYWRpdXMpLm1heCgwKSxoaWdoOnAuYWRkKHJhZGl1cykubWluKDEpLG1ldGhvZDonOTUlIGFueXRpbWUgSG9lZmZkaW5nIChhbHBoYS1zcGVuZGluZywgY29uc2VydmF0aXZlKSd9Owp9CmZ1bmN0aW9uIHN1bW1hcnkobixjLGNvbmZpZyx7YW55dGltZT1mYWxzZX09e30pIHsKIG49QmlnSW50KG4pO2M9QmlnSW50KGMpO2lmKGM8MG58fG48MG58fGM+bil0aHJvdyBuZXcgUmFuZ2VFcnJvcignUmVxdWlyZSAwIOKJpCBjcm9zc2luZ3Mg4omkIHRyaWFscy4nKTsKIGNvbnN0IEs9Y29lZmZpY2llbnQoY29uZmlnLmxlbmd0aE1tLGNvbmZpZy5zcGFjaW5nTW0pLHRoZW9yeT1wcm9iYWJpbGl0eShjb25maWcubGVuZ3RoTW0sY29uZmlnLnNwYWNpbmdNbSk7CiBsZXQgaW50ZXJ2YWw7CiB0cnkge2ludGVydmFsPWFueXRpbWU/YW55dGltZUludGVydmFsKG4sYyk6cHJvYmFiaWxpdHlJbnRlcnZhbChuLGMsY29uZmlnLmludGVydmFsKTt9IGNhdGNoKGUpIHtpbnRlcnZhbD1wcm9iYWJpbGl0eUludGVydmFsKG4sYywnd2lsc29uJyk7aW50ZXJ2YWwubWV0aG9kPWBXaWxzb24gZmFsbGJhY2s6ICR7ZS5tZXNzYWdlfWA7fQogY29uc3Qgb3V0PXtuOm4udG9TdHJpbmcoKSxjcm9zc2luZ3M6Yy50b1N0cmluZygpLHJlZmVyZW5jZVBpOlBJLnRvU3RyaW5nKDYwKSxleHBlY3RlZFA6dGhlb3J5LnRvU3RyaW5nKDYwKSxvYnNlcnZlZFA6bj9GLm9mKGMpLmRpdihuKS50b1N0cmluZyg2MCk6bnVsbCxwaTpudWxsLGFic29sdXRlRXJyb3I6bnVsbCxyZWxhdGl2ZUVycm9yOm51bGwsc3RhbmRhcmRFcnJvcjpudWxsLGNpTG93Om51bGwsY2lIaWdoOm51bGwsY2lVcHBlclVuYm91bmRlZDp0cnVlLGNpTWV0aG9kOmludGVydmFsLm1ldGhvZCxpbnRlcnByZXRhdGlvbjonbW9kZWwtdmFsaWQgb25seSBmb3IgaW5kZXBlbmRlbnQgdW5pZm9ybSBjZW50ZXJsaW5lIHRyaWFscyd9OwogaWYobj09PTBuKXJldHVybiBvdXQ7CiBvdXQuY2lMb3c9Sy5kaXYoaW50ZXJ2YWwuaGlnaCkudG9TdHJpbmcoNjApOwogaWYoaW50ZXJ2YWwubG93LnJhdz4wbil7b3V0LmNpSGlnaD1LLmRpdihpbnRlcnZhbC5sb3cpLnRvU3RyaW5nKDYwKTtvdXQuY2lVcHBlclVuYm91bmRlZD1mYWxzZTt9CiBpZihjPjBuKXsKICBjb25zdCBwPUYub2YoYykuZGl2KG4pLGVzdGltYXRlPUsubXVsKG4pLmRpdihjKSxlcnJvcj1lc3RpbWF0ZS5zdWIoUEkpLmFicygpOwogIG91dC5waT1lc3RpbWF0ZS50b1N0cmluZyg2MCk7b3V0LmFic29sdXRlRXJyb3I9ZXJyb3IudG9TdHJpbmcoNjUpO291dC5yZWxhdGl2ZUVycm9yPWVycm9yLmRpdihQSSkudG9TdHJpbmcoNjUpOwogIG91dC5zdGFuZGFyZEVycm9yPUsubXVsKHAubXVsKEYub2YoMSkuc3ViKHApKS5kaXYobikuc3FydCgpKS5kaXYocC5tdWwocCkpLnRvU3RyaW5nKDYwKTsKIH0KIHJldHVybiBvdXQ7Cn0KZnVuY3Rpb24gdGFyZ2V0UHJvamVjdGlvbihjb25maWcsdGFyZ2V0KSB7CiBjb25zdCBwPXByb2JhYmlsaXR5KGNvbmZpZy5sZW5ndGhNbSxjb25maWcuc3BhY2luZ01tKSwgSz1jb2VmZmljaWVudChjb25maWcubGVuZ3RoTW0sY29uZmlnLnNwYWNpbmdNbSk7CiByZXR1cm4gWjk1Lm11bChaOTUpLm11bChLLm11bChLKSkubXVsKEYub2YoMSkuc3ViKHApKS5kaXYocC5tdWwocCkubXVsKHApKS5kaXYoRi5vZih0YXJnZXQpLm11bCh0YXJnZXQpKS5yb3VuZEludCgpLnRvU3RyaW5nKCk7Cn0KZnVuY3Rpb24gY2hhbGxlbmdlU2F0aXNmaWVkKHMsdGFyZ2V0KSB7CiBpZighcy5waXx8IXMuY2lMb3d8fCFzLmNpSGlnaClyZXR1cm4gZmFsc2U7CiBjb25zdCBlc3RpbWF0ZT1GLm9mKHMucGkpLHRvbD1GLm9mKHRhcmdldCk7CiByZXR1cm4gZXN0aW1hdGUuc3ViKHMuY2lMb3cpLnJhdzw9dG9sLnJhdyAmJiBGLm9mKHMuY2lIaWdoKS5zdWIoZXN0aW1hdGUpLnJhdzw9dG9sLnJhdzsKfQpmdW5jdGlvbiBoaXN0b2dyYW1EaWFnbm9zdGljcyhhbmdsZXMscG9zaXRpb25zKSB7CiBjb25zdCBjb3VudD1hbmdsZXMucmVkdWNlKChhLGIpPT5hK2IsMCksaz1hbmdsZXMubGVuZ3RoOwogaWYoY291bnQ8NSprKXJldHVybiB7Y291bnQsc3RhdHVzOidpbnN1ZmZpY2llbnQgZGF0YScsb3JpZW50YXRpb25DaGkyOm51bGwscG9zaXRpb25DaGkyOm51bGx9OwogY29uc3QgY2hpPWg9PmgucmVkdWNlKChzLHgpPT5zKyh4LWNvdW50L2spKioyLyhjb3VudC9rKSwwKTsKIC8vIFdpbHNvbuKAk0hpbGZlcnR5IDk5JSBjaGktc3F1YXJlIHRocmVzaG9sZCwgZGVzY3JpcHRpdmUgZGlhZ25vc3RpYyBvbmx5LgogY29uc3QgZGY9ay0xLGNyaXRpY2FsPWRmKigxLTIvKDkqZGYpKzIuMzI2MzQ3ODc0Kk1hdGguc3FydCgyLyg5KmRmKSkpKiozOwogY29uc3QgYT1jaGkoYW5nbGVzKSxwPWNoaShwb3NpdGlvbnMpOwogcmV0dXJuIHtjb3VudCxzdGF0dXM6KGE+Y3JpdGljYWx8fHA+Y3JpdGljYWwpPydwb3RlbnRpYWwgbm9udW5pZm9ybWl0eSDigJQgZGlhZ25vc3RpYywgbm90IGEgY2FsaWJyYXRlZCBzZXF1ZW50aWFsIHRlc3QnOidubyBvYnZpb3VzIG1hcmdpbmFsIG5vbnVuaWZvcm1pdHkgKGRvZXMgbm90IHByb3ZlIGluZGVwZW5kZW5jZSknLG9yaWVudGF0aW9uQ2hpMjphLHBvc2l0aW9uQ2hpMjpwLHRocmVzaG9sZEFwcHJveDk5OmNyaXRpY2FsfTsKfQoKcmV0dXJuIHtiZXRhQ0RGLGJldGFRdWFudGlsZSxwcm9iYWJpbGl0eUludGVydmFsLGFueXRpbWVJbnRlcnZhbCxzdW1tYXJ5LHRhcmdldFByb2plY3Rpb24sY2hhbGxlbmdlU2F0aXNmaWVkLGhpc3RvZ3JhbURpYWdub3N0aWNzfTsKfSkoKTsKY29uc3QgTTI9KCgpPT57CmNvbnN0IHt1dWlkfT1NMzsKY29uc3Qge3ZhbGlkYXRlQ29uZmlnLGNob29zZUJhY2tlbmQsVkVSU0lPTn09TTQ7CmNvbnN0IHtSTkd9PU01Owpjb25zdCB7dHJpYWx9PU02Owpjb25zdCB7YWdncmVnYXRlRHJhd309TTg7CmNvbnN0IHtzdW1tYXJ5LGNoYWxsZW5nZVNhdGlzZmllZCxoaXN0b2dyYW1EaWFnbm9zdGljc309TTk7CmNsYXNzIEV4cGVyaW1lbnQgewogY29uc3RydWN0b3IoaW5wdXQ9e30pIHsKICB0aGlzLmNvbmZpZz12YWxpZGF0ZUNvbmZpZyhpbnB1dCk7dGhpcy5iYWNrZW5kPWNob29zZUJhY2tlbmQodGhpcy5jb25maWcpOwogIGlmKHRoaXMuYmFja2VuZD09PSdwaHlzaWNzJyl0aHJvdyBuZXcgRXJyb3IoJ1VzZSB0aGUgUGh5c2ljc0V4cGVyaW1lbnQgYWRhcHRlciBmb3IgcmlnaWQgYm9kaWVzLicpOwogIGlmKHRoaXMuY29uZmlnLmNoYWxsZW5nZSYmdGhpcy5iYWNrZW5kIT09J2V4cGxpY2l0Jyl0aHJvdyBuZXcgUmFuZ2VFcnJvcignQW55dGltZSBjb25maWRlbmNlIGNoYWxsZW5nZSByZXF1aXJlcyBleHBsaWNpdCBpbmRlcGVuZGVudCBnZW9tZXRyaWMgdHJpYWxzLicpOwogIHRoaXMucm5nPW5ldyBSTkcodGhpcy5jb25maWcuc2VlZCxgZXhwZXJpbWVudDoke3RoaXMuYmFja2VuZH1gKTsKICB0aGlzLnZpc3VhbFJuZz1uZXcgUk5HKHRoaXMuY29uZmlnLnNlZWQsJ2FnZ3JlZ2F0ZS1pbGx1c3RyYXRpb24nKTsKICB0aGlzLm49MG47dGhpcy5jcm9zc2luZ3M9MG47dGhpcy5hdHRlbXB0cz0wbjt0aGlzLm91dE9mQm91bmRzPTBuO3RoaXMucmVqZWN0ZWQ9MG47dGhpcy5nb2FsPUJpZ0ludCh0aGlzLmNvbmZpZy5xdWFudGl0eSk7CiAgdGhpcy5zYW1wbGVzPVtdO3RoaXMuaGlzdG9yeT1bXTt0aGlzLmRvbmU9ZmFsc2U7dGhpcy5zdGFydGVkPXBlcmZvcm1hbmNlLm5vdygpO3RoaXMud29ya01zPTA7CiAgdGhpcy5hbmdsZXM9bmV3IEFycmF5KDE4KS5maWxsKDApO3RoaXMucG9zaXRpb25zPW5ldyBBcnJheSgxOCkuZmlsbCgwKTsKICB0aGlzLmRyYXdzPVtdO3RoaXMuZHJhd0luZGV4PTA7dGhpcy5mYWlsdXJlPW51bGw7CiAgdGhpcy5zdGFydGVkVVRDPW5ldyBEYXRlKCkudG9JU09TdHJpbmcoKTt0aGlzLmlkPXV1aWQoKTsKIH0KIHN0ZXAocmVxdWVzdGVkPXRoaXMuY29uZmlnLmJhdGNoU2l6ZSkgewogIGlmKHRoaXMuZG9uZSlyZXR1cm4gdGhpcy5zbmFwc2hvdCgpOwogIGNvbnN0IHN0YXJ0PXBlcmZvcm1hbmNlLm5vdygpLGM9dGhpcy5jb25maWc7CiAgaWYodGhpcy5iYWNrZW5kPT09J2FnZ3JlZ2F0ZScpewogICAvLyBGaXhlZCwgY29uZmlndXJhdGlvbi1pbmRlcGVuZGVudCBhZ2dyZWdhdGUgY2hlY2twb2ludHM7IHBhdXNlL3JlZnJlc2ggY2Fubm90IGNoYW5nZSBSTkcgY29uc3VtcHRpb24uCiAgIGNvbnN0IHRhcmdldHM9WzFuLDEwbiwxMDBuLDEwMDBuLDEwMDAwbiwxMDAwMDBuLDEwMDAwMDBuLDEwMDAwMDAwbiwxMDAwMDAwMDBuLDEwMDAwMDAwMDBuLDEwMDAwMDAwMDAwbiwxMDAwMDAwMDAwMDBuLDEwMDAwMDAwMDAwMDBuXTsKICAgZm9yKGxldCBlPTEzbjtlPD00OG47ZSsrKXRhcmdldHMucHVzaCgxMG4qKmUpOwogICBjb25zdCB0YXJnZXQ9dGFyZ2V0cy5maW5kKHQ9PnQ+dGhpcy5uJiZ0PHRoaXMuZ29hbCl8fHRoaXMuZ29hbDsKICAgY29uc3QgYmF0Y2g9dGFyZ2V0LXRoaXMubixkcmF3PWFnZ3JlZ2F0ZURyYXcoYmF0Y2gsYyx0aGlzLnJuZyk7CiAgIHRoaXMuY3Jvc3NpbmdzKz1kcmF3LmNyb3NzaW5nczt0aGlzLm49dGFyZ2V0O3RoaXMuYXR0ZW1wdHM9dGhpcy5uOwogICB0aGlzLmRyYXdzLnB1c2goe246YmF0Y2gudG9TdHJpbmcoKSxjcm9zc2luZ3M6ZHJhdy5jcm9zc2luZ3MudG9TdHJpbmcoKSxtZXRob2Q6ZHJhdy5tZXRob2QsYXBwcm94aW1hdGlvbjpkcmF3LmFwcHJveGltYXRpb24sY2RmRXJyb3JCb3VuZDpkcmF3LmNkZkVycm9yQm91bmR9KTsKICAgLy8gSW5kZXBlbmRlbnQgaWRlYWwgaWxsdXN0cmF0aXZlIGdlb21ldHJ5OyBpdCBpcyBOT1QgYSBzdWJzZXQgb2YgdGhlIGFnZ3JlZ2F0ZSByZWFsaXphdGlvbi4KICAgY29uc3QgZGVzaXJlZD1NYXRoLm1pbihjLnJlbmRlckxpbWl0LE51bWJlcih0aGlzLm48NTAwMDBuP3RoaXMubjo1MDAwMG4pKTsKICAgd2hpbGUodGhpcy5zYW1wbGVzLmxlbmd0aDxkZXNpcmVkKXRoaXMuc2FtcGxlcy5wdXNoKHRyaWFsKHRoaXMudmlzdWFsUm5nLHsuLi5jLGJvdW5kYXJ5OidpbmZpbml0ZScsY3Jvc3Npbmc6J2NlbnRlcmxpbmUnfSx0aGlzLnNhbXBsZXMubGVuZ3RoKSk7CiAgfWVsc2V7CiAgIGNvbnN0IGNodW5rPU1hdGgubWluKHJlcXVlc3RlZCx0aGlzLmdvYWw8PTEwMDBuP01hdGgubWF4KDEsTWF0aC5jZWlsKE51bWJlcih0aGlzLmdvYWwpLzUwKSk6cmVxdWVzdGVkLE51bWJlcih0aGlzLmdvYWwtdGhpcy5uKSk7bGV0IGFjY2VwdGVkPTAsdHJpZXM9MDsKICAgd2hpbGUoYWNjZXB0ZWQ8Y2h1bmsgJiYgdGhpcy5uPHRoaXMuZ29hbCl7CiAgICBjb25zdCB0PXRyaWFsKHRoaXMucm5nLGMsdGhpcy5hdHRlbXB0cy50b1N0cmluZygpKTt0aGlzLmF0dGVtcHRzKys7dHJpZXMrKzsKICAgIGlmKHQub3V0KXt0aGlzLm91dE9mQm91bmRzKys7aWYoYy5lZGdlUG9saWN5PT09J3JldHJ5Jyl7dGhpcy5yZWplY3RlZCsrO2lmKHRyaWVzPmNodW5rKjEwMCsxMDAwMCl0aHJvdyBuZXcgRXJyb3IoJ0VkZ2UgcmV0cmllcyBleGhhdXN0ZWQ7IGVubGFyZ2UgdGhlIGJvYXJkLicpO2NvbnRpbnVlO319CiAgICBjb25zdCBpbmNsdWRlZD0hdC5vdXR8fGMuZWRnZVBvbGljeT09PSdrZWVwJ3x8Yy5lZGdlUG9saWN5PT09J2ZhaWxlZCc7CiAgICAvLyBxdWFudGl0eSBkZW5vdGVzIGF0dGVtcHRzIGV4Y2VwdCB3aXRoIGV4cGxpY2l0IHJldHJ5IHBvbGljeSwgd2hlcmUgaXQgZGVub3RlcyBpbmNsdWRlZCB0cmlhbHMuCiAgICB0aGlzLm4rKzthY2NlcHRlZCsrOwogICAgaWYoIWluY2x1ZGVkKXt0aGlzLnJlamVjdGVkKys7fWVsc2UgaWYodC5jcm9zcyYmISh0Lm91dCYmYy5lZGdlUG9saWN5PT09J2ZhaWxlZCcpKXRoaXMuY3Jvc3NpbmdzKys7CiAgICBpZih0aGlzLnNhbXBsZXMubGVuZ3RoPGMucmVuZGVyTGltaXQpdGhpcy5zYW1wbGVzLnB1c2goey4uLnQsaW5jbHVkZWR9KTsKICAgIGlmKGluY2x1ZGVkKXt0aGlzLmFuZ2xlc1tNYXRoLm1pbigxNyxNYXRoLmZsb29yKHQudGhldGEvTWF0aC5QSSoxOCkpXSsrO3RoaXMucG9zaXRpb25zW01hdGgubWluKDE3LE1hdGguZmxvb3IodC51KjE4KSldKys7fQogICB9CiAgfQogIHRoaXMud29ya01zKz1wZXJmb3JtYW5jZS5ub3coKS1zdGFydDsKICBjb25zdCBlZmZlY3RpdmU9dGhpcy5lZmZlY3RpdmVOKCk7Y29uc3Qgcz1zdW1tYXJ5KGVmZmVjdGl2ZSx0aGlzLmNyb3NzaW5ncyxjLHthbnl0aW1lOmMuY2hhbGxlbmdlfSk7CiAgdGhpcy5oaXN0b3J5LnB1c2goe246ZWZmZWN0aXZlLnRvU3RyaW5nKCksYXR0ZW1wdGVkOnRoaXMuYXR0ZW1wdHMudG9TdHJpbmcoKSxjcm9zc2luZ3M6dGhpcy5jcm9zc2luZ3MudG9TdHJpbmcoKSxwaTpzLnBpLGxvdzpzLmNpTG93LGhpZ2g6cy5jaUhpZ2gsZXJyb3I6cy5hYnNvbHV0ZUVycm9yfSk7CiAgaWYodGhpcy5oaXN0b3J5Lmxlbmd0aD42MDApdGhpcy5oaXN0b3J5PXRoaXMuaGlzdG9yeS5maWx0ZXIoKF8saSk9PmklMj09PTB8fGk9PT10aGlzLmhpc3RvcnkubGVuZ3RoLTEpOwogIHRoaXMuZG9uZT10aGlzLm4+PXRoaXMuZ29hbHx8KGMuY2hhbGxlbmdlJiZjaGFsbGVuZ2VTYXRpc2ZpZWQocyxjLnRhcmdldEVycm9yKSk7CiAgcmV0dXJuIHRoaXMuc25hcHNob3Qocyk7CiB9CiBlZmZlY3RpdmVOKCl7cmV0dXJuIHRoaXMuY29uZmlnLmVkZ2VQb2xpY3k9PT0nZGlzY2FyZCcmJnRoaXMuY29uZmlnLmJvdW5kYXJ5PT09J2Zpbml0ZSc/dGhpcy5uLXRoaXMucmVqZWN0ZWQ6dGhpcy5uO30KIHNuYXBzaG90KHM9bnVsbCl7CiAgY29uc3QgYz10aGlzLmNvbmZpZztzPz89c3VtbWFyeSh0aGlzLmVmZmVjdGl2ZU4oKSx0aGlzLmNyb3NzaW5ncyxjLHthbnl0aW1lOmMuY2hhbGxlbmdlfSk7CiAgY29uc3QgZWxhcHNlZE1zPXBlcmZvcm1hbmNlLm5vdygpLXRoaXMuc3RhcnRlZDsKICBjb25zdCB3YXJuaW5ncz1bXTsKICBpZih0aGlzLmJhY2tlbmQ9PT0nYWdncmVnYXRlJyl3YXJuaW5ncy5wdXNoKCdNT0RFTC1CQVNFRCBBR0dSRUdBVEU6IHRoZSBpbnB1dCBwcm9iYWJpbGl0eSB1c2VzIHJlZmVyZW5jZSDPgC4gVGhpcyBpcyBhIHNpbXVsYXRlZCBjb3VudCBkaXN0cmlidXRpb24sIG5vdCBhbiBpbmRlcGVuZGVudCBtZWFzdXJlbWVudCBvZiDPgC4nKTsKICBpZih0aGlzLmRyYXdzLnNvbWUoZD0+ZC5hcHByb3hpbWF0aW9uKSl3YXJuaW5ncy5wdXNoKCdTb21lIGFnZ3JlZ2F0ZSBpbmNyZW1lbnRzIHVzZSBhIHJvdW5kZWQgbm9ybWFsIGFwcHJveGltYXRpb24uIFBlci1pbmNyZW1lbnQgQ0RGIGJvdW5kcyBhcmUgZXhwb3J0ZWQuJyk7CiAgaWYoYy5jcm9zc2luZyE9PSdjZW50ZXJsaW5lJyl3YXJuaW5ncy5wdXNoKCdOb24tY2VudGVybGluZSBydWxlOiB0aGUgY2xhc3NpY2FsIM+AIHRyYW5zZm9ybSBpcyBkZXNjcmlwdGl2ZSBvbmx5OyBpdHMgY29uZmlkZW5jZSBpbnRlcnZhbCBpcyBub3QgdmFsaWQgZm9yIHRoaXMgZ2VvbWV0cnkuJyk7CiAgaWYoYy5ib3VuZGFyeT09PSdmaW5pdGUnKXdhcm5pbmdzLnB1c2goJ0Zpbml0ZS1ib2FyZCBlZGdlIHNlbGVjdGlvbiBtYXkgYmlhcyB0aGUgZXN0aW1hdG9yLiBUaGUgY2xhc3NpY2FsIG1vZGVsIGludGVydmFsIGlzIGRlc2NyaXB0aXZlLCBub3QgYSBwaHlzaWNhbCBjb3ZlcmFnZSBndWFyYW50ZWUuJyk7CiAgaWYoIWMuY2hhbGxlbmdlKXdhcm5pbmdzLnB1c2goJzk1JSBpbnRlcnZhbHMgYXJlIGZpeGVkLXNhbXBsZSBpbnRlcnZhbHMuIFdhdGNoaW5nIHRoZW0gcmVwZWF0ZWRseSBkb2VzIG5vdCBwcm92aWRlIHNpbXVsdGFuZW91cyA5NSUgY292ZXJhZ2UuJyk7CiAgaWYodGhpcy5uPDMwbil3YXJuaW5ncy5wdXNoKCdWZXJ5IHNtYWxsIGV4cGVyaW1lbnQ6IGEgY2xvc2UgZXN0aW1hdGUgY2FuIGJlIGx1Y2suIFplcm8gY3Jvc3NpbmdzIGdpdmUgbm8gZmluaXRlIGVzdGltYXRlLicpOwogIHJldHVybiB7aWQ6dGhpcy5pZCx2ZXJzaW9uOlZFUlNJT04sY29uZmlnOmMsYmFja2VuZDp0aGlzLmJhY2tlbmQscm5nOlJORy5pZCxzZWVkOmMuc2VlZCxzdGFydGVkVVRDOnRoaXMuc3RhcnRlZFVUQyxkb25lOnRoaXMuZG9uZSxjb21wbGV0ZWRVVEM6dGhpcy5kb25lP25ldyBEYXRlKCkudG9JU09TdHJpbmcoKTpudWxsLC4uLnMscHJvZ3Jlc3NOOnRoaXMubi50b1N0cmluZygpLGdvYWw6dGhpcy5nb2FsLnRvU3RyaW5nKCksYXR0ZW1wdGVkOnRoaXMuYXR0ZW1wdHMudG9TdHJpbmcoKSxvdXRPZkJvdW5kczp0aGlzLm91dE9mQm91bmRzLnRvU3RyaW5nKCkscmVqZWN0ZWQ6dGhpcy5yZWplY3RlZC50b1N0cmluZygpLGVsYXBzZWRNcyx3b3JrTXM6dGhpcy53b3JrTXMscmF0ZTp0aGlzLndvcmtNcz4wP051bWJlcih0aGlzLm4pLyh0aGlzLndvcmtNcy8xMDAwKTowLHJhdGVNZWFuaW5nOnRoaXMuYmFja2VuZD09PSdhZ2dyZWdhdGUnPydyZXByZXNlbnRlZCB0cmlhbHMgLyBjb21wdXRhdGlvbiBzZWNvbmQgKG5vdCBleHBsaWNpdCB0aHJvdWdocHV0KSc6J2V4cGxpY2l0IHRyaWFscyAvIGNvbXB1dGF0aW9uIHNlY29uZCcsd29ya2VyczoxLHNhbXBsZXM6dGhpcy5zYW1wbGVzLHJlbmRlcmVkOnRoaXMuc2FtcGxlcy5sZW5ndGgscmVwcmVzZW50YXRpb246dGhpcy5iYWNrZW5kPT09J2FnZ3JlZ2F0ZSc/J0luZGVwZW5kZW50IGlsbHVzdHJhdGl2ZSBpZGVhbCBzYW1wbGUg4oCUIE5PVCBzYW1wbGVkIGZyb20gdGhlIGFnZ3JlZ2F0ZSBjb3VudCc6J0ZpcnN0IHJlY29yZGVkIGFjdHVhbCB0cmlhbHMgKElJRCBwcmVmaXggZm9yIHRoZSBpZGVhbCBleHBlcmltZW50KScsaGlzdG9yeTp0aGlzLmhpc3Rvcnksb3JpZW50YXRpb25IaXN0b2dyYW06dGhpcy5hbmdsZXMscG9zaXRpb25IaXN0b2dyYW06dGhpcy5wb3NpdGlvbnMsZGlhZ25vc3RpY3M6aGlzdG9ncmFtRGlhZ25vc3RpY3ModGhpcy5hbmdsZXMsdGhpcy5wb3NpdGlvbnMpLGRyYXdzOnRoaXMuZHJhd3Msd2FybmluZ3Msc3RhdGlzdGljYWxseVZhbGlkQ2xhc3NpY2FsOmMuYm91bmRhcnk9PT0naW5maW5pdGUnJiZjLmNyb3NzaW5nPT09J2NlbnRlcmxpbmUnfTsKIH0KfQpmdW5jdGlvbiBydW5Ub0NvbXBsZXRpb24oYyl7Y29uc3QgZT1uZXcgRXhwZXJpbWVudChjKTt3aGlsZSghZS5kb25lKWUuc3RlcCgpO3JldHVybiBlLnNuYXBzaG90KCk7fQoKcmV0dXJuIHtFeHBlcmltZW50LHJ1blRvQ29tcGxldGlvbn07Cn0pKCk7CmNvbnN0IE0xPSgoKT0+ewpjb25zdCB7RXhwZXJpbWVudCxydW5Ub0NvbXBsZXRpb259PU0yOwpjb25zdCB7c3VtbWFyeX09TTk7CmZ1bmN0aW9uIGNvbXB1dGF0aW9uQ2hhbm5lbChlbWl0KXsKIGxldCBleHBlcmltZW50PW51bGwscGF1c2VkPWZhbHNlLHRva2VuPTA7CiBjb25zdCBzZW5kPSh0eXBlLHBheWxvYWQpPT5lbWl0KHt0eXBlLHBheWxvYWR9KTsKZnVuY3Rpb24gcHVtcChteVRva2VuKXsKIGlmKG15VG9rZW4hPT10b2tlbnx8cGF1c2VkfHwhZXhwZXJpbWVudHx8ZXhwZXJpbWVudC5kb25lKXJldHVybjsKIHRyeXtjb25zdCBzPWV4cGVyaW1lbnQuc3RlcCgpO3NlbmQoJ3Byb2dyZXNzJyxzKTtpZighcy5kb25lKXNldFRpbWVvdXQoKCk9PnB1bXAobXlUb2tlbiksMCk7fQogY2F0Y2goZSl7c2VuZCgnZXJyb3InLGUubWVzc2FnZSk7fQp9CnJldHVybiAoe2RhdGF9KT0+ewogdHJ5ewogIGlmKGRhdGEudHlwZT09PSdzdGFydCcpe3Rva2VuKys7cGF1c2VkPWZhbHNlO2V4cGVyaW1lbnQ9bmV3IEV4cGVyaW1lbnQoZGF0YS5jb25maWcpO3B1bXAodG9rZW4pO30KICBpZihkYXRhLnR5cGU9PT0ncGF1c2UnKXtwYXVzZWQ9dHJ1ZTt0b2tlbisrO30KICBpZihkYXRhLnR5cGU9PT0ncmVzdW1lJyl7dG9rZW4rKztwYXVzZWQ9ZmFsc2U7cHVtcCh0b2tlbik7fQogIGlmKGRhdGEudHlwZT09PSdjYW5jZWwnKXt0b2tlbisrO3BhdXNlZD10cnVlO2lmKGV4cGVyaW1lbnQpc2VuZCgnY2FuY2VsbGVkJyx7Li4uZXhwZXJpbWVudC5zbmFwc2hvdCgpLGNhbmNlbGxlZDp0cnVlfSk7fQogIGlmKGRhdGEudHlwZT09PSdzdHVkeScpewogICB0b2tlbisrO2NvbnN0IHQ9dG9rZW47Y29uc3QgcmVzdWx0cz1bXTtjb25zdCBjb3VudD1NYXRoLm1heCgxLE1hdGgubWluKDEwMDAsTnVtYmVyKGRhdGEucmVwZXRpdGlvbnMpfHwxMDApKTtsZXQgaT0wOwogICBmdW5jdGlvbiBuZXh0KCl7aWYodCE9PXRva2VuKXJldHVybjt0cnl7CiAgICBjb25zdCBjb25maWc9ey4uLmRhdGEuY29uZmlnLG1vZGU6J2lkZWFsJyxjaGFsbGVuZ2U6ZmFsc2UscmVuZGVyTGltaXQ6MSxzZWVkOmAke2RhdGEuY29uZmlnLnNlZWR9OnJlcGxpY2F0ZToke2l9YH07CiAgICBjb25zdCByPXJ1blRvQ29tcGxldGlvbihjb25maWcpO3Jlc3VsdHMucHVzaCh7c2VlZDpyLnNlZWQsbjpyLm4sY3Jvc3NpbmdzOnIuY3Jvc3NpbmdzLHBpOnIucGksY2lMb3c6ci5jaUxvdyxjaUhpZ2g6ci5jaUhpZ2gsYmFja2VuZDpyLmJhY2tlbmQsd29ya01zOnIud29ya01zfSk7CiAgICBpKys7c2VuZCgnc3R1ZHktcHJvZ3Jlc3MnLHtjb21wbGV0ZWQ6aSx0b3RhbDpjb3VudH0pO2lmKGk8Y291bnQpc2V0VGltZW91dChuZXh0LDApO2Vsc2Ugc2VuZCgnc3R1ZHknLHJlc3VsdHMpOwogICB9Y2F0Y2goZSl7c2VuZCgnZXJyb3InLGUubWVzc2FnZSk7fX0KICAgbmV4dCgpOwogIH0KICBpZihkYXRhLnR5cGU9PT0nbWFudWFsJylzZW5kKCdtYW51YWwnLHN1bW1hcnkoZGF0YS5uLGRhdGEuYyxkYXRhLmNvbmZpZykpOwogfWNhdGNoKGUpe3NlbmQoJ2Vycm9yJyxlLm1lc3NhZ2UpO30KfTsKCn0KCnJldHVybiB7Y29tcHV0YXRpb25DaGFubmVsfTsKfSkoKTsKY29uc3QgTTA9KCgpPT57CmNvbnN0IHtjb21wdXRhdGlvbkNoYW5uZWx9PU0xOwpzZWxmLm9ubWVzc2FnZT1jb21wdXRhdGlvbkNoYW5uZWwoZGF0YT0+cG9zdE1lc3NhZ2UoZGF0YSkpOwoKcmV0dXJuIHt9Owp9KSgpOwo=')],{type:'text/javascript'}));
+'use strict';
+const M4=(()=>{
+/** Browser-safe provenance helpers. Native WebCrypto when available; audited-vector fallback for offline files. */
+function uuid() {
+ if(globalThis.crypto?.randomUUID)return globalThis.crypto.randomUUID();
+ const a=new Uint8Array(16);globalThis.crypto.getRandomValues(a);a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;
+ const h=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+}
+function sha256Bytes(bytes) {
+ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+ const size=Math.ceil((bytes.length+9)/64)*64,padded=new Uint8Array(size);padded.set(bytes);padded[bytes.length]=128;
+ const view=new DataView(padded.buffer);view.setUint32(size-8,Math.floor(bytes.length/0x20000000));view.setUint32(size-4,(bytes.length*8)>>>0);
+ const r=(x,n)=>(x>>>n)|(x<<(32-n)),w=new Uint32Array(64);
+ for(let offset=0;offset<size;offset+=64){
+  for(let i=0;i<16;i++)w[i]=view.getUint32(offset+4*i);
+  for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=(w[i-16]+(r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(b,17)^r(b,19)^(b>>>10)))>>>0;}
+  let [a,b,c,d,e,f,g,h]=H;
+  for(let i=0;i<64;i++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+  for(const [i,v] of [a,b,c,d,e,f,g,h].entries())H[i]=(H[i]+v)>>>0;
+ }
+ return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+
+return {uuid,sha256Bytes};
+})();
+const M5=(()=>{
+const VERSION = '1.0.0';
+const DEFAULTS = Object.freeze({
+  quantity: '163', preset: 'video', mode: 'ideal', backend: 'auto', seed: 'match-lab-163',
+  lengthMm: 45, spacingMm: 90, shaftWidthMm: 2, headRadiusMm: 1.65,
+  boardWidthMm: 900, boardDepthMm: 620, lineWidthMm: 0.7,
+  crossing: 'centerline', boundary: 'infinite', edgePolicy: 'discard',
+  matchesPerBox: '40', boxesPerCase: '100', casesPerPallet: '100', palletsPerTruck: '20',
+  explicitLimit: '10000000', renderLimit: 1800, batchSize: 50000,
+  interval: 'wilson', quality: 'high', surface: 'paper', camera: 'tabletop',
+  dropHeightMm: 160, gravity: 9.80665, friction: 0.55, restitution: 0.22,
+  density: 550, headDensity: 1500, angularSpeed: 8, lateralSpeed: 0.12, verticalSpeed: 0,
+  windX: 0, windZ: 0, drag: 0.08, angularDamping: 0.08,
+  tiltDeg: 0, throwPattern: 'scatter', independent: false,
+  settleSpeed: 0.005, settleAngular: 0.1, settleSeconds: 0.5, maxPhysicalSeconds: 30,
+  timeStep: 1/240, speed: 1, targetError: 0.01, challenge: false,
+  reducedMotion: false, overlay: 'none'
+});
+function parseCount(value) {
+  const s = String(value).trim().replace(/[,_\s]/g, '');
+  const m = /^(\d+)(?:\.(\d+))?(?:e\+?(\d+))?$/i.exec(s);
+  if (!m) throw new RangeError('Enter a positive integer, such as 1000 or 1e24.');
+  const frac = m[2] || '', exp = Number(m[3] || 0) - frac.length;
+  if (Math.abs(exp) > 60 || (m[1] + frac).length > 100) throw new RangeError('Supported range: 1 through 1e48 matches.');
+  let n = BigInt(m[1] + frac);
+  if (exp < 0) { const d = 10n ** BigInt(-exp); if (n % d !== 0n) throw new RangeError('Trial count must be an integer.'); n /= d; }
+  else n *= 10n ** BigInt(exp);
+  if (n < 1n || n > 10n ** 48n) throw new RangeError('Supported range: 1 through 1e48 matches.');
+  return n;
+}
+function packaging(c) {
+  const box = parseCount(c.matchesPerBox), caseCount = box * parseCount(c.boxesPerCase);
+  const pallet = caseCount * parseCount(c.casesPerPallet), truck = pallet * parseCount(c.palletsPerTruck);
+  return {box, case: caseCount, pallet, truck};
+}
+const PRESETS = [
+ ['one','One match','1'], ['pocket','A pocketful','10'], ['box','One box',null], ['boxes','Ten boxes',null],
+ ['video','163-match demonstration','163'], ['classroom','A classroom','500'], ['thousand','One thousand','1000'],
+ ['case','One case',null], ['cases','100 cases',null], ['pallet','A pallet',null], ['pallets','Ten pallets',null],
+ ['truck','A truckload',null], ['fleet','Ten truckloads',null], ['warehouse','100 truckloads',null],
+ ['million','One million','1e6'], ['tenmillion','Ten million','1e7'], ['hundredmillion','100 million','1e8'],
+ ['billion','One billion','1e9'], ['tenbillion','Ten billion','1e10'], ['hundredbillion','100 billion','1e11'],
+ ['trillion','One trillion','1e12'], ['quadrillion','One quadrillion','1e15'], ['quintillion','One quintillion','1e18'],
+ ['sextillion','One sextillion','1e21'], ['septillion','One septillion','1e24'],
+ ['all','All matches ever created*','1e24'], ['custom','Custom quantity',null]
+];
+function presetCount(key, c) {
+ const p = packaging(c), item = PRESETS.find(x=>x[0]===key);
+ const multipliers = {box:p.box, boxes:10n*p.box, case:p.case, cases:100n*p.case, pallet:p.pallet, pallets:10n*p.pallet, truck:p.truck, fleet:10n*p.truck, warehouse:100n*p.truck};
+ return (multipliers[key] || (item?.[2] ? parseCount(item[2]) : parseCount(c.quantity))).toString();
+}
+function validateConfig(input = {}) {
+ const c = {...DEFAULTS};
+ for (const k of Object.keys(DEFAULTS)) if (Object.hasOwn(input,k)) c[k]=input[k];
+ c.quantity = parseCount(c.quantity).toString(); c.seed=String(c.seed).slice(0,256);
+ for(const k of ['matchesPerBox','boxesPerCase','casesPerPallet','palletsPerTruck','explicitLimit']) c[k]=parseCount(c[k]).toString();
+ const ranges = {lengthMm:[1,500],spacingMm:[0.1,5000],shaftWidthMm:[0.1,10],headRadiusMm:[0.1,15],boardWidthMm:[100,10000],boardDepthMm:[100,10000],lineWidthMm:[0,20],renderLimit:[1,50000],batchSize:[100,1000000],dropHeightMm:[10,2000],gravity:[0.1,30],friction:[0,2],restitution:[0,1],density:[50,3000],headDensity:[50,10000],angularSpeed:[0,100],lateralSpeed:[0,5],verticalSpeed:[-5,5],windX:[-10,10],windZ:[-10,10],drag:[0,5],angularDamping:[0,5],tiltDeg:[-25,25],settleSpeed:[0.0001,0.05],settleAngular:[0.001,1],settleSeconds:[0.1,3],maxPhysicalSeconds:[1,120],timeStep:[1/1000,1/60],speed:[0.1,20],targetError:[1e-6,1]};
+ for(const [k,[lo,hi]] of Object.entries(ranges)) { const v=Number(c[k]); if(!Number.isFinite(v)||v<lo||v>hi) throw new RangeError(`${k} must be ${lo}–${hi}.`); c[k]=v; }
+ for(const k of ['renderLimit','batchSize']) if(!Number.isInteger(c[k])) throw new RangeError(`${k} must be an integer.`);
+ const enums = {mode:['ideal','physics','hybrid'],backend:['auto','explicit','aggregate'],interval:['wilson','normal','clopper-pearson'],boundary:['infinite','finite'],edgePolicy:['discard','failed','keep','retry'],crossing:['centerline','physical','visual'],camera:['tabletop','top','macro','free'],surface:['paper','cardboard','wood','lab'],quality:['performance','balanced','high','ultra','cinematic'],throwPattern:['scatter','gentle','handful','pour','rain'],overlay:['none','crossings','centers','parameter','orientation']};
+ for(const [k,allowed] of Object.entries(enums)) if(!allowed.includes(c[k])) throw new RangeError(`Invalid ${k}.`);
+ for(const k of ['independent','challenge','reducedMotion']) c[k]=Boolean(c[k]);
+ if(c.headRadiusMm*2>=c.lengthMm || c.shaftWidthMm>=c.lengthMm) throw new RangeError('The head/shaft must be smaller than total match length.');
+ if(c.mode==='physics' && !Number.isSafeInteger(Number(c.quantity))) throw new RangeError('Physical body counts must be exactly representable as JavaScript integers (at most 9,007,199,254,740,991).');
+ if(c.mode==='physics' && c.boundary==='infinite') c.boundary='finite';
+ if(c.boundary==='finite' && c.edgePolicy==='retry' && (c.lengthMm>Math.min(c.boardWidthMm,c.boardDepthMm)*0.9)) throw new RangeError('Retry requires a board appreciably larger than a match.');
+ if(c.challenge && (c.mode==='physics'||c.crossing!=='centerline'||c.boundary!=='infinite')) throw new RangeError('The confidence challenge requires ideal, infinite-plane, centerline trials.');
+ if(c.preset!=='all'&&c.preset!=='custom'&&presetCount(c.preset,c)!==c.quantity)c.preset='custom';
+ return c;
+}
+function chooseBackend(c) {
+ const n = BigInt(c.quantity);
+ if(c.mode==='physics') return 'physics';
+ if(c.backend==='aggregate' || (c.backend==='auto' && n>BigInt(c.explicitLimit))) {
+  if(c.boundary!=='infinite' || c.crossing!=='centerline') throw new RangeError('Aggregate sampling supports only ideal infinite-plane centerline geometry.');
+  if(c.lengthMm>c.spacingMm && n>1000000000n) throw new RangeError('Long-needle aggregate is limited to 1e9 trials because its coefficient uses floating-point trigonometry. Use L ≤ D at astronomical scales.');
+  return 'aggregate';
+ }
+ if(n>1000000000n) throw new RangeError('Explicit sampling is capped at 1e9 trials; use aggregate for larger counts.');
+ return 'explicit';
+}
+
+return {VERSION,DEFAULTS,parseCount,packaging,PRESETS,presetCount,validateConfig,chooseBackend};
+})();
+const M6=(()=>{
+/** xoshiro128** v1 with a deterministic, domain-separated UTF-16 seed expansion.
+ * Not cryptographic. One computational worker; no claim of arbitrary parallel streams.
+ * Reference: https://prng.di.unimi.it/xoshiro128starstar.c
+ */
+function hashSeed(text) {
+  let h = 1779033703 ^ text.length;
+  for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; };
+}
+const rotl = (x, k) => (x << k) | (x >>> (32 - k));
+class RNG {
+  static id = 'xoshiro128**/1; seed-expansion=xmur3-utf16/1; uniform=open52/1';
+  constructor(seed, domain = 'experiment') {
+    const h = hashSeed(JSON.stringify([String(seed), domain]));
+    this.s = [h(), h(), h(), h()]; if (this.s.every(x => x === 0)) this.s[0] = 1;
+  }
+  uint32() {
+    const s = this.s; const result = Math.imul(rotl(Math.imul(s[1], 5), 7), 9) >>> 0; const t = s[1] << 9;
+    s[2] ^= s[0]; s[3] ^= s[1]; s[1] ^= s[2]; s[0] ^= s[3]; s[2] ^= t; s[3] = rotl(s[3], 11);
+    return result;
+  }
+  // Open (0,1) variates with 52 random bits, safe for log() and gamma rejection.
+  uniform() { return ((this.uint32() >>> 6) * 67108864 + (this.uint32() >>> 6) + 0.5) / 4503599627370496; }
+  normal() { return Math.sqrt(-2 * Math.log(this.uniform())) * Math.cos(2 * Math.PI * this.uniform()); }
+  quaternion() {
+    // Uniform SO(3), not uniform Euler angles. Shoemake's construction.
+    const u = this.uniform(), a = 2 * Math.PI * this.uniform(), b = 2 * Math.PI * this.uniform();
+    return {x: Math.sqrt(1-u)*Math.sin(a), y: Math.sqrt(1-u)*Math.cos(a), z: Math.sqrt(u)*Math.sin(b), w: Math.sqrt(u)*Math.cos(b)};
+  }
+}
+function newSeed() {
+  const a = new Uint32Array(2); globalThis.crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(8,'0')).join('');
+}
+
+return {RNG,newSeed};
+})();
+const M8=(()=>{
+/** 90-decimal fixed-point arithmetic for counts, probabilities, and intervals.
+ * No conversion of astronomical integer counts to floating point in arithmetic.
+ * Transcendental calculations outside this module are explicitly precision-limited.
+ */
+const DIGITS = 90;
+const SCALE = 10n ** BigInt(DIGITS);
+function isqrt(n) {
+  if (n < 0n) throw new RangeError('Square root of negative number');
+  if (n < 2n) return n;
+  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2));
+  for (;;) { const y = (x + n / x) / 2n; if (y >= x) return x; x = y; }
+}
+class F {
+  constructor(raw) { this.raw = raw; }
+  static of(value) {
+    if (value instanceof F) return value;
+    if (typeof value === 'bigint') return new F(value * SCALE);
+    const s = String(value).trim();
+    const m = /^([+-]?)(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(s);
+    if (!m) throw new TypeError(`Not a finite decimal: ${s}`);
+    const exponent = Number(m[4] || 0);
+    if (!Number.isSafeInteger(exponent) || Math.abs(exponent) > 400) throw new RangeError('Decimal exponent out of range');
+    const frac = m[3] || ''; const shift = DIGITS + exponent - frac.length;
+    const a = BigInt(m[2] + frac); const sign = m[1] === '-' ? -1n : 1n;
+    return new F(sign * (shift >= 0 ? a * 10n ** BigInt(shift) : a / 10n ** BigInt(-shift)));
+  }
+  add(b) { return new F(this.raw + F.of(b).raw); }
+  sub(b) { return new F(this.raw - F.of(b).raw); }
+  mul(b) { return new F(this.raw * F.of(b).raw / SCALE); }
+  div(b) { const d = F.of(b).raw; if (d === 0n) throw new RangeError('Division by zero'); return new F(this.raw * SCALE / d); }
+  sqrt() { return new F(isqrt(this.raw * SCALE)); }
+  abs() { return new F(this.raw < 0n ? -this.raw : this.raw); }
+  min(b) { b = F.of(b); return this.raw < b.raw ? this : b; }
+  max(b) { b = F.of(b); return this.raw > b.raw ? this : b; }
+  roundInt() { return this.raw < 0n ? -((-this.raw + SCALE / 2n) / SCALE) : (this.raw + SCALE / 2n) / SCALE; }
+  toNumber() { return Number(this.raw) / Number(SCALE); }
+  toString(places = 40) {
+    const neg = this.raw < 0n; const v = neg ? -this.raw : this.raw;
+    const frac = (v % SCALE).toString().padStart(DIGITS, '0').slice(0, places).replace(/0+$/, '');
+    return `${neg ? '-' : ''}${v / SCALE}${frac ? '.' + frac : ''}`;
+  }
+}
+const PI = F.of('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825');
+const Z95 = F.of('1.959963984540054235524594430520551528');
+
+return {DIGITS,SCALE,isqrt,F,PI,Z95};
+})();
+const M7=(()=>{
+const {F, PI}=M8;
+function coefficient(length, spacing) {
+ const r=F.of(length).div(spacing);
+ if(r.raw<=F.of(1).raw) return r.mul(2);
+ const x=r.toNumber(), root=Math.sqrt((x-1)*(x+1));
+ return F.of(2*(1/(x+root)+Math.acos(1/x)));
+}
+function probability(length, spacing) {return coefficient(length,spacing).div(PI);}
+function modulo(x,d) {return ((x%d)+d)%d;}
+function nearestDistance(x,d) {const u=modulo(x,d);return Math.min(u,d-u);}
+function segmentCrosses(x1,x2,d,lineWidth=0) {
+ const lo=Math.min(x1,x2)-lineWidth/2, hi=Math.max(x1,x2)+lineWidth/2;
+ // Endpoint touching counts. A tolerance much smaller than the physical solver tolerance.
+ const eps=1e-12*Math.max(1,d,Math.abs(lo),Math.abs(hi));
+ return Math.ceil((lo-eps)/d)<=Math.floor((hi+eps)/d);
+}
+function quaternionAxis(q) { // local +X expressed in world coordinates
+ return {x:1-2*(q.y*q.y+q.z*q.z),y:2*(q.x*q.y+q.w*q.z),z:2*(q.x*q.z-q.w*q.y)};
+}
+function rotateVector(v,q) {
+ const tx=2*(q.y*v.z-q.z*v.y),ty=2*(q.z*v.x-q.x*v.z),tz=2*(q.x*v.y-q.y*v.x);
+ return {x:v.x+q.w*tx+q.y*tz-q.z*ty,y:v.y+q.w*ty+q.z*tx-q.x*tz,z:v.z+q.w*tz+q.x*ty-q.y*tx};
+}
+function measuredCrossing(center, q, c) {
+ const axis=quaternionAxis(q), L=c.lengthMm/1000, D=c.spacingMm/1000;
+ if(c.crossing==='centerline') return segmentCrosses(center.x-axis.x*L/2,center.x+axis.x*L/2,D);
+ // Geometry matches the adapter: square-section shaft plus spherical head, not a thickened centerline approximation.
+ const w=c.shaftWidthMm/1000, r=c.headRadiusMm/1000, shaftLen=L-2*r;
+ const shaftCenter=center.x-axis.x*r;
+ const ay=rotateVector({x:0,y:1,z:0},q), az=rotateVector({x:0,y:0,z:1},q);
+ const shaftExtent=Math.abs(axis.x)*shaftLen/2+(Math.abs(ay.x)+Math.abs(az.x))*w/2;
+ const headCenter=center.x+axis.x*(L/2-r), stripe=c.crossing==='visual'?c.lineWidthMm/1000:0;
+ return segmentCrosses(shaftCenter-shaftExtent,shaftCenter+shaftExtent,D,stripe)||segmentCrosses(headCenter-r,headCenter+r,D,stripe);
+}
+/** World-axis bounds of the actual compound shaft + spherical head, in meters. */
+function physicalBounds(center,q,c){
+ const a=quaternionAxis(q),b=rotateVector({x:0,y:1,z:0},q),d=rotateVector({x:0,y:0,z:1},q),r=c.headRadiusMm/1000,L=c.lengthMm/1000,w=c.shaftWidthMm/1000;
+ const bounds={min:{},max:{}};
+ for(const k of ['x','y','z']){const shaftCenter=center[k]-a[k]*r,headCenter=center[k]+a[k]*(L/2-r),extent=Math.abs(a[k])*(L-2*r)/2+(Math.abs(b[k])+Math.abs(d[k]))*w/2;bounds.min[k]=Math.min(shaftCenter-extent,headCenter-r);bounds.max[k]=Math.max(shaftCenter+extent,headCenter+r);}
+ return bounds;
+}
+function trial(rng,c,id) {
+ const D=c.spacingMm/1000,L=c.lengthMm/1000;
+ // theta measured from board lines (the +Z axis), with x the perpendicular direction.
+ const u=rng.uniform(), theta=Math.PI*rng.uniform();
+ const x=c.boundary==='infinite'?u*D:(u-0.5)*c.boardWidthMm/1000;
+ const z=c.boundary==='infinite'?0:(rng.uniform()-0.5)*c.boardDepthMm/1000;
+ const ax=Math.sin(theta),az=Math.cos(theta), q={x:0,y:Math.sin((theta-Math.PI/2)/2),z:0,w:Math.cos((theta-Math.PI/2)/2)};
+ const cross=c.crossing==='centerline'?nearestDistance(x,D)<=L/2*Math.abs(ax):measuredCrossing({x,y:0,z},q,c);
+ let out=c.boundary==='finite'&&(Math.abs(x)+Math.abs(ax)*L/2>c.boardWidthMm/2000||Math.abs(z)+Math.abs(az)*L/2>c.boardDepthMm/2000);
+ if(c.boundary==='finite'&&c.crossing!=='centerline'){const b=physicalBounds({x,y:0,z},q,c);out=b.min.x<-c.boardWidthMm/2000||b.max.x>c.boardWidthMm/2000||b.min.z<-c.boardDepthMm/2000||b.max.z>c.boardDepthMm/2000;}
+ return {id,x,z,theta,u:modulo(x,D)/D,distance:nearestDistance(x,D),threshold:L/2*Math.abs(ax),cross,out};
+}
+
+return {coefficient,probability,modulo,nearestDistance,segmentCrosses,quaternionAxis,rotateVector,measuredCrossing,physicalBounds,trial};
+})();
+const M9=(()=>{
+const {F}=M8;
+const {probability}=M7;
+/** Marsaglia–Tsang gamma sampler. Shape >= 1 in the beta splitting application. */
+function gamma(shape,rng) {
+ if(shape<=0)throw new RangeError('Gamma shape must be positive');
+ if(shape<1)return gamma(shape+1,rng)*rng.uniform()**(1/shape);
+ const d=shape-1/3,c=1/Math.sqrt(9*d);
+ for(let attempt=0;attempt<100000;attempt++){
+  const x=rng.normal(),v0=1+c*x;if(v0<=0)continue;const v=v0*v0*v0,u=rng.uniform();
+  if(u<1-0.0331*x**4||Math.log(u)<0.5*x*x+d*(1-v+Math.log(v)))return d*v;
+ }
+ throw new Error('Gamma sampler iteration safety limit reached');
+}
+/** Binomial by order-statistic beta splitting; NOT a normal approximation.
+ * If B is the a-th order statistic of n uniforms, B~Beta(a,n+1-a).
+ * Condition on B and recurse into the half containing p. Base case: Bernoulli.
+ * 'Exact distribution algorithm' means no asymptotic approximation; floating-point
+ * gamma/rejection arithmetic and a finite pseudorandom generator are still used.
+ */
+function binomial(n,p,rng) {
+ if(!Number.isSafeInteger(n)||n<0||n>1e9||p<0||p>1)throw new RangeError('Binomial range: integer N ≤ 1e9, 0 ≤ p ≤ 1');
+ if(p===0||n===0)return 0;if(p===1)return n;
+ let result=0;
+ while(n>64){
+  const a=1+Math.floor(n/2),b=n+1-a,g1=gamma(a,rng),g2=gamma(b,rng),beta=g1/(g1+g2);
+  if(beta>=p){n=a-1;p=p/beta;}else{result+=a;n=b-1;p=(p-beta)/(1-beta);}
+  p=Math.max(0,Math.min(1,p));
+ }
+ for(let i=0;i<n;i++)if(rng.uniform()<p)result++;
+ return result;
+}
+function aggregateDraw(n,config,rng) {
+ n=BigInt(n);const p=probability(config.lengthMm,config.spacingMm);
+ if(n<=1000000000n)return {crossings:BigInt(binomial(Number(n),p.toNumber(),rng)),method:'binomial beta-splitting (floating-point, no asymptotic approximation)',approximation:false,cdfErrorBound:null};
+ const q=F.of(1).sub(p),variance=F.of(n).mul(p).mul(q),sd=variance.sqrt();
+ if(variance.raw<=F.of(10000).raw)throw new RangeError('The normal approximation requires Np(1−p) > 10000.');
+ const z=rng.normal();
+ const value=F.of(n).mul(p).add(sd.mul(F.of(z))).roundInt();
+ const crossings=value<0n?0n:value>n?n:value;
+ // Conservative bound: Berry–Esseen for Bernoulli sum plus one rounding interval.
+ const bound=p.mul(p).add(q.mul(q)).mul('0.56').div(sd).add(F.of(1).div(sd.mul('2.5066282746310005')));
+ return {crossings,method:'rounded normal approximation to binomial; 90-decimal count arithmetic',approximation:true,cdfErrorBound:bound.toString(55),normalVariate:z};
+}
+
+return {binomial,aggregateDraw};
+})();
+const M10=(()=>{
+const {F, PI, Z95}=M8;
+const {coefficient, probability}=M7;
+const lnGamma=(z)=>{
+ const p=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-0.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+ if(z<0.5) return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-lnGamma(1-z);
+ z--;let x=0.9999999999998099;for(let i=0;i<p.length;i++)x+=p[i]/(z+i+1);
+ const t=z+p.length-0.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);
+};
+function betaFraction(a,b,x) {
+ const tiny=1e-300;let c=1,d=1-(a+b)*x/(a+1);if(Math.abs(d)<tiny)d=tiny;d=1/d;let h=d;
+ for(let m=1;m<=400;m++) {
+  let aa=m*(b-m)*x/((a+2*m-1)*(a+2*m));d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;h*=d*c;
+  aa=-(a+m)*(a+b+m)*x/((a+2*m)*(a+2*m+1));d=1+aa*d;if(Math.abs(d)<tiny)d=tiny;c=1+aa/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;const delta=d*c;h*=delta;
+  if(Math.abs(delta-1)<3e-14)return h;
+ }
+ throw new Error('Incomplete beta did not converge; choose Wilson.');
+}
+function betaCDF(x,a,b) {
+ if(x<=0)return 0;if(x>=1)return 1;
+ const bt=Math.exp(lnGamma(a+b)-lnGamma(a)-lnGamma(b)+a*Math.log(x)+b*Math.log1p(-x));
+ return x<(a+1)/(a+b+2)?bt*betaFraction(a,b,x)/a:1-bt*betaFraction(b,a,1-x)/b;
+}
+function betaQuantile(p,a,b) {
+ let lo=0,hi=1;for(let i=0;i<90;i++){const m=(lo+hi)/2;if(betaCDF(m,a,b)<p)lo=m;else hi=m;}return (lo+hi)/2;
+}
+function probabilityInterval(n,c,method='wilson') {
+ n=BigInt(n);c=BigInt(c);if(n===0n)return {low:F.of(0),high:F.of(1),method};
+ const N=F.of(n), p=F.of(c).div(N),q=F.of(1).sub(p),z2=Z95.mul(Z95);
+ if(method==='clopper-pearson') {
+  if(n>1000000n)throw new RangeError('Clopper–Pearson is supported through 1e6 trials; choose Wilson for larger counts.');
+  const nn=Number(n),cc=Number(c);
+  return {low:F.of(cc===0?0:betaQuantile(.025,cc,nn-cc+1)),high:F.of(cc===nn?1:betaQuantile(.975,cc+1,nn-cc)),method:'clopper-pearson (numeric beta inversion)'};
+ }
+ if(method==='normal') {const d=Z95.mul(p.mul(q).div(N).sqrt());return {low:p.sub(d).max(0),high:p.add(d).min(1),method:'normal (unreliable at small N / extremes)'};}
+ const denom=F.of(1).add(z2.div(N)),center=p.add(z2.div(N.mul(2))).div(denom);
+ const half=Z95.mul(p.mul(q).div(N).add(z2.div(N.mul(N).mul(4))).sqrt()).div(denom);
+ return {low:c===0n?F.of(0):center.sub(half).max(0),high:c===n?F.of(1):center.add(half).min(1),method:'wilson'};
+}
+function anytimeInterval(n,c) {
+ // Hoeffding + union bound: alpha_n = .05/(n(n+1)), summing to .05.
+ // Valid simultaneously over ALL positive integer trial counts for independent Bernoulli trials.
+ n=BigInt(n);c=BigInt(c);if(n===0n)return {low:F.of(0),high:F.of(1),method:'anytime Hoeffding'};
+ const p=F.of(c).div(n),logN=Math.log(Number(n));
+ const logTerm=Math.log(40)+logN+Math.log(Number(n+1n));
+ const radius=F.of(logTerm).div(F.of(n).mul(2)).sqrt();
+ return {low:p.sub(radius).max(0),high:p.add(radius).min(1),method:'95% anytime Hoeffding (alpha-spending, conservative)'};
+}
+function summary(n,c,config,{anytime=false}={}) {
+ n=BigInt(n);c=BigInt(c);if(c<0n||n<0n||c>n)throw new RangeError('Require 0 ≤ crossings ≤ trials.');
+ const K=coefficient(config.lengthMm,config.spacingMm),theory=probability(config.lengthMm,config.spacingMm);
+ let interval;
+ try {interval=anytime?anytimeInterval(n,c):probabilityInterval(n,c,config.interval);} catch(e) {interval=probabilityInterval(n,c,'wilson');interval.method=`Wilson fallback: ${e.message}`;}
+ const out={n:n.toString(),crossings:c.toString(),referencePi:PI.toString(60),expectedP:theory.toString(60),observedP:n?F.of(c).div(n).toString(60):null,pi:null,absoluteError:null,relativeError:null,standardError:null,ciLow:null,ciHigh:null,ciUpperUnbounded:true,ciMethod:interval.method,interpretation:'model-valid only for independent uniform centerline trials'};
+ if(n===0n)return out;
+ out.ciLow=K.div(interval.high).toString(60);
+ if(interval.low.raw>0n){out.ciHigh=K.div(interval.low).toString(60);out.ciUpperUnbounded=false;}
+ if(c>0n){
+  const p=F.of(c).div(n),estimate=K.mul(n).div(c),error=estimate.sub(PI).abs();
+  out.pi=estimate.toString(60);out.absoluteError=error.toString(65);out.relativeError=error.div(PI).toString(65);
+  out.standardError=K.mul(p.mul(F.of(1).sub(p)).div(n).sqrt()).div(p.mul(p)).toString(60);
+ }
+ return out;
+}
+function targetProjection(config,target) {
+ const p=probability(config.lengthMm,config.spacingMm), K=coefficient(config.lengthMm,config.spacingMm);
+ return Z95.mul(Z95).mul(K.mul(K)).mul(F.of(1).sub(p)).div(p.mul(p).mul(p)).div(F.of(target).mul(target)).roundInt().toString();
+}
+function challengeSatisfied(s,target) {
+ if(!s.pi||!s.ciLow||!s.ciHigh)return false;
+ const estimate=F.of(s.pi),tol=F.of(target);
+ return estimate.sub(s.ciLow).raw<=tol.raw && F.of(s.ciHigh).sub(estimate).raw<=tol.raw;
+}
+function histogramDiagnostics(angles,positions) {
+ const count=angles.reduce((a,b)=>a+b,0),k=angles.length;
+ if(count<5*k)return {count,status:'insufficient data',orientationChi2:null,positionChi2:null};
+ const chi=h=>h.reduce((s,x)=>s+(x-count/k)**2/(count/k),0);
+ // Wilson–Hilferty 99% chi-square threshold, descriptive diagnostic only.
+ const df=k-1,critical=df*(1-2/(9*df)+2.326347874*Math.sqrt(2/(9*df)))**3;
+ const a=chi(angles),p=chi(positions);
+ return {count,status:(a>critical||p>critical)?'potential nonuniformity — diagnostic, not a calibrated sequential test':'no obvious marginal nonuniformity (does not prove independence)',orientationChi2:a,positionChi2:p,thresholdApprox99:critical};
+}
+
+return {betaCDF,betaQuantile,probabilityInterval,anytimeInterval,summary,targetProjection,challengeSatisfied,histogramDiagnostics};
+})();
+const M3=(()=>{
+const {uuid}=M4;
+const {validateConfig,chooseBackend,VERSION}=M5;
+const {RNG}=M6;
+const {trial}=M7;
+const {aggregateDraw}=M9;
+const {summary,challengeSatisfied,histogramDiagnostics}=M10;
+class Experiment {
+ constructor(input={}) {
+  this.config=validateConfig(input);this.backend=chooseBackend(this.config);
+  if(this.backend==='physics')throw new Error('Use the PhysicsExperiment adapter for rigid bodies.');
+  if(this.config.challenge&&this.backend!=='explicit')throw new RangeError('Anytime confidence challenge requires explicit independent geometric trials.');
+  this.rng=new RNG(this.config.seed,`experiment:${this.backend}`);
+  this.visualRng=new RNG(this.config.seed,'aggregate-illustration');
+  this.n=0n;this.crossings=0n;this.attempts=0n;this.outOfBounds=0n;this.rejected=0n;this.goal=BigInt(this.config.quantity);
+  this.samples=[];this.history=[];this.done=false;this.started=performance.now();this.workMs=0;
+  this.angles=new Array(18).fill(0);this.positions=new Array(18).fill(0);
+  this.draws=[];this.drawIndex=0;this.failure=null;
+  this.startedUTC=new Date().toISOString();this.id=uuid();
+ }
+ step(requested=this.config.batchSize) {
+  if(this.done)return this.snapshot();
+  const start=performance.now(),c=this.config;
+  if(this.backend==='aggregate'){
+   // Fixed, configuration-independent aggregate checkpoints; pause/refresh cannot change RNG consumption.
+   const targets=[1n,10n,100n,1000n,10000n,100000n,1000000n,10000000n,100000000n,1000000000n,10000000000n,100000000000n,1000000000000n];
+   for(let e=13n;e<=48n;e++)targets.push(10n**e);
+   const target=targets.find(t=>t>this.n&&t<this.goal)||this.goal;
+   const batch=target-this.n,draw=aggregateDraw(batch,c,this.rng);
+   this.crossings+=draw.crossings;this.n=target;this.attempts=this.n;
+   this.draws.push({n:batch.toString(),crossings:draw.crossings.toString(),method:draw.method,approximation:draw.approximation,cdfErrorBound:draw.cdfErrorBound});
+   // Independent ideal illustrative geometry; it is NOT a subset of the aggregate realization.
+   const desired=Math.min(c.renderLimit,Number(this.n<50000n?this.n:50000n));
+   while(this.samples.length<desired)this.samples.push(trial(this.visualRng,{...c,boundary:'infinite',crossing:'centerline'},this.samples.length));
+  }else{
+   const chunk=Math.min(requested,this.goal<=1000n?Math.max(1,Math.ceil(Number(this.goal)/50)):requested,Number(this.goal-this.n));let accepted=0,tries=0;
+   while(accepted<chunk && this.n<this.goal){
+    const t=trial(this.rng,c,this.attempts.toString());this.attempts++;tries++;
+    if(t.out){this.outOfBounds++;if(c.edgePolicy==='retry'){this.rejected++;if(tries>chunk*100+10000)throw new Error('Edge retries exhausted; enlarge the board.');continue;}}
+    const included=!t.out||c.edgePolicy==='keep'||c.edgePolicy==='failed';
+    // quantity denotes attempts except with explicit retry policy, where it denotes included trials.
+    this.n++;accepted++;
+    if(!included){this.rejected++;}else if(t.cross&&!(t.out&&c.edgePolicy==='failed'))this.crossings++;
+    if(this.samples.length<c.renderLimit)this.samples.push({...t,included});
+    if(included){this.angles[Math.min(17,Math.floor(t.theta/Math.PI*18))]++;this.positions[Math.min(17,Math.floor(t.u*18))]++;}
+   }
+  }
+  this.workMs+=performance.now()-start;
+  const effective=this.effectiveN();const s=summary(effective,this.crossings,c,{anytime:c.challenge});
+  this.history.push({n:effective.toString(),attempted:this.attempts.toString(),crossings:this.crossings.toString(),pi:s.pi,low:s.ciLow,high:s.ciHigh,error:s.absoluteError});
+  if(this.history.length>600)this.history=this.history.filter((_,i)=>i%2===0||i===this.history.length-1);
+  this.done=this.n>=this.goal||(c.challenge&&challengeSatisfied(s,c.targetError));
+  return this.snapshot(s);
+ }
+ effectiveN(){return this.config.edgePolicy==='discard'&&this.config.boundary==='finite'?this.n-this.rejected:this.n;}
+ snapshot(s=null){
+  const c=this.config;s??=summary(this.effectiveN(),this.crossings,c,{anytime:c.challenge});
+  const elapsedMs=performance.now()-this.started;
+  const warnings=[];
+  if(this.backend==='aggregate')warnings.push('MODEL-BASED AGGREGATE: the input probability uses reference π. This is a simulated count distribution, not an independent measurement of π.');
+  if(this.draws.some(d=>d.approximation))warnings.push('Some aggregate increments use a rounded normal approximation. Per-increment CDF bounds are exported.');
+  if(c.crossing!=='centerline')warnings.push('Non-centerline rule: the classical π transform is descriptive only; its confidence interval is not valid for this geometry.');
+  if(c.boundary==='finite')warnings.push('Finite-board edge selection may bias the estimator. The classical model interval is descriptive, not a physical coverage guarantee.');
+  if(!c.challenge)warnings.push('95% intervals are fixed-sample intervals. Watching them repeatedly does not provide simultaneous 95% coverage.');
+  if(this.n<30n)warnings.push('Very small experiment: a close estimate can be luck. Zero crossings give no finite estimate.');
+  return {id:this.id,version:VERSION,config:c,backend:this.backend,rng:RNG.id,seed:c.seed,startedUTC:this.startedUTC,done:this.done,completedUTC:this.done?new Date().toISOString():null,...s,progressN:this.n.toString(),goal:this.goal.toString(),attempted:this.attempts.toString(),outOfBounds:this.outOfBounds.toString(),rejected:this.rejected.toString(),elapsedMs,workMs:this.workMs,rate:this.workMs>0?Number(this.n)/(this.workMs/1000):0,rateMeaning:this.backend==='aggregate'?'represented trials / computation second (not explicit throughput)':'explicit trials / computation second',workers:1,samples:this.samples,rendered:this.samples.length,representation:this.backend==='aggregate'?'Independent illustrative ideal sample — NOT sampled from the aggregate count':'First recorded actual trials (IID prefix for the ideal experiment)',history:this.history,orientationHistogram:this.angles,positionHistogram:this.positions,diagnostics:histogramDiagnostics(this.angles,this.positions),draws:this.draws,warnings,statisticallyValidClassical:c.boundary==='infinite'&&c.crossing==='centerline'};
+ }
+}
+function runToCompletion(c){const e=new Experiment(c);while(!e.done)e.step();return e.snapshot();}
+
+return {Experiment,runToCompletion};
+})();
+const M2=(()=>{
+const {Experiment,runToCompletion}=M3;
+const {summary}=M10;
+function computationChannel(emit){
+ let experiment=null,paused=false,token=0;
+ const send=(type,payload)=>emit({type,payload});
+function pump(myToken){
+ if(myToken!==token||paused||!experiment||experiment.done)return;
+ try{const s=experiment.step();send('progress',s);if(!s.done)setTimeout(()=>pump(myToken),0);}
+ catch(e){send('error',e.message);}
+}
+return ({data})=>{
+ try{
+  if(data.type==='start'){token++;paused=false;experiment=new Experiment(data.config);pump(token);}
+  if(data.type==='pause'){paused=true;token++;}
+  if(data.type==='resume'){token++;paused=false;pump(token);}
+  if(data.type==='cancel'){token++;paused=true;if(experiment)send('cancelled',{...experiment.snapshot(),cancelled:true});}
+  if(data.type==='study'){
+   token++;const t=token;const results=[];const count=Math.max(1,Math.min(1000,Number(data.repetitions)||100));let i=0;
+   function next(){if(t!==token)return;try{
+    const config={...data.config,mode:'ideal',challenge:false,renderLimit:1,seed:`${data.config.seed}:replicate:${i}`};
+    const r=runToCompletion(config);results.push({seed:r.seed,n:r.n,crossings:r.crossings,pi:r.pi,ciLow:r.ciLow,ciHigh:r.ciHigh,backend:r.backend,workMs:r.workMs});
+    i++;send('study-progress',{completed:i,total:count});if(i<count)setTimeout(next,0);else send('study',results);
+   }catch(e){send('error',e.message);}}
+   next();
+  }
+  if(data.type==='manual')send('manual',summary(data.n,data.c,data.config));
+ }catch(e){send('error',e.message);}
+};
+
+}
+
+return {computationChannel};
+})();
+const M1=(()=>{
+const {computationChannel}=M2;
+/** Same numerical implementation, cooperatively chunked on the UI thread for the single-file edition. */
+class LocalCompute {
+ constructor(){this.closed=false;this.receive=computationChannel(data=>{if(this.closed)return;if(data.payload && data.type==='progress'){data.payload.workers=0;data.payload.computeThread='main thread, cooperative chunks (standalone edition)';}setTimeout(()=>{if(!this.closed)this.onmessage?.({data});},0);});}
+ postMessage(data){if(!this.closed)this.receive({data});}
+ terminate(){this.closed=true;this.receive({data:{type:'cancel'}});}
+}
+
+return {LocalCompute};
+})();
+const M11=(()=>{
+const {sha256Bytes}=M4;
+const {VERSION}=M5;
+function canonicalJSON(x) {
+ if(x===null||typeof x!=='object')return JSON.stringify(x);
+ if(Array.isArray(x))return '['+x.map(canonicalJSON).join(',')+']';
+ return '{'+Object.keys(x).sort().filter(k=>x[k]!==undefined).map(k=>JSON.stringify(k)+':'+canonicalJSON(x[k])).join(',')+'}';
+}
+async function sha256(value) {
+ const bytes=new TextEncoder().encode(typeof value==='string'?value:canonicalJSON(value));
+ if(!globalThis.crypto?.subtle)return sha256Bytes(bytes);
+ const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function manifest(result,environment={}) {
+ const content={schema:'buffons-match-lab/run/v1',softwareVersion:VERSION,...result,environment:{platform:globalThis.navigator?.platform??'node',userAgent:globalThis.navigator?.userAgent??`node ${globalThis.process?.version||''}`,logicalCPUs:globalThis.navigator?.hardwareConcurrency??null,...environment},precision:{counts:'decimal integer strings',arithmetic:'90-decimal fixed-point',geometricTrig:'IEEE-754 Math.sin/cos',crossHardware:'Same software/runtime/backend required; cross-engine transcendental and physics determinism not promised'},samples:result.samples};
+ return {...content,integrity:{algorithm:'SHA-256',canonicalization:'sorted-object-keys/json/v1; integrity excluded',sha256:await sha256(content)}};
+}
+async function verifyManifest(m){const {integrity,...body}=m;return Boolean(integrity?.sha256)&&await sha256(body)===integrity.sha256;}
+function csvRows(result){
+ const rows=[['n','attempted','crossings','pi','ci_low','ci_high','absolute_error'],...result.history.map(p=>[p.n,p.attempted,p.crossings,p.pi,p.low,p.high,p.error])];
+ return rows.map(row=>row.map(v=>`"${String(v??'').replaceAll('"','""')}"`).join(',')).join('\r\n');
+}
+
+return {canonicalJSON,sha256,manifest,verifyManifest,csvRows};
+})();
+const M13=(()=>{
+const {RNG}=M6;
+function hash01(id,salt=0){let x=(Number(id)+salt+1)|0;x=Math.imul(x^(x>>>16),0x45d9f3b);x=Math.imul(x^(x>>>16),0x45d9f3b);return ((x^(x>>>16))>>>0)/4294967296;}
+function displayPose(s,c){
+ if(s.q)return {x:s.x,y:s.y,z:s.z,q:s.q};
+ const L=c.lengthMm/1000,D=c.spacingMm/1000,W=c.boardWidthMm/1000,H=c.boardDepthMm/1000;
+ let x=s.x,z=s.z;
+ if(c.boundary==='infinite'){
+  const lo=Math.ceil((-W/2+L/2-x)/D),hi=Math.floor((W/2-L/2-x)/D);
+  x+=((hi>=lo)?lo+Math.floor(hash01(s.id,731)*(hi-lo+1)):0)*D;
+  z=(hash01(s.id,293)-.5)*Math.max(.01,H-L);
+ }
+ const angle=s.theta-Math.PI/2;
+ return {x,y:c.headRadiusMm/1000,z,q:{x:0,y:Math.sin(angle/2),z:0,w:Math.cos(angle/2)}};
+}
+function textureCanvas(kind,size=768){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=size;const ctx=canvas.getContext('2d');
+ const rng=new RNG('materials-v1',kind),base=kind==='wood'?[88,60,38]:kind==='lab'?[207,211,204]:[181,143,96];
+ const img=ctx.createImageData(size,size);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const noise=(rng.uniform()-.5)*(kind==='lab'?4:18),grain=kind==='wood'?9*Math.sin(y*.11+Math.sin(x*.013)*2):0;
+  const i=(y*size+x)*4;img.data[i]=base[0]+noise+grain;img.data[i+1]=base[1]+noise+grain;img.data[i+2]=base[2]+noise+grain;img.data[i+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ if(kind!=='lab'){ctx.lineWidth=.35;for(let i=0;i<9000;i++){const x=rng.uniform()*size,y=rng.uniform()*size;ctx.strokeStyle=i%2?'rgba(48,32,15,.09)':'rgba(255,239,195,.16)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+1+rng.uniform()*10,y+rng.uniform()*2);ctx.stroke();}}
+ return canvas;
+}
+function downloadBlob(data,name,type='text/plain'){
+ const b=data instanceof Blob?data:new Blob([data],{type});const url=URL.createObjectURL(b);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+return {hash01,displayPose,textureCanvas,downloadBlob};
+})();
+const M12=(()=>{
+/** Dependency-free Canvas preview. It is explicitly NOT advertised as the WebGL renderer. */
+const {displayPose,textureCanvas,hash01}=M13;
+const {rotateVector}=M7;
+class CanvasBoard {
+ constructor(host,onPick){
+  this.host=host;this.onPick=onPick;this.canvas=document.createElement('canvas');this.canvas.setAttribute('aria-label','Interactive match board, Canvas preview');this.canvas.tabIndex=0;host.append(this.canvas);
+  this.ctx=this.canvas.getContext('2d');this.mode='Canvas preview';this.azimuth=.08;this.elevation=.76;this.zoom=1;this.dirty=true;this.hits=[];
+  this.paper=textureCanvas('paper');this.wood=textureCanvas('wood');this.lab=textureCanvas('lab');
+  this.resizeObserver=new ResizeObserver(()=>{this.resize();});this.resizeObserver.observe(host);this.resize();
+  let down=null;
+  this.canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,a:this.azimuth,el:this.elevation};this.canvas.setPointerCapture(e.pointerId);});
+  this.canvas.addEventListener('pointermove',e=>{if(!down||this.config?.camera==='top')return;this.azimuth=down.a+(e.clientX-down.x)*.005;this.elevation=Math.max(.28,Math.min(1.45,down.el+(e.clientY-down.y)*.005));this.dirty=true;});
+  this.canvas.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5)this.pick(e);down=null;});
+  this.canvas.addEventListener('wheel',e=>{e.preventDefault();this.zoom=Math.max(.5,Math.min(3,this.zoom*Math.exp(-e.deltaY*.001)));this.dirty=true;},{passive:false});
+  this.canvas.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')this.zoom*=1.1;else if(e.key==='-')this.zoom/=1.1;else if(e.key==='ArrowLeft')this.azimuth-=.1;else if(e.key==='ArrowRight')this.azimuth+=.1;else return;e.preventDefault();this.dirty=true;});
+ }
+ resize(){this.w=this.host.clientWidth||800;this.h=this.host.clientHeight||480;const dpr=Math.min(2,devicePixelRatio||1);this.canvas.width=this.w*dpr;this.canvas.height=this.h*dpr;this.canvas.style.width=this.w+'px';this.canvas.style.height=this.h+'px';this.dpr=dpr;this.dirty=true;}
+ setConfig(c){const previous=this.config?.camera;this.config=c;if(c.camera!==previous){this.zoom=c.camera==='macro'?1.75:1;this.elevation=c.camera==='top'?Math.PI/2:.76;this.azimuth=.08;}this.dirty=true;}
+ update(result){this.setConfig(result.config);this.result=result;this.dirty=true;}
+ project(x,y,z){
+  const c=this.config,W=c.boardWidthMm/1000,D=c.boardDepthMm/1000;
+  if(c.mode==='physics'&&c.tiltDeg){const t=c.tiltDeg*Math.PI/180,xx=x*Math.cos(t)-y*Math.sin(t);y=x*Math.sin(t)+y*Math.cos(t);x=xx;}
+  const co=Math.cos(this.azimuth),si=Math.sin(this.azimuth),vx=x*co-z*si,depth=x*si+z*co;
+  const elev=this.elevation,vy=y*Math.cos(elev)-depth*Math.sin(elev),vz=y*Math.sin(elev)+depth*Math.cos(elev);
+  const scale=Math.min(this.w/(W*1.21),this.h/(D*Math.sin(elev)+W*.15+.1))*this.zoom;
+  const perspective=1/(1-vz/(Math.max(W,D)*3));
+  return {x:this.w/2+vx*scale*perspective,y:this.h*.50-vy*scale*perspective,scale:scale*perspective};
+ }
+ polygon(points,fill,stroke){const g=this.ctx;g.beginPath();points.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.stroke();}}
+ render(){
+  if(!this.dirty||!this.config)return;this.dirty=false;const g=this.ctx,c=this.config,W=c.boardWidthMm/1000,D=c.boardDepthMm/1000;
+  g.setTransform(this.dpr,0,0,this.dpr,0,0);g.clearRect(0,0,this.w,this.h);
+  const bg=g.createRadialGradient(this.w*.45,this.h*.3,5,this.w*.5,this.h*.5,this.w*.8);bg.addColorStop(0,'#26322f');bg.addColorStop(1,'#101a18');g.fillStyle=bg;g.fillRect(0,0,this.w,this.h);
+  const corners=[[-W/2,-D/2],[W/2,-D/2],[W/2,D/2],[-W/2,D/2]],top=corners.map(([x,z])=>this.project(x,0,z)),bottom=corners.map(([x,z])=>this.project(x,-.012,z));
+  g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=25;g.shadowOffsetY=16;this.polygon(bottom,'#715a3b');g.restore();
+  this.polygon([top[1],top[2],bottom[2],bottom[1]],'#705638');this.polygon([top[2],top[3],bottom[3],bottom[2]],'#7d6444');
+  const boardColor=c.surface==='lab'?'#d4d8d0':c.surface==='wood'?'#85643f':'#bda073';this.polygon(top,boardColor,'rgba(240,217,169,.4)');
+  g.save();this.polygon(top);g.clip();g.globalAlpha=c.surface==='wood'?.32:.23;
+  const pat=g.createPattern(c.surface==='wood'?this.wood:c.surface==='lab'?this.lab:this.paper,'repeat');g.fillStyle=pat;g.fillRect(0,0,this.w,this.h);g.globalAlpha=1;
+  const spacing=c.spacingMm/1000;let index=0;g.lineCap='round';
+  for(let x=Math.ceil(-W/2/spacing)*spacing;x<=W/2&&index<1000;x+=spacing,index++){
+   const a=this.project(x,.0001,-D/2),b=this.project(x,.0001,D/2);g.strokeStyle=c.surface==='lab'?'rgba(54,68,58,.62)':'rgba(50,38,27,.58)';g.lineWidth=Math.max(.6,c.lineWidthMm/1000*a.scale);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+   g.strokeStyle='rgba(56,39,22,.12)';g.lineWidth=.4;g.beginPath();g.moveTo(a.x+.7,a.y);g.lineTo(b.x+.7,b.y);g.stroke();
+  }
+  g.restore();
+  const ruler=this.project(-W/2+.025,0,D/2-.017);g.fillStyle='rgba(55,42,24,.66)';g.font='10px ui-monospace, monospace';g.fillText(`${c.lengthMm} mm MATCH  /  ${c.spacingMm} mm LINE SPACING`,ruler.x,ruler.y);
+  this.hits=[];
+  let samples=this.result?.samples||[];
+  const limit=Math.min(samples.length,c.quality==='performance'?1200:5000);samples=samples.slice(0,limit);
+  if(c.overlay==='centers'){this.drawDensity(samples);}
+  else{
+   const sorted=samples.map(s=>({s,p:displayPose(s,c)})).sort((a,b)=>a.p.z-b.p.z);
+   for(const {s,p} of sorted)this.drawMatch(s,p);
+  }
+  if(c.overlay==='parameter')this.drawParameter(samples);
+  const caption=`CANVAS PREVIEW · ${samples.length.toLocaleString()} displayed${(this.result?.samples.length||0)>limit?' · preview cap':''}`;
+  g.fillStyle='rgba(8,17,15,.72)';g.fillRect(14,this.h-34,Math.min(this.w-28,caption.length*6.2+22),23);g.fillStyle='#c0cec3';g.font='10px ui-monospace, monospace';g.fillText(caption,24,this.h-18);
+ }
+ drawMatch(s,p){
+  const g=this.ctx,c=this.config,L=c.lengthMm/1000,r=c.headRadiusMm/1000,shaftEnd=L/2-2*r;
+  const point=(local)=>{const d=rotateVector({x:local,y:0,z:0},p.q);return this.project(p.x+d.x,p.y+d.y,p.z+d.z);};
+  const a=point(-L/2),b=point(shaftEnd),head=point(L/2-r),tail=this.project(p.x,p.y,p.z);
+  const width=Math.max(1,c.shaftWidthMm/1000*tail.scale),highlight=c.overlay==='crossings'&&s.cross;
+  g.lineCap='butt';g.save();g.shadowColor=`rgba(26,16,7,${s.q?.w !== undefined ? .36 : .42})`;g.shadowBlur=2+Math.min(8,p.y*100);g.shadowOffsetY=2+p.y*15;g.strokeStyle=highlight?'#e7a957':'#6f4b26';g.lineWidth=width+1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.restore();
+  const grad=g.createLinearGradient(a.x,a.y-width,b.x,b.y+width);grad.addColorStop(0,highlight?'#f9d69a':'#e5c995');grad.addColorStop(.35,'#d0aa70');grad.addColorStop(.65,'#ecd5a5');grad.addColorStop(1,'#c19c60');
+  g.strokeStyle=grad;g.lineWidth=width;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+  if(width>1.5){g.strokeStyle='rgba(94,58,23,.3)';g.lineWidth=.35;g.beginPath();g.moveTo(a.x+.4,a.y);g.lineTo(b.x+.4,b.y);g.stroke();}
+  const rr=Math.max(1.65,r*head.scale),headGrad=g.createRadialGradient(head.x-rr*.25,head.y-rr*.4,.1,head.x,head.y,rr);headGrad.addColorStop(0,highlight?'#f8c979':'#b45f48');headGrad.addColorStop(.45,highlight?'#d89e4e':'#91412e');headGrad.addColorStop(1,highlight?'#886126':'#592418');
+  g.fillStyle=headGrad;g.beginPath();g.ellipse(head.x,head.y,rr,rr*.91,0,0,Math.PI*2);g.fill();
+  if(highlight){g.fillStyle='#fff0cf';g.font='bold 8px sans-serif';g.fillText('×',head.x-2,head.y+2);}
+  this.hits.push({a,b:head,s});
+ }
+ drawDensity(samples){
+  const g=this.ctx,c=this.config;g.save();g.globalCompositeOperation='screen';
+  for(const s of samples){const p=displayPose(s,c),v=this.project(p.x,0,p.z),r=14;const grad=g.createRadialGradient(v.x,v.y,0,v.x,v.y,r);grad.addColorStop(0,'rgba(96,194,163,.18)');grad.addColorStop(1,'rgba(96,194,163,0)');g.fillStyle=grad;g.fillRect(v.x-r,v.y-r,r*2,r*2);}
+  g.restore();
+ }
+ drawParameter(samples){
+  const g=this.ctx,c=this.config,w=Math.min(320,this.w-40),h=170,x=this.w-w-20,y=20;
+  g.fillStyle='rgba(13,27,23,.94)';g.fillRect(x,y,w,h);g.fillStyle='#b6cbbd';g.font='11px sans-serif';g.fillText('PARAMETER SPACE  ·  x ≤ (L/2) sin θ',x+14,y+20);
+  const px=x+26,py=y+34,pw=w-42,ph=h-60,ratio=c.lengthMm/c.spacingMm;
+  g.beginPath();g.moveTo(px,py+ph);for(let i=0;i<=100;i++){const t=i/100;g.lineTo(px+t*pw,py+ph*(1-Math.min(1,ratio*Math.sin(t*Math.PI))));}g.lineTo(px+pw,py+ph);g.closePath();g.fillStyle='rgba(111,187,148,.18)';g.fill();
+  for(const s of samples.slice(0,1200)){g.fillStyle=s.cross?'rgba(228,185,114,.85)':'rgba(180,209,193,.4)';g.fillRect(px+s.theta/Math.PI*pw,py+ph*(1-s.distance/(c.spacingMm/2000)),2,2);}
+  g.fillStyle='#abc1b0';g.fillText('0',px,py+ph+16);g.fillText('θ',px+pw/2,py+ph+16);g.fillText('π',px+pw-5,py+ph+16);
+ }
+ pick(e){const rect=this.canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;let best=null,dist=10;
+  for(const h of this.hits){const dx=h.b.x-h.a.x,dy=h.b.y-h.a.y,t=Math.max(0,Math.min(1,((x-h.a.x)*dx+(y-h.a.y)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(x-h.a.x-t*dx,y-h.a.y-t*dy);if(d<dist){dist=d;best=h.s;}}
+  if(best)this.onPick(best);
+ }
+ async png(){this.dirty=true;this.render();return new Promise(resolve=>this.canvas.toBlob(resolve,'image/png'));}
+ dispose(){this.resizeObserver.disconnect();this.canvas.remove();}
+}
+
+return {CanvasBoard};
+})();
+const M14=(()=>{
+const {coefficient}=M7;
+const {F,PI}=M8;
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function compactCount(s){const n=BigInt(s||0);if(n<1000000n)return n.toLocaleString('en-US');if(n<1000000000n)return (Number(n)/1e6).toFixed(n%1000000n===0n?0:2)+' million';if(n<1000000000000n)return (Number(n)/1e9).toFixed(n%1000000000n===0n?0:2)+' billion';return Number(n).toExponential(2).replace('e+','e');}
+function sci(value,places=3){if(value===null||value===undefined)return '—';const n=Number(value);if(!Number.isFinite(n))return '∞';if(n===0)return '0';return Math.abs(n)<.0001||Math.abs(n)>1e6?n.toExponential(places).replace('e+','e'):n.toPrecision(places+2);}
+const svgStart=(label)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 230" role="img" aria-label="${escapeHTML(label)}"><defs><clipPath id="plotclip"><rect x="54" y="13" width="775" height="180"/></clipPath></defs>`;
+const text=(x,y,t,anchor='start',fill='#96a087')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="9" font-family="ui-monospace,Consolas,monospace">${escapeHTML(t)}</text>`;
+function chartSVG(result,kind='convergence',log=true,comparisons=[]){
+ if(!result)return svgStart('No experiment yet')+text(425,100,'Run an experiment to plot measured results.','middle')+'</svg>';
+ if(kind==='orientation'||kind==='position')return histogramSVG(result,kind);
+ if(kind==='parameter')return parameterSVG(result);
+ const history=result.history.filter(p=>p.pi!==null&&(BigInt(p.n)>=10n||BigInt(result.n)<10n));
+ if(!history.length)return svgStart('No finite estimates')+text(425,100,'No finite π estimate yet (zero crossings).','middle')+'</svg>';
+ const left=54,top=13,width=775,height=180;
+ const errorMode=kind==='error',nMax=Math.max(2,Number(result.n)),nMin=Math.max(1,Math.min(...history.map(p=>Number(p.n))));
+ const xVal=n=>log?Math.log10(Math.max(1,n)):n,xmin=log?Math.floor(Math.log10(nMin)):0,xmax=Math.max(xmin+1,xVal(nMax));
+ const x=n=>left+(xVal(Number(n))-xmin)/(xmax-xmin)*width;
+ let values=history.map(p=>Number(errorMode?p.error:p.pi)).filter(v=>Number.isFinite(v)&&(errorMode?v>0:true));
+ if(!values.length)values=[errorMode?1e-6:3];
+ let ymin,ymax;
+ if(errorMode){ymin=Math.floor(Math.log10(Math.min(...values)*.5));ymax=Math.ceil(Math.log10(Math.max(...values)*1.5));if(ymin===ymax)ymax++;}
+ else{ymin=Math.max(0,Math.min(Math.PI-.25,...values)*.92);ymax=Math.max(Math.PI+.25,...values)*1.08;}
+ const y=v=>top+height*(1-((errorMode?Math.log10(Math.max(Number.MIN_VALUE,Number(v))):Number(v))-ymin)/(ymax-ymin));
+ let s=svgStart(errorMode?'Observed absolute error and reference N to the minus one half scaling':'Observed π estimates with model interval and reference π');
+ for(let i=0;i<=4;i++){const yy=top+i*height/4,val=ymax-i*(ymax-ymin)/4;s+=`<line x1="${left}" y1="${yy}" x2="${left+width}" y2="${yy}" stroke="#e8ecdf" stroke-width=".8"/>`+text(left-9,yy+3,errorMode?'1e'+val.toFixed(1):val.toFixed(2),'end');}
+ for(let i=0;i<=5;i++){const xx=left+width*i/5,val=xmin+(xmax-xmin)*i/5;s+=text(xx,213,log?'1e'+Number(val.toFixed(1)):sci(val,1),'middle');}
+ s+=text(left+width/2,228,'INCLUDED TRIALS N','middle');
+ s+='<g clip-path="url(#plotclip)">';
+ if(!errorMode){
+  s+=`<line x1="${left}" y1="${y(Math.PI)}" x2="${left+width}" y2="${y(Math.PI)}" stroke="#b2af8c" stroke-dasharray="5 5"/>`;
+  const valid=history.filter(p=>p.low&&p.high);
+  if(valid.length>1){const lower=valid.map(p=>`${x(p.n)},${y(p.low)}`).join(' '),upper=[...valid].reverse().map(p=>`${x(p.n)},${y(p.high)}`).join(' ');s+=`<polygon points="${lower} ${upper}" fill="#a4ba851c"/>`;}
+ }else{
+  const p=Number(result.expectedP),K=coefficient(result.config.lengthMm,result.config.spacingMm).toNumber(),amplitude=K*Math.sqrt((1-p)/(p*p*p));
+  {let path='';for(let i=0;i<100;i++){const nn=log?10**(xmin+(xmax-xmin)*i/99):Math.max(1,nMax*i/99);path+=`${i?'L':'M'}${x(nn)} ${y(amplitude/Math.sqrt(nn))} `;}s+=`<path d="${path}" fill="none" stroke="#b6ad83" stroke-dasharray="5 5"/>`;}
+ }
+ if(!errorMode)for(const comp of comparisons.slice(-3)){
+  const pts=comp.history.filter(p=>p.pi&&Number(p.n)<=nMax).map(p=>`${x(p.n)},${y(p.pi)}`).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="#bdc4b1" stroke-width="1" opacity=".45"/>`;
+ }
+ const pts=history.filter(p=>Number(errorMode?p.error:p.pi)>0).map(p=>`${x(p.n)},${y(errorMode?p.error:p.pi)}`).join(' ');
+ s+=`<polyline points="${pts}" fill="none" stroke="#648850" stroke-width="2" stroke-linejoin="round"/>`;
+ const last=history.at(-1),lastValue=errorMode?last.error:last.pi;
+ s+=`<circle cx="${x(last.n)}" cy="${y(lastValue)}" r="4" fill="#62844f" stroke="#fffdf5" stroke-width="2"/></g>`;
+ if(!errorMode)s+=text(left+width-6,Math.max(23,Math.min(184,y(Math.PI)-7)),'π reference','end','#ada47a');
+ return s+'</svg>';
+}
+function histogramSVG(r,kind){
+ const h=kind==='orientation'?r.orientationHistogram:r.positionHistogram,total=h.reduce((a,b)=>a+b,0),max=Math.max(1,...h)*1.2;
+ let s=svgStart(`${kind} histogram; ${total} measured trials`);const x0=54,y0=13,w=775,height=180;
+ if(total===0)return s+text(425,100,'Aggregate draws have no individual landing observations. See the illustrative parameter-space sample.','middle')+'</svg>';
+ for(let i=0;i<=4;i++){const y=y0+height*i/4;s+=`<line x1="${x0}" y1="${y}" x2="${x0+w}" y2="${y}" stroke="#e8ecdf"/>`+text(x0-8,y+3,sci(max*(1-i/4),1),'end');}
+ h.forEach((v,i)=>{const bh=v/max*height;s+=`<rect x="${x0+i*w/h.length+3}" y="${y0+height-bh}" width="${w/h.length-7}" height="${bh}" fill="#8ca775" rx="2"/>`;});
+ const target=y0+height*(1-total/h.length/max);s+=`<line x1="${x0}" x2="${x0+w}" y1="${target}" y2="${target}" stroke="#b9ab80" stroke-dasharray="5 5"/>`;
+ s+=text(x0,215,'0')+text(x0+w,215,kind==='orientation'?'π radians':'1 line-spacing unit','end')+text(x0+w/2,228,`${total.toLocaleString()} INCLUDED OBSERVATIONS · 18 BINS`,'middle');return s+'</svg>';
+}
+function parameterSVG(r){
+ let s=svgStart('Actual recorded or explicitly illustrative theta versus nearest-line-distance samples');const c=r.config,x0=54,y0=13,w=775,h=180,ratio=c.lengthMm/c.spacingMm;
+ let curve=`${x0},${y0+h} `;for(let i=0;i<=160;i++)curve+=`${x0+i/160*w},${y0+h*(1-Math.min(1,ratio*Math.sin(Math.PI*i/160)))} `;curve+=`${x0+w},${y0+h}`;
+ s+=`<polygon points="${curve}" fill="#8eaf7026" stroke="#95ad7d" stroke-width="1"/>`;
+ for(const p of r.samples.slice(0,4000)){s+=`<circle cx="${x0+p.theta/Math.PI*w}" cy="${y0+h*(1-p.distance/(c.spacingMm/2000))}" r="1.8" fill="${p.cross?'#b69559':'#aab4a0'}" opacity=".65"/>`;}
+ s+=text(x0-8,y0+4,'D/2','end')+text(x0-8,y0+h,'0','end')+text(x0,215,'0')+text(x0+w/2,228,'ORIENTATION θ','middle')+text(x0+w,215,'π','end');return s+'</svg>';
+}
+function summarizeStudy(rows){
+ const valid=rows.filter(r=>r.pi!==null),errors=valid.map(r=>F.of(r.pi).sub(PI).toNumber());let mean=0,m2=0;
+ errors.forEach((x,i)=>{const d=x-mean;mean+=d/(i+1);m2+=d*(x-mean);});
+ const sorted=valid.map(r=>F.of(r.pi)).sort((a,b)=>a.raw<b.raw?-1:a.raw>b.raw?1:0),q=p=>sorted.length?sorted[Math.min(sorted.length-1,Math.floor(p*(sorted.length-1)))].toString(45):null;
+ const covered=rows.filter(r=>r.ciLow&&F.of(r.ciLow).raw<=PI.raw&&(!r.ciHigh||F.of(r.ciHigh).raw>=PI.raw)).length;
+ return {replicates:rows.length,finiteEstimates:valid.length,undefinedEstimates:rows.length-valid.length,mean:valid.length?PI.add(F.of(mean)).toString(45):null,median:q(.5),minimum:q(0),maximum:q(1),q05:q(.05),q95:q(.95),variance:valid.length>1?m2/(valid.length-1):null,rmse:errors.length?Math.sqrt(errors.reduce((a,b)=>a+b*b,0)/errors.length):null,coverage:covered/rows.length,errors,conditioning:'Estimate moments exclude undefined (zero-crossing) runs; coverage uses all runs. Median and quantiles use lower empirical order statistics.'};
+}
+function studyHistogram(errors){
+ if(!errors.length)return '';const min=Math.min(...errors),max=Math.max(...errors),range=max-min||1e-12,bins=new Array(24).fill(0);
+ for(const e of errors)bins[Math.min(23,Math.floor((e-min)/range*24))]++;
+ const highest=Math.max(...bins);let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 105" role="img" aria-label="Distribution of signed estimation errors">';
+ bins.forEach((v,i)=>s+=`<rect x="${8+i*16}" y="${78-v/highest*60}" width="13" height="${v/highest*60}" fill="#97af80"/>`);
+ return s+`<text x="8" y="100" fill="#7d8e6e" font-size="9">${sci(min,2)}</text><text x="392" y="100" text-anchor="end" fill="#7d8e6e" font-size="9">${sci(max,2)} · Δπ</text></svg>`;
+}
+
+return {escapeHTML,compactCount,sci,chartSVG,summarizeStudy,studyHistogram};
+})();
+const M0=(()=>{
+const {LocalCompute}=M1;
+const {DEFAULTS,PRESETS,validateConfig,parseCount,presetCount,packaging,chooseBackend}=M5;
+const {probability}=M7;
+const {RNG,newSeed}=M6;
+const {F,PI}=M8;
+const {summary,targetProjection}=M10;
+const {manifest,verifyManifest,csvRows}=M11;
+const {CanvasBoard}=M12;
+const {downloadBlob}=M13;
+const {escapeHTML:esc,compactCount,sci,chartSVG,summarizeStudy,studyHistogram}=M14;
+const $=id=>document.getElementById(id),form=$('controls');
+const makeComputeWorker=()=>globalThis.__BUFFON_STANDALONE__?new LocalCompute():new Worker(globalThis.__BUFFON_WORKER_URL__,{type:'module'});
+let baseConfig={...DEFAULTS},result=null,worker=null,physics=null,active=false,paused=false,renderer=null,chartKind='convergence',comparisons=[],studyRows=null,studyWorker=null,capabilities={three:false,rapier:false};
+let physicsAccumulator=0,lastFrame=performance.now(),lastPhysicalReport=0,frames=0,lastFPS=performance.now();
+const inputs=()=>Object.keys(DEFAULTS).filter(k=>form.elements.namedItem(k));
+function readConfig(){
+ const c={...baseConfig};for(const key of inputs()){const element=form.elements.namedItem(key);c[key]=element instanceof HTMLInputElement&&element.type==='checkbox'?element.checked:element.value;}
+ c.camera=$('camera').value;c.quality=$('quality').value;c.speed=Number($('speed').value);c.overlay=$('highlight').checked?'crossings':$('overlay').value;
+ return validateConfig(c);
+}
+function applyConfig(input){
+ baseConfig=validateConfig(input);for(const key of inputs()){const el=form.elements.namedItem(key);if(el instanceof HTMLInputElement&&el.type==='checkbox')el.checked=baseConfig[key];else el.value=String(baseConfig[key]);}
+ $('camera').value=baseConfig.camera;$('quality').value=baseConfig.quality;$('speed').value=String(baseConfig.speed);$('highlight').checked=baseConfig.overlay==='crossings';$('overlay').value=baseConfig.overlay==='crossings'?'none':baseConfig.overlay;
+ updatePending();
+}
+function visualConfig(c){return {...c,camera:$('camera').value,quality:$('quality').value,overlay:$('highlight').checked?'crossings':$('overlay').value};}
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,4200);}
+function error(message){$('formError').textContent=message;$('formError').hidden=false;}
+function clearError(){$('formError').hidden=true;}
+function modal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;if(!$('modal').open)$('modal').showModal();}
+function setActive(on){active=on;$('pauseBtn').disabled=!on;$('cancelBtn').disabled=!on;$('replayBtn').disabled=!result;$('runBtn').querySelector('span').textContent=on?'RESTART EXPERIMENT':'THROW THEM ALL';}
+function updatePending(){
+ try{
+  const c=readConfig(),N=parseCount(c.quantity),p=packaging(c);clearError();
+  const ratio=c.spacingMm/c.lengthMm;$('ratioLabel').textContent=`D = ${ratio.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')} × L`;
+  $('probabilityLabel').textContent=Math.abs(ratio-2)<1e-12?'P(cross) = 1 / π':`P(cross) ≈ ${probability(c.lengthMm,c.spacingMm).toNumber().toFixed(5)}`;
+  const line=N>=p.truck?`${(Number(N)/Number(p.truck)).toPrecision(3)} truckloads under your assumptions`:N>=p.box?`${(Number(N)/Number(p.box)).toFixed(2)} boxes under your assumptions`:`${N} individual match${N===1n?'':'es'}`;
+  $('scaleContext').textContent=c.preset==='all'?`HYPOTHETICAL ONLY · ${compactCount(N)}. This is your assumption, not a historical manufacturing estimate.`:line;
+  $('targetProjection').textContent=`Fixed-sample normal planning estimate: approximately ${compactCount(targetProjection(c,c.targetError))} trials. The conservative anytime rule generally takes more; neither is a guarantee.`;
+  if(c.mode==='physics')$('physicsDetails').open=true;
+ }catch(e){error(e.message);}
+}
+async function start(input){
+ try{
+  const c=validateConfig(input??readConfig());chooseBackend(c);
+  if(c.mode==='physics'&&!capabilities.rapier)throw new Error('Rigid-body physics is unavailable until the pinned Rapier dependency is installed. Run npm install, restart the local server, and reload. Ideal and aggregate modes are ready now.');
+  worker?.terminate();physics?.dispose();physics=null;worker=null;paused=false;physicsAccumulator=0;clearError();setActive(true);$('runStatus').textContent='RUNNING';$('pauseBtn').textContent='Ⅱ Pause';
+  if(c.mode==='physics'){
+   const {PhysicsExperiment}=await import('./physics/rapier.js');physics=await PhysicsExperiment.create(c);updateResult(physics.snapshot());
+  }else{
+   worker=makeComputeWorker();
+   worker.onmessage=({data})=>{
+    if(data.type==='progress')updateResult(data.payload);
+    if(data.type==='cancelled'){updateResult(data.payload);setActive(false);$('runStatus').textContent='CANCELLED';}
+    if(data.type==='error'){error(data.payload);setActive(false);$('runStatus').textContent='ERROR';}
+   };
+   worker.onerror=e=>{error(`Worker error: ${e.message}`);setActive(false);$('runStatus').textContent='ERROR';};
+   worker.postMessage({type:'start',config:c});
+  }
+ }catch(e){error(e.message);setActive(false);$('runStatus').textContent='NOT STARTED';}
+}
+function numberField(id,value,formatted){$(id).textContent=formatted??value??'—';$(id).title=String(value??'No finite value');$(id).setAttribute('aria-label',String(value??'No finite value'));}
+function metricCount(v){const n=BigInt(v);return n>=1000000000000n?Number(n).toExponential(2).replace('e+','e'):n>=1000000000n?(Number(n)/1e9).toFixed(2)+'B':n>=1000000n?(Number(n)/1e6).toFixed(2)+'M':compactCount(n);}
+function updateResult(r){
+ result=r;window.__MATCH_LAB_RESULT__=r;
+ renderer.update({...r,config:visualConfig(r.config)});
+ numberField('trialsValue',r.n,metricCount(r.n));numberField('crossingsValue',r.crossings,metricCount(r.crossings));
+ $('trialsNote').textContent=`${compactCount(r.attempted)} attempted · ${r.backend==='aggregate'?'represented population':'measured trials'}`;
+ $('crossingRate').textContent=r.observedP===null?'No included trials':`C / N = ${Number(r.observedP).toFixed(8)}`;
+ numberField('piValue',r.pi,r.pi?Number(r.pi).toFixed(9):'Undefined');
+ $('piQualifier').textContent=r.backend==='aggregate'?'MODEL-BASED':r.provisional?'PROVISIONAL':r.backend==='physics'?'PHYSICAL':'';
+ let interval='—';
+ if(r.ciLow){
+  if(!r.ciHigh)interval=`[${Number(r.ciLow).toFixed(4)}, ∞)`;
+  else {const half=F.of(r.ciHigh).sub(r.ciLow).div(2);interval=half.toNumber()<.001?`width ${sci(half.mul(2).toString(70),2)}`:`${Number(r.ciLow).toFixed(4)} – ${Number(r.ciHigh).toFixed(4)}`;}
+ }
+ numberField('intervalValue',`${r.ciLow??'undefined'} – ${r.ciHigh??'unbounded'}`,interval);
+ $('intervalNote').textContent=r.ciMethod+(interval.startsWith('width')?' · endpoints in tooltip/export':'')+(r.statisticallyValidClassical?'':' · descriptive only');
+ numberField('errorValue',r.absoluteError,sci(r.absoluteError));numberField('seValue',r.standardError,sci(r.standardError));
+ $('timeValue').textContent=r.workMs<1000?`${r.workMs.toFixed(1)} ms`:`${(r.workMs/1000).toFixed(2)} s`;
+ $('rateTitle').firstChild.textContent=r.backend==='aggregate'?'REPRESENTED N / SECOND ':'TRIALS / SECOND ';
+ $('rateValue').textContent=r.rate?sci(r.rate,2):'—';$('rateValue').title=r.rateMeaning;
+ $('modeLabel').textContent=r.backend==='physics'?'PHYSICAL MATCH-DROP EXPERIMENT':r.backend==='aggregate'?'MODEL-BASED AGGREGATE EXPERIMENT':'IDEAL GEOMETRIC MONTE CARLO';
+ $('rendererLabel').textContent=`${renderer.mode} · seed ${r.seed}`;
+ $('renderedLabel').textContent=`${r.rendered.toLocaleString()} RECORDED / ILLUSTRATED`;
+ $('representationLabel').textContent=r.representation;
+ $('progressBar').style.width=`${Math.min(100,Number(r.progressN)/Number(r.goal)*100)}%`;
+ const primary=r.backend==='aggregate'?r.warnings.slice(0,2).join(' '):r.backend==='physics'?r.warnings[0]:r.statisticallyValidClassical?'Each trial draws an independent uniform center position and orientation. The curve and counts are measured, not scripted.':r.warnings.find(x=>x.includes('geometry')||x.includes('Finite-board'));
+ $('methodNotice').classList.toggle('aggregate',r.backend==='aggregate');
+ $('methodNotice').innerHTML=`<span>↗</span><p>${esc(primary)} <button id="warningsBtn" class="inline-btn">Scientific notes ↗</button></p>`;
+ $('warningsBtn').onclick=()=>modal('What this result means',r.warnings.map(w=>`<p>${esc(w)}</p>`).join('')+`<p>RNG: <code>${esc(r.rng)}</code>. Integer counts are exported as strings to avoid precision loss. Reciprocal π estimates can be biased at finite sample sizes even when the crossing-rate estimate is unbiased.</p>`);
+ updateChart();updateDiagnostics(r);
+ if(r.done){setActive(false);$('runStatus').textContent=r.timedOut?'PARTIAL · TIMEOUT':'COMPLETE';if(!comparisons.some(x=>x.id===r.id)){comparisons.push(r);if(comparisons.length>8)comparisons.shift();updateHistory();}}
+ else if(active)$('runStatus').textContent=paused?'PAUSED':r.provisional?'PROVISIONAL':'RUNNING';
+}
+function updateDiagnostics(r){
+ const d=r.diagnostics;
+ $('diagnostics').innerHTML=`<div><dt>Orientation χ² (18 bins)</dt><dd>${d.orientationChi2===null?'insufficient observations':d.orientationChi2.toFixed(2)}</dd></div><div><dt>Position χ² (18 bins)</dt><dd>${d.positionChi2===null?'insufficient observations':d.positionChi2.toFixed(2)}</dd></div><div><dt>Out of bounds / rejected</dt><dd>${esc(r.outOfBounds)} / ${esc(r.rejected)}</dd></div><div><dt>Settled / unresolved</dt><dd>${r.backend==='physics'?`${r.settledCount??r.n} / ${r.unsettled} (${r.unreleased??0} not released)`:'not a physical drop'}</dd></div>${r.backend==='physics'?`<div><dt>Collision-start events</dt><dd>${r.collisions}</dd></div><div><dt>Approximate pile fraction</dt><dd>${(r.pileFraction*100).toFixed(1)}%</dd></div><div><dt>Simulated physical time</dt><dd>${r.simulatedSeconds.toFixed(3)} s</dd></div>`:''}`;
+ $('diagnostics').title=d.status;
+}
+function updateChart(){
+ $('chartHost').innerHTML=chartSVG(result,chartKind,$('logX').checked,comparisons.filter(r=>r.id!==result?.id));
+ $('chartExplanation').textContent=chartKind==='error'?'The dashed curve is a theoretical one-standard-error 1/√N scale, not a bound on each realized run.':chartKind==='parameter'?'Shading is the ideal centerline region. Aggregate dots are independent illustrative samples.':chartKind==='orientation'||chartKind==='position'?'Full included explicit/settled observations; the dashed line is the uniform expectation.':'Fixed-sample intervals are not simultaneous guarantees. Faint lines are prior session runs.';
+}
+function updateHistory(){
+ $('historyTable').innerHTML=comparisons.length?`<table><thead><tr><th>TRIALS</th><th>METHOD</th><th>π ESTIMATE</th><th>ABS. ERROR</th><th>REPLAY</th></tr></thead><tbody>${[...comparisons].reverse().map(r=>`<tr><td title="${esc(r.n)}">${esc(compactCount(r.n))}</td><td>${esc(r.backend)}</td><td>${r.pi?Number(r.pi).toFixed(8):'undefined'}</td><td>${esc(sci(r.absoluteError,2))}</td><td><button data-replay="${esc(r.id)}">↻</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">No completed session runs.</p>';
+ for(const button of $('historyTable').querySelectorAll('[data-replay]'))button.onclick=()=>{const r=comparisons.find(x=>x.id===button.dataset.replay);applyConfig(r.config);start(r.config);};
+}
+function inspectMatch(s){
+ const label=result?.backend==='aggregate'?'Illustrative match — not an aggregate observation':`Match ${s.id}`;
+ const fields={id:s.id,crossed:s.cross,included:s.included??true,settled:s.settled??'ideal placement',center_distance_mm:s.distance*1000,threshold_mm:s.threshold*1000,theta_radians:s.theta,line_relative_phase:s.u,final_position:s.q?{x:s.x,y:s.y,z:s.z}:undefined,final_quaternion:s.q,initial_position:s.initialPosition,initial_quaternion:s.initialQuaternion,initial_velocity:s.initialVelocity,initial_angular_velocity:s.initialAngularVelocity,collision_starts:s.collisions,settling_time_seconds:s.settlingTime,mass_kg:s.massKg,center_of_mass:s.centerOfMass};
+ modal(label,`<div class="formula">${(s.distance*1000).toFixed(5)} mm ${s.distance<=s.threshold?'≤':'>'} ${(s.threshold*1000).toFixed(5)} mm → ${s.cross?'CROSS':'NO CROSS'}</div><p>${result.config.crossing==='centerline'?'Centerline geometry; endpoint touching counts as crossing.':'The selected finite-shape rule determines the crossing. The centerline threshold above is for comparison only.'}</p><p>Ideal specimen placement on the display board may add an integer number of line spacings. This does not change its crossing outcome.</p><pre>${esc(JSON.stringify(fields,null,2))}</pre>`);
+}
+function frame(now){
+ const dt=Math.min(.25,(now-lastFrame)/1000);lastFrame=now;
+ if(physics&&active&&!paused){
+  const c=physics.config;physicsAccumulator+=dt*Number($('speed').value);
+  const timeBudget=performance.now();let count=0;
+  while(physicsAccumulator>=c.timeStep&&!physics.done&&count<240&&performance.now()-timeBudget<16){physics.advance(1);physicsAccumulator-=c.timeStep;count++;}
+  // Simulation may run slower than wall time under load; dt is never enlarged.
+  physicsAccumulator=Math.min(physicsAccumulator,1);
+  if(now-lastPhysicalReport>100||physics.done){lastPhysicalReport=now;updateResult(physics.snapshot());}
+  else if(result){renderer.update({...result,samples:[...physics.retired,...physics.active.map(r=>physics.measure(r))],config:visualConfig(c)});}
+ }
+ renderer?.render();frames++;
+ if(now-lastFPS>1500){const fps=frames*1000/(now-lastFPS);const stats=renderer?.stats?.();$('drawStats').textContent=stats?`${stats.drawCalls} draws · ${Math.round(fps)} fps`:'';frames=0;lastFPS=now;}
+ requestAnimationFrame(frame);
+}
+async function copy(text,message='Copied.'){
+ try{await navigator.clipboard.writeText(text);toast(message);}catch{modal('Copy this value',`<textarea readonly>${esc(text)}</textarea>`);}
+}
+async function exportManifest(){if(!result)return toast('Run an experiment first.');const m=await manifest(result,{renderer:renderer.mode});downloadBlob(JSON.stringify(m,null,2),`buffon-${result.id}.json`,'application/json');}
+async function reportHTML(){
+ const m=await manifest(result,{renderer:renderer.mode}),svg=chartSVG(result,'convergence',true);
+ return `<!doctype html><html lang="en"><meta charset="utf-8"><title>Buffon experiment report</title><style>body{font:16px/1.65 Georgia,serif;max-width:980px;margin:45px auto;padding:20px;color:#243b2d;background:#faf9f1}h1{font-weight:400}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #dce0d1}td:last-child{font-family:monospace;word-break:break-all}pre{font:11px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1e7;padding:15px}svg{width:100%;height:auto}.note{padding:12px;border-left:3px solid #b79b5e;background:#f2eddf}</style><h1>Buffon’s Match Lab</h1><p>Run ${esc(result.id)} · ${esc(result.startedUTC)}</p><table>${Object.entries({Mode:result.backend,Seed:result.seed,RNG:result.rng,Trials:result.n,Crossings:result.crossings,'Estimated π':result.pi??'undefined','Reference π':result.referencePi,'Absolute error':result.absoluteError,'95% interval':`${result.ciLow} – ${result.ciHigh??'unbounded'}`,'Interval method':result.ciMethod,'Computation time (ms)':result.workMs.toFixed(3),Representation:result.representation}).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>${svg}${result.warnings.map(w=>`<p class="note">${esc(w)}</p>`).join('')}<h2>Reproducibility manifest</h2><p>SHA-256: <code>${m.integrity.sha256}</code></p><pre>${esc(JSON.stringify(m,null,2))}</pre></html>`;
+}
+function openExport(){
+ if(!result)return toast('Run an experiment first.');
+ modal('Take your experiment with you.',`<p>Results are computed locally. Export exact integer counts, settings, uncertainty, and provenance.</p><div class="button-grid"><button id="downloadJSON" class="outline-btn">Run manifest · JSON<small>SHA-256, seed, settings, checkpoints, recorded specimens</small></button><button id="downloadCSV" class="outline-btn">Convergence · CSV<small>Raw counts and exact decimal estimate strings</small></button><button id="downloadSVG" class="outline-btn">Current chart · SVG<small>Vector output from actual checkpoints</small></button><button id="downloadPNG" class="outline-btn">Board capture · PNG<small>Current rendered experiment, not a generated illustration</small></button><button id="downloadReport" class="outline-btn">Experiment report · HTML<small>Readable report with embedded manifest and chart</small></button><button id="downloadConfig" class="outline-btn">Configuration · JSON<small>All parameters, including advanced physical values</small></button></div><div class="report-actions"><button id="copySeed" class="text-btn">Copy seed</button><button id="copySettings" class="text-btn">Copy settings</button></div>`);
+ $('downloadJSON').onclick=exportManifest;
+ $('downloadCSV').onclick=()=>downloadBlob(csvRows(result),`buffon-${result.id}.csv`,'text/csv');
+ $('downloadSVG').onclick=()=>downloadBlob(chartSVG(result,chartKind,$('logX').checked),`buffon-${chartKind}.svg`,'image/svg+xml');
+ $('downloadPNG').onclick=async()=>downloadBlob(await renderer.png(),'buffon-board.png','image/png');
+ $('downloadReport').onclick=async()=>downloadBlob(await reportHTML(),`buffon-report-${result.id}.html`,'text/html');
+ $('downloadConfig').onclick=()=>downloadBlob(JSON.stringify(result.config,null,2),'buffon-config.json','application/json');
+ $('copySeed').onclick=()=>copy(result.seed);$('copySettings').onclick=()=>copy(JSON.stringify(result.config,null,2));
+}
+function openMath(){modal('How a match finds π.',`
+ <p>Let the match have length <strong>L</strong> and the parallel lines have spacing <strong>D</strong>. Draw an independent uniform center phase and orientation <strong>θ ∈ [0, π)</strong>.</p>
+ <div class="formula">x ≤ (L / 2) |sin θ| → crossing</div><p>Here, x is the perpendicular distance to the nearest line, uniform on [0, D/2]. Integrating this region gives, for L ≤ D:</p>
+ <div class="formula">P(cross) = 2L / (πD)<br>π̂ = 2LN / (DC)</div><p>At D = 2L this becomes π̂ = N/C. For a manually entered 163 throws and 52 crossings, the estimate is ${Number(163/52).toFixed(12)}. A random simulation is never forced to produce those counts.</p>
+ <h3>Long matches are different.</h3><p>For r = L/D > 1, this application uses the at-least-one-crossing probability:</p><div class="formula">P = (2/π) [r − √(r² − 1) + acos(1/r)]</div><p>The implementation uses a cancellation-resistant equivalent. Counts are numbers of matches crossing at least one line, not numbers of line intersections. Long-needle aggregate draws above 1e9 are rejected because this coefficient uses floating-point trigonometry.</p>
+ <h3>What an interval does—and doesn’t—say.</h3><p>The default Wilson interval is computed for the crossing probability and transformed in reverse order through K/p. With zero crossings the upper π endpoint is unbounded. Fixed-sample 95% intervals are not simultaneous 95% guarantees when watched continuously.</p><p>The explicit-mode confidence challenge instead uses a conservative Hoeffding bound with alpha spending αₙ = 0.05/[n(n+1)]. It never stops merely because the observed error happens to be small.</p>
+ <h3>The important catch at enormous scale.</h3><p>Aggregate mode samples a count distribution using a probability computed from reference π. It models what a large experiment could look like; it is <strong>not independent evidence for the digits of π</strong>. Above 1e9 per increment, it uses a disclosed rounded-normal approximation. No small experiment is multiplied up and called a trillion trials.</p>
+ <p>All physical parameters are assumed, configurable defaults. A rigid-body simulation is not an experimentally calibrated reproduction of a particular brand of match.</p>`);}
+function openManual(){
+ modal('Your real-world experiment.',`<p>Enter your observed counts. These are user measurements, not simulated results.</p><div class="field-row"><label class="field">TOTAL MATCHES N<input id="manualN" value="163"></label><label class="field">CROSSING MATCHES C<input id="manualC" value="52"></label></div><div class="field-row"><label class="field">MATCH LENGTH (mm)<input id="manualL" value="45" type="number"></label><label class="field">LINE SPACING (mm)<input id="manualD" value="90" type="number"></label></div><button id="manualCalculate" class="outline-btn">Calculate estimate</button><div id="manualOutput"></div>`);
+ $('manualCalculate').onclick=()=>{
+  try{const n=parseCount($('manualN').value),cross=$('manualC').value.trim()==='0'?0n:parseCount($('manualC').value);const c=validateConfig({...DEFAULTS,lengthMm:Number($('manualL').value),spacingMm:Number($('manualD').value)}),s=summary(n,cross,c);$('manualOutput').innerHTML=`<h3>π̂ = ${esc(s.pi??'undefined — no crossings')}</h3><p>95% model interval: ${esc(s.ciLow)} to ${esc(s.ciHigh??'∞')}.</p><p>Absolute error: ${esc(s.absoluteError??'undefined')}. The interval assumes independent uniform centerline trials; real throws may violate that model.</p>`;}catch(e){$('manualOutput').textContent=e.message;}
+ };$('manualCalculate').click();
+}
+function storedConfigs(){try{return JSON.parse(localStorage.getItem('buffon-configs-v1')||'{}');}catch{return {};}}
+function saveConfig(){
+ let c;try{c=readConfig();}catch(e){return error(e.message);}
+ modal('Save a named experiment.',`<label class="field">NAME<input id="configName" value="My match experiment" maxlength="100"></label><button id="saveNamed" class="outline-btn">Save in this browser</button><p>Saved configurations stay in local browser storage. Export JSON for a portable copy.</p>`);
+ $('saveNamed').onclick=()=>{const name=$('configName').value.trim();if(!name)return;const all=storedConfigs();all[name]=c;try{localStorage.setItem('buffon-configs-v1',JSON.stringify(all));$('modal').close();toast('Configuration saved locally.');}catch{toast('Browser storage unavailable; export configuration JSON instead.');}};
+}
+function loadConfig(){
+ const all=storedConfigs();modal('Open an experiment.',`<p>Load a saved configuration, import a verified manifest, or edit all advanced parameters as JSON.</p><div class="config-list">${Object.keys(all).map((name,i)=>`<button data-config-index="${i}">${esc(name)}</button>`).join('')}</div><div class="report-actions"><button id="importConfigBtn" class="outline-btn">Import JSON file</button><button id="editConfigBtn" class="outline-btn">Edit complete configuration</button></div>`);
+ for(const b of $('modalBody').querySelectorAll('[data-config-index]'))b.onclick=()=>{applyConfig(all[Object.keys(all)[Number(b.dataset.configIndex)]]);$('modal').close();toast('Loaded settings; press Throw them all to run.');};
+ $('importConfigBtn').onclick=()=>$('importFile').click();$('editConfigBtn').onclick=()=>{
+  modal('Complete experiment configuration',`<p>All lengths ending in Mm are millimeters; physics internally uses meters, kilograms, seconds, and radians.</p><textarea id="configEditor" style="height:360px">${esc(JSON.stringify(readConfig(),null,2))}</textarea><button id="applyJSON" class="outline-btn">Validate and apply</button><p id="jsonError" class="danger-note"></p>`);
+  $('applyJSON').onclick=()=>{try{applyConfig(JSON.parse($('configEditor').value));$('modal').close();toast('Settings applied.');}catch(e){$('jsonError').textContent=e.message;}};
+ };
+}
+async function importJSON(file){
+ try{
+  if(file.size>20000000)throw new RangeError('Import limit is 20 MB.');const data=JSON.parse(await file.text());
+  if(data.integrity&&!await verifyManifest(data))throw new Error('Manifest hash verification failed; no settings were imported.');
+  applyConfig(data.config??data);$('modal').close();toast(data.integrity?'Manifest hash verified; settings loaded. Press Throw them all to replay.':'Configuration loaded. Press Throw them all to run.');
+ }catch(e){error(e.message);}
+}
+function startStudy(){
+ if(studyWorker){studyWorker.terminate();studyWorker=null;$('studyBtn').textContent='Run study →';$('studyStatus').textContent='Study cancelled; partial replicates not summarized.';return;}
+ try{
+  const c=readConfig();if(c.mode==='physics')throw new Error('Repeated studies currently support ideal and aggregate computation, not physical drops.');
+  if(c.challenge)throw new Error('Repeated studies require fixed trial counts; turn off the confidence challenge.');
+  const repeats=Math.max(1,Math.min(1000,Math.floor(Number($('repetitions').value)||100)));
+  if(chooseBackend(c)==='explicit'&&BigInt(c.quantity)*BigInt(repeats)>100000000n)throw new Error('Interactive study limit: 1e8 total explicit trials. Reduce repetitions or choose a disclosed aggregate backend.');
+  studyWorker=makeComputeWorker();$('studyBtn').textContent='Cancel study';
+  studyWorker.onmessage=({data})=>{
+   if(data.type==='study-progress')$('studyStatus').textContent=`${data.payload.completed} / ${data.payload.total} independent seeded runs`;
+   if(data.type==='error'){toast(data.payload);studyWorker.terminate();studyWorker=null;$('studyBtn').textContent='Run study →';}
+   if(data.type==='study'){
+    studyRows=data.payload;const s=summarizeStudy(studyRows);$('studyOutput').innerHTML=studyHistogram(s.errors)+`<dl><div><dt>Finite / undefined estimates</dt><dd>${s.finiteEstimates} / ${s.undefinedEstimates}</dd></div><div><dt>Mean / median (finite runs)</dt><dd>${s.mean?Number(s.mean).toFixed(6):'—'} / ${s.median?Number(s.median).toFixed(6):'—'}</dd></div><div><dt>RMSE / variance (finite runs)</dt><dd>${sci(s.rmse,2)} / ${sci(s.variance,2)}</dd></div><div><dt>Reference inclusion in intervals</dt><dd>${(s.coverage*100).toFixed(1)}%</dd></div></dl><p class="muted">${esc(s.conditioning)} ${chooseBackend(c)==='aggregate'?'Model-based distribution study; probability supplied from reference π.':''}</p><button id="exportStudy" class="text-btn">Export study data & summary ↓</button>`;
+    $('exportStudy').onclick=()=>downloadBlob(JSON.stringify({schema:'buffon-study/v1',config:c,summary:{...s,errors:undefined},replicates:studyRows},null,2),'buffon-study.json','application/json');
+    studyWorker.terminate();studyWorker=null;$('studyBtn').textContent='Run study →';
+   }
+  };studyWorker.postMessage({type:'study',config:c,repetitions:repeats});
+ }catch(e){toast(e.message);}
+}
+function benchmark(){
+ $('benchmarkBtn').disabled=true;const bench=makeComputeWorker();
+ bench.onmessage=({data})=>{
+  if(data.type==='progress'&&data.payload.done){const r=data.payload,threshold=Math.min(10000000,Math.max(100000,Math.round(r.rate*2/100000)*100000));$('benchmarkOutput').textContent=`Measured ${sci(r.rate,2)} explicit trials/s in this browser. Auto threshold set to ${threshold.toLocaleString()} trials (about two seconds of sampled work). GPU and physics rates were not measured.`;form.elements.namedItem('explicitLimit').value=threshold;$('benchmarkBtn').disabled=false;bench.terminate();updatePending();}
+  if(data.type==='error'){$('benchmarkOutput').textContent=data.payload;$('benchmarkBtn').disabled=false;bench.terminate();}
+ };bench.postMessage({type:'start',config:{...DEFAULTS,quantity:'1000000',backend:'explicit',renderLimit:1,seed:'benchmark-fixed-v1'}});
+}
+async function showScope(){
+ let status=globalThis.__BUFFON_VALIDATION__??null;try{if(!globalThis.__BUFFON_STANDALONE__)status=await fetch('./validation/validation-summary.json').then(r=>r.ok?r.json():null);}catch{}
+ modal('Implementation & validation status',`<p>This release implements the numerical laboratory and provides a mature-engine 3D rendering / physics path. It does <strong>not</strong> claim all 87 sections of the supplied specification are complete.</p><div class="status-grid"><p><strong>Numerical engine</strong><br>Seeded geometry, robust intervals, large-count arithmetic, aggregate distributions, repeated studies, manifests and exports.</p><p><strong>This installation</strong><br>Three.js: ${capabilities.three?'available':'not installed'}<br>Rapier: ${capabilities.rapier?'available':'not installed'}<br>Active renderer: ${esc(renderer.mode)}</p><p><strong>Original package validation</strong><br>${status?`${status.testsPassed} tests passed; ${status.testsSkipped} dependency-gated physics tests skipped.`:'See validation/ for actual test outputs.'}<br>Physics and WebGL are not validated in the packaging environment.</p><p><strong>Important limitations</strong><br>No GPU statistical compute, no Parquet, no optical path tracing / depth of field, no empirical material calibration, no physical auto-retry, no simultaneous experiment race.</p></div><p>Canvas preview is labeled as such. It is not advertised as photorealism. Cinematic changes WebGL resolution and shadow settings, not optical effects. Density / parameter overlays inside the board are Canvas-preview features; the analytical charts work with either renderer.</p><p>Long-needle aggregate counts above 1e9 are rejected rather than claiming precision unavailable from floating-point trigonometry. The maximum supported quantity is 1e48, not an unrestricted integer range.</p><p>Read <code>docs/IMPLEMENTATION_STATUS.md</code>, <code>docs/SCIENTIFIC_NOTES.md</code> and <code>validation/VALIDATION_REPORT.md</code> in the ZIP for the detailed acceptance map and measured results.</p>`);
+}
+function bind(){
+ for(const [value,label] of PRESETS){const option=document.createElement('option');option.value=value;option.textContent=label;$('preset').append(option);}
+ form.addEventListener('submit',e=>{e.preventDefault();start();});
+ form.addEventListener('input',e=>{if(e.target.name==='quantity')$('preset').value='custom';updatePending();});
+ form.addEventListener('change',e=>{
+  if(e.target.name==='preset'){try{$('quantity').value=presetCount(e.target.value,readConfig());}catch(err){error(err.message);}}
+  if(['matchesPerBox','boxesPerCase','casesPerPallet','palletsPerTruck'].includes(e.target.name)&&['box','boxes','case','cases','pallet','pallets','truck','fleet','warehouse'].includes($('preset').value)){try{$('quantity').value=presetCount($('preset').value,readConfig());}catch{}}
+  updatePending();
+ });
+ $('newSeedBtn').onclick=()=>{$('seed').value=newSeed();updatePending();};
+ $('pauseBtn').onclick=()=>{if(!active)return;paused=!paused;worker?.postMessage({type:paused?'pause':'resume'});$('pauseBtn').textContent=paused?'▶ Resume':'Ⅱ Pause';$('runStatus').textContent=paused?'PAUSED':'RUNNING';};
+ $('cancelBtn').onclick=()=>{if(physics){const r={...physics.snapshot(),cancelled:true};updateResult(r);setActive(false);$('runStatus').textContent='CANCELLED';}else worker?.postMessage({type:'cancel'});};
+ $('replayBtn').onclick=()=>{if(result){applyConfig(result.config);start(result.config);}};
+ for(const id of ['camera','quality','highlight','overlay'])$(id).onchange=()=>{if(result)renderer.update({...result,config:visualConfig(result.config)});};
+ $('captureBtn').onclick=async()=>{if(renderer)downloadBlob(await renderer.png(),'buffon-board.png','image/png');};
+ $('logX').onchange=updateChart;
+ for(const b of document.querySelectorAll('[data-chart]'))b.onclick=()=>{chartKind=b.dataset.chart;for(const t of document.querySelectorAll('[data-chart]')){t.classList.toggle('active',t===b);t.setAttribute('aria-selected',String(t===b));}updateChart();};
+ $('helpBtn').onclick=openMath;$('manualBtn').onclick=openManual;$('exportBtn').onclick=openExport;$('closeModalBtn').onclick=()=>$('modal').close();
+ $('scopeBtn').onclick=showScope;$('saveConfigBtn').onclick=saveConfig;$('loadConfigBtn').onclick=loadConfig;
+ $('shareBtn').onclick=()=>{try{if(globalThis.__BUFFON_STANDALONE__)return copy(JSON.stringify(readConfig(),null,2),'Configuration copied. Import it into another installation.');copy(location.origin+location.pathname+'#config='+encodeURIComponent(JSON.stringify(readConfig())),'Shareable configuration URL copied.');}catch(e){error(e.message);}};
+ $('importFile').onchange=e=>{const file=e.target.files?.[0];if(file)importJSON(file);e.target.value='';};
+ $('studyBtn').onclick=startStudy;$('benchmarkBtn').onclick=benchmark;$('clearHistoryBtn').onclick=()=>{comparisons=[];updateHistory();updateChart();};
+ document.addEventListener('keydown',e=>{if(e.key===' '&&!['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName)&&active){e.preventDefault();$('pauseBtn').click();}});
+}
+async function boot(){
+ bind();
+ try{if(!globalThis.__BUFFON_STANDALONE__)capabilities=await fetch('./api/capabilities').then(r=>r.json());}catch{}
+ if(capabilities.three){try{const {ThreeBoard}=await import('./render/three.js');renderer=await ThreeBoard.create($('boardHost'),inspectMatch);}catch(e){$('boardHost').replaceChildren();renderer=new CanvasBoard($('boardHost'),inspectMatch);toast(`WebGL unavailable; using a labeled Canvas preview. ${e.message}`);}}
+ else renderer=new CanvasBoard($('boardHost'),inspectMatch);
+ $('physicsAvailability').textContent=capabilities.rapier?'Rapier is installed. Bodies use a fixed timestep, compound mass geometry and post-settle measurement. Defaults are uncalibrated assumptions.':'Rapier is not installed. Run npm install to enable actual 3D rigid-body physics. No fake physical fallback is used.';
+ let initial={...DEFAULTS};if(matchMedia('(prefers-reduced-motion: reduce)').matches)initial.reducedMotion=true;
+ if(location.hash.startsWith('#config=')){try{initial=validateConfig(JSON.parse(decodeURIComponent(location.hash.slice(8))));}catch(e){toast('Invalid shared configuration; using defaults.');}}
+ applyConfig(initial);renderer.setConfig(initial);requestAnimationFrame(frame);
+ // A real seeded demonstration is computed at startup; never a hard-coded result.
+ await start(initial);
+ window.__MATCH_LAB__={start,applyConfig,get result(){return result;},get renderer(){return renderer;},capabilities};
+}
+boot().catch(e=>{error(`Initialization error: ${e.message}`);console.error(e);});
+
+return {};
+})();
+</script></body></html>

@@ -1,0 +1,48 @@
+PASS real seeded startup completes without page errors
+PASS startup is computed, not the manually entered 163/52 example
+PASS one: browser count and estimate match headless engine
+PASS one: truthful representation label
+PASS box: browser count and estimate match headless engine
+PASS box: truthful representation label
+PASS demonstration: browser count and estimate match headless engine
+PASS demonstration: truthful representation label
+PASS thousand: browser count and estimate match headless engine
+PASS thousand: truthful representation label
+PASS million: browser count and estimate match headless engine
+PASS million: truthful representation label
+PASS truck: browser count and estimate match headless engine
+PASS truck: truthful representation label
+PASS billion: browser count and estimate match headless engine
+PASS billion: truthful representation label
+PASS trillion: browser count and estimate match headless engine
+PASS trillion: truthful representation label
+PASS all-hypothetical: browser count and estimate match headless engine
+PASS all-hypothetical: truthful representation label
+PASS extreme: browser count and estimate match headless engine
+PASS extreme: truthful representation label
+PASS camera, crossing highlighting and quality preserve counts
+PASS error chart renders SVG
+PASS orientation chart renders SVG
+PASS position chart renders SVG
+PASS parameter chart renders SVG
+PASS convergence chart renders SVG
+PASS manual calculator preserves 163/52
+PASS manual zero-crossing outcome is undefined and unbounded
+PASS replicated study computes all 30 runs
+PASS actual run.json export produced nonempty bytes
+PASS actual convergence.csv export produced nonempty bytes
+PASS actual chart.svg export produced nonempty bytes
+PASS actual report.html export produced nonempty bytes
+PASS actual config.json export produced nonempty bytes
+PASS actual board.png export produced nonempty bytes
+PASS manifest preserves exact crossing count
+PASS CSV has raw crossings and estimate values
+PASS valid manifest is verified by browser SHA-256
+PASS tampered manifest is rejected
+PASS unavailable rigid-body engine fails closed
+PASS pause leaves completed count stable
+PASS resume completes all requested trials
+PASS cancel produces an actual partial count
+PASS mobile page does not overflow horizontally
+PASS no uncaught JavaScript errors
+47 browser checks passed; 10 scenario screenshots plus study and mobile; no mocked statistics.

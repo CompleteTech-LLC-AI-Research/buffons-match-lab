@@ -1,0 +1,194 @@
+
+> buffons-match-lab@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: cooperative channel executes real trials and reports zero dedicated workers
+ok 1 - cooperative channel executes real trials and reports zero dedicated workers
+  ---
+  duration_ms: 31.320523
+  type: 'test'
+  ...
+# Subtest: pause/resume and cancellation do not silently finish or change deterministic outcomes
+ok 2 - pause/resume and cancellation do not silently finish or change deterministic outcomes
+  ---
+  duration_ms: 336.839982
+  type: 'test'
+  ...
+# Subtest: study channel returns requested independent seeded replicates
+ok 3 - study channel returns requested independent seeded replicates
+  ---
+  duration_ms: 43.386674
+  type: 'test'
+  ...
+# Subtest: arbitrary integer parsing preserves > 2^53 and fractional scientific notation
+ok 4 - arbitrary integer parsing preserves > 2^53 and fractional scientific notation
+  ---
+  duration_ms: 2.029989
+  type: 'test'
+  ...
+# Subtest: fixed point arithmetic, roots, and cancellation at 1e48
+ok 5 - fixed point arithmetic, roots, and cancellation at 1e48
+  ---
+  duration_ms: 0.493443
+  type: 'test'
+  ...
+# Subtest: packaging assumptions are exact and configurable
+ok 6 - packaging assumptions are exact and configurable
+  ---
+  duration_ms: 0.257168
+  type: 'test'
+  ...
+# Subtest: configuration rejects silent backend misuse
+ok 7 - configuration rejects silent backend misuse
+  ---
+  duration_ms: 0.768828
+  type: 'test'
+  ...
+# Subtest: classical and extended analytical coefficients
+ok 8 - classical and extended analytical coefficients
+  ---
+  duration_ms: 0.307323
+  type: 'test'
+  ...
+# Subtest: deterministic endpoint and multiple-line geometry
+ok 9 - deterministic endpoint and multiple-line geometry
+  ---
+  duration_ms: 0.134663
+  type: 'test'
+  ...
+# Subtest: physical shape and projected stripe rules are distinct
+ok 10 - physical shape and projected stripe rules are distinct
+  ---
+  duration_ms: 0.600044
+  type: 'test'
+  ...
+# Subtest: RNG repeatability, independent domains, bounded uniforms
+ok 11 - RNG repeatability, independent domains, bounded uniforms
+  ---
+  duration_ms: 5.825017
+  type: 'test'
+  ...
+# Subtest: uniform quaternion axis second moments
+ok 12 - uniform quaternion axis second moments
+  ---
+  duration_ms: 11.945018
+  type: 'test'
+  ...
+# Subtest: 163/52 is not rounded internally and zero crossings are unbounded
+ok 13 - 163/52 is not rounded internally and zero crossings are unbounded
+  ---
+  duration_ms: 0.821247
+  type: 'test'
+  ...
+# Subtest: Wilson interval references and CP endpoint limits
+ok 14 - Wilson interval references and CP endpoint limits
+  ---
+  duration_ms: 0.699835
+  type: 'test'
+  ...
+# Subtest: high-count Wilson interval stays nonzero well beyond double precision
+ok 15 - high-count Wilson interval stays nonzero well beyond double precision
+  ---
+  duration_ms: 0.194954
+  type: 'test'
+  ...
+# Subtest: anytime confidence interval is wider and cannot stop from lucky point alone
+ok 16 - anytime confidence interval is wider and cannot stop from lucky point alone
+  ---
+  duration_ms: 0.233492
+  type: 'test'
+  ...
+# Subtest: binomial sampler endpoints and finite-support invariants
+ok 17 - binomial sampler endpoints and finite-support invariants
+  ---
+  duration_ms: 0.493153
+  type: 'test'
+  ...
+# Subtest: binomial exact algorithm replicated mean and variance across regimes
+ok 18 - binomial exact algorithm replicated mean and variance across regimes
+  ---
+  duration_ms: 53.694205
+  type: 'test'
+  ...
+# Subtest: aggregate count is a genuine random integer, with approximation disclosed
+ok 19 - aggregate count is a genuine random integer, with approximation disclosed
+  ---
+  duration_ms: 0.697
+  type: 'test'
+  ...
+# Subtest: explicit sampling agrees with theory at several L/D, including long needles
+ok 20 - explicit sampling agrees with theory at several L/D, including long needles
+  ---
+  duration_ms: 118.933564
+  type: 'test'
+  ...
+# Subtest: chunk size, render count, camera and quality do not change explicit outcomes
+ok 21 - chunk size, render count, camera and quality do not change explicit outcomes
+  ---
+  duration_ms: 30.9471
+  type: 'test'
+  ...
+# Subtest: uniform geometric outcomes invariant to a common length/spacing scale
+ok 22 - uniform geometric outcomes invariant to a common length/spacing scale
+  ---
+  duration_ms: 7.710358
+  type: 'test'
+  ...
+# Subtest: finite edges are counted; discard, failed and retry denominators differ
+ok 23 - finite edges are counted; discard, failed and retry denominators differ
+  ---
+  duration_ms: 17.29569
+  type: 'test'
+  ...
+# Subtest: aggregate checkpoints are nested, reproducible and bounded-memory
+ok 24 - aggregate checkpoints are nested, reproducible and bounded-memory
+  ---
+  duration_ms: 4.257024
+  type: 'test'
+  ...
+# Subtest: run manifests are hashed, verifiable and detect mutation
+ok 25 - run manifests are hashed, verifiable and detect mutation
+  ---
+  duration_ms: 15.93485
+  type: 'test'
+  ...
+# Subtest: portable SHA-256 fallback matches native digest for standard vectors, Unicode and multi-block payloads
+ok 26 - portable SHA-256 fallback matches native digest for standard vectors, Unicode and multi-block payloads
+  ---
+  duration_ms: 6.519533
+  type: 'test'
+  ...
+# Subtest: open uniform construction excludes both endpoints even at all-zero/all-one generator words
+ok 27 - open uniform construction excludes both endpoints even at all-zero/all-one generator words
+  ---
+  duration_ms: 0.145139
+  type: 'test'
+  ...
+# Subtest: finite physical shape bounds include head thickness and all three rotated axes
+ok 28 - finite physical shape bounds include head thickness and all three rotated axes
+  ---
+  duration_ms: 0.286161
+  type: 'test'
+  ...
+# Subtest: Rapier: a real match falls, has mass, settles and is measured only after rest
+ok 29 - Rapier: a real match falls, has mass, settles and is measured only after rest # SKIP Pinned Rapier dependency is not installed; physics integration NOT validated.
+  ---
+  duration_ms: 0.553133
+  type: 'test'
+  ...
+# Subtest: Rapier: two same-seed, same-runtime drops give the same final crossing count
+ok 30 - Rapier: two same-seed, same-runtime drops give the same final crossing count # SKIP Pinned Rapier dependency is not installed; physics integration NOT validated.
+  ---
+  duration_ms: 0.093251
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 463.230783

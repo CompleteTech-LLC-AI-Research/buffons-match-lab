@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "method": "Actual rebuilt standalone HTML in Chromium empty document",
+  "result": {
+    "n": "163",
+    "crossings": "46",
+    "renderer": "Canvas preview"
+  },
+  "pageErrors": []
+}

@@ -1,0 +1,205 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "mpmath": "1.3.0",
+  "probabilityIntervalChecks": [
+    {
+      "n": "1",
+      "c": "0",
+      "method": "wilson",
+      "maximum_probability_interval_error": "7.43355581348226907662255974793988738065492600919013311064246218535956403956548693225195894e-39",
+      "passed": true
+    },
+    {
+      "n": "1",
+      "c": "0",
+      "method": "clopper-pearson",
+      "maximum_probability_interval_error": "1.1102230246251565e-16",
+      "passed": true
+    },
+    {
+      "n": "1",
+      "c": "1",
+      "method": "wilson",
+      "maximum_probability_interval_error": "7.43355581348226907662255975793988738065492600919013313686007395556812795106414114507137295e-39",
+      "passed": true
+    },
+    {
+      "n": "1",
+      "c": "1",
+      "method": "clopper-pearson",
+      "maximum_probability_interval_error": "4.163336342344337e-17",
+      "passed": true
+    },
+    {
+      "n": "40",
+      "c": "0",
+      "method": "wilson",
+      "maximum_probability_interval_error": "3.62609425576441194156110913476809844494418566248522921655184478802403877423003028313447332e-39",
+      "passed": true
+    },
+    {
+      "n": "40",
+      "c": "0",
+      "method": "clopper-pearson",
+      "maximum_probability_interval_error": "5.134781488891349e-16",
+      "passed": true
+    },
+    {
+      "n": "40",
+      "c": "12",
+      "method": "wilson",
+      "maximum_probability_interval_error": "3.60181448287223724299924769063570209430399125164843692215215361896091281393498980982242464e-39",
+      "passed": true
+    },
+    {
+      "n": "40",
+      "c": "12",
+      "method": "clopper-pearson",
+      "maximum_probability_interval_error": "1.1102230246251565e-16",
+      "passed": true
+    },
+    {
+      "n": "40",
+      "c": "40",
+      "method": "wilson",
+      "maximum_probability_interval_error": "3.62609425576441194156110914476809844494418566248522915072395408390022981518296033996121902e-39",
+      "passed": true
+    },
+    {
+      "n": "40",
+      "c": "40",
+      "method": "clopper-pearson",
+      "maximum_probability_interval_error": "4.440892098500626e-16",
+      "passed": true
+    },
+    {
+      "n": "163",
+      "c": "52",
+      "method": "wilson",
+      "maximum_probability_interval_error": "1.75983710732023356902697585447652090690664610624879230114004649638544361768003451942330706e-39",
+      "passed": true
+    },
+    {
+      "n": "163",
+      "c": "52",
+      "method": "clopper-pearson",
+      "maximum_probability_interval_error": "8.049116928532385e-16",
+      "passed": true
+    },
+    {
+      "n": "1000",
+      "c": "320",
+      "method": "wilson",
+      "maximum_probability_interval_error": "6.83613465332272551508141984010976248676096476757628680638601340702710973441603934818020695e-40",
+      "passed": true
+    },
+    {
+      "n": "1000",
+      "c": "320",
+      "method": "clopper-pearson",
+      "maximum_probability_interval_error": "3.9968028886505635e-15",
+      "passed": true
+    },
+    {
+      "n": "1000000",
+      "c": "318310",
+      "method": "wilson",
+      "maximum_probability_interval_error": "2.07372415760987804843013792936090918236446124740113717517557846100293396900682643789736682e-41",
+      "passed": true
+    },
+    {
+      "n": "1000000",
+      "c": "318310",
+      "method": "clopper-pearson",
+      "maximum_probability_interval_error": "2.0827783941967937e-13",
+      "passed": true
+    },
+    {
+      "n": "1000000000000000000",
+      "c": "318309886183790672",
+      "method": "wilson",
+      "maximum_probability_interval_error": "2.0705683281139390119039299736022228713336598932101905661294749263399851815774547873153823e-47",
+      "passed": true
+    },
+    {
+      "n": "1000000000000000000000000",
+      "c": "318309886183790671537768",
+      "method": "wilson",
+      "maximum_probability_interval_error": "2.07056832495132729857864445693921767140215509781364206964429332444864779847542134755067988e-50",
+      "passed": true
+    },
+    {
+      "n": "1000000000000000000000000000000000000000000000000",
+      "c": "318309886183790671537767526745028724068919291481",
+      "method": "wilson",
+      "maximum_probability_interval_error": "2.070459599763188597464349745980915059366267989164612593566830437956914503789285891643999e-62",
+      "passed": true
+    }
+  ],
+  "independentGeometricChecks": [
+    {
+      "ratio": 0.1,
+      "n": 1000000,
+      "crossings": 63175,
+      "z": -1.994583719200043,
+      "rng": "NumPy PCG64, independent implementation",
+      "passed": true
+    },
+    {
+      "ratio": 0.25,
+      "n": 1000000,
+      "crossings": 159384,
+      "z": 0.626145610854754,
+      "rng": "NumPy PCG64, independent implementation",
+      "passed": true
+    },
+    {
+      "ratio": 0.5,
+      "n": 1000000,
+      "crossings": 317980,
+      "z": -0.7081831111163663,
+      "rng": "NumPy PCG64, independent implementation",
+      "passed": true
+    },
+    {
+      "ratio": 0.75,
+      "n": 1000000,
+      "crossings": 477539,
+      "z": 0.1484923441951953,
+      "rng": "NumPy PCG64, independent implementation",
+      "passed": true
+    },
+    {
+      "ratio": 1,
+      "n": 1000000,
+      "crossings": 636474,
+      "z": -0.3030780607098935,
+      "rng": "NumPy PCG64, independent implementation",
+      "passed": true
+    },
+    {
+      "ratio": 2,
+      "n": 1000000,
+      "crossings": 836932,
+      "z": -0.8571857013166572,
+      "rng": "NumPy PCG64, independent implementation",
+      "passed": true
+    },
+    {
+      "ratio": 5,
+      "n": 1000000,
+      "crossings": 936210,
+      "z": 0.3548669862254731,
+      "rng": "NumPy PCG64, independent implementation",
+      "passed": true
+    }
+  ],
+  "crossBackendKS": {
+    "statistic": 0.033999999999999975,
+    "pvalue": 0.5976715179759632,
+    "interpretation": "Discrete outcomes: asymptotic two-sample KS is a conservative diagnostic here, not proof of distributional equality."
+  },
+  "passed": true
+}

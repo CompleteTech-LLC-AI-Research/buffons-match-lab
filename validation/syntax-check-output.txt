@@ -1,0 +1,5 @@
+
+> buffons-match-lab@1.0.0 check
+> node scripts/check.mjs
+
+27 JavaScript modules syntax-checked; 0 failures.

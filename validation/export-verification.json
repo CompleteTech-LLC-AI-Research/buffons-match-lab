@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual browser manifest verified by Node WebCrypto",
+    "CSV final count, crossings, estimate, bounds and error match manifest",
+    "PNG signature verified",
+    "SVG document present",
+    "HTML report contains actual estimate",
+    "Exported configuration matches actual result"
+  ],
+  "runId": "ffa28733-b7b9-44dc-a6bc-5d4d0243e09e",
+  "n": "163",
+  "crossings": "59"
+}

@@ -1,0 +1,5 @@
+# Optional validation dependencies, not application runtime requirements.
+numpy==2.3.5
+scipy==1.17.0
+mpmath==1.3.0
+playwright==1.57.0

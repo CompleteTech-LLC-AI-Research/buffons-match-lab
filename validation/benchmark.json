@@ -1,0 +1,132 @@
+{
+  "recordedUTC": "2026-09-23T03:43:44.172Z",
+  "node": "v22.16.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "records": [
+    {
+      "n": "1",
+      "backend": "explicit",
+      "crossings": "1",
+      "computeMs": 0.15779799999999966,
+      "totalElapsedMs": 4.353272000000004,
+      "rate": 6337.215934295759,
+      "rateMeaning": "explicit trials / computation second",
+      "rssBefore": 25939968,
+      "rssAfter": 28299264,
+      "actualRandomIncrements": 0
+    },
+    {
+      "n": "40",
+      "backend": "explicit",
+      "crossings": "15",
+      "computeMs": 0.3831569999999829,
+      "totalElapsedMs": 3.5932559999999967,
+      "rate": 104395.84817712267,
+      "rateMeaning": "explicit trials / computation second",
+      "rssBefore": 28299264,
+      "rssAfter": 29347840,
+      "actualRandomIncrements": 0
+    },
+    {
+      "n": "163",
+      "backend": "explicit",
+      "crossings": "50",
+      "computeMs": 0.571141000000047,
+      "totalElapsedMs": 3.964547000000003,
+      "rate": 285393.62434142636,
+      "rateMeaning": "explicit trials / computation second",
+      "rssBefore": 29347840,
+      "rssAfter": 32493568,
+      "actualRandomIncrements": 0
+    },
+    {
+      "n": "1000",
+      "backend": "explicit",
+      "crossings": "304",
+      "computeMs": 1.690189999999994,
+      "totalElapsedMs": 5.094338999999998,
+      "rate": 591649.4595282208,
+      "rateMeaning": "explicit trials / computation second",
+      "rssBefore": 32493568,
+      "rssAfter": 33542144,
+      "actualRandomIncrements": 0
+    },
+    {
+      "n": "1000000",
+      "backend": "explicit",
+      "crossings": "318827",
+      "computeMs": 244.155523,
+      "totalElapsedMs": 246.79947,
+      "rate": 4095750.0682874173,
+      "rateMeaning": "explicit trials / computation second",
+      "rssBefore": 33542144,
+      "rssAfter": 38789120,
+      "actualRandomIncrements": 0
+    },
+    {
+      "n": "10000000",
+      "backend": "explicit",
+      "crossings": "3184389",
+      "computeMs": 2294.544170999998,
+      "totalElapsedMs": 2316.8367700000003,
+      "rate": 4358164.086090285,
+      "rateMeaning": "explicit trials / computation second",
+      "rssBefore": 38789120,
+      "rssAfter": 37617664,
+      "actualRandomIncrements": 0
+    },
+    {
+      "n": "1000000000",
+      "backend": "aggregate",
+      "crossings": "318286471",
+      "computeMs": 0.7537880000004407,
+      "totalElapsedMs": 1.3348220000002584,
+      "rate": 1326632952500.4583,
+      "rateMeaning": "represented trials / computation second (not explicit throughput)",
+      "rssBefore": 37617664,
+      "rssAfter": 37748736,
+      "actualRandomIncrements": 10
+    },
+    {
+      "n": "1000000000000",
+      "backend": "aggregate",
+      "crossings": "318310196137",
+      "computeMs": 0.5852309999991121,
+      "totalElapsedMs": 1.217674999999872,
+      "rate": 1708726981314245.5,
+      "rateMeaning": "represented trials / computation second (not explicit throughput)",
+      "rssBefore": 37748736,
+      "rssAfter": 37748736,
+      "actualRandomIncrements": 13
+    },
+    {
+      "n": "1000000000000000000000000",
+      "backend": "aggregate",
+      "crossings": "318309886183674676226832",
+      "computeMs": 0.7186699999992925,
+      "totalElapsedMs": 1.8928540000001703,
+      "rate": 1.3914592232888313e+27,
+      "rateMeaning": "represented trials / computation second (not explicit throughput)",
+      "rssBefore": 37748736,
+      "rssAfter": 37748736,
+      "actualRandomIncrements": 25
+    },
+    {
+      "n": "1000000000000000000000000000000000000000000000000",
+      "backend": "aggregate",
+      "crossings": "318309886183790671537767541360309907666163627075",
+      "computeMs": 1.6545040000014524,
+      "totalElapsedMs": 4.191147999999885,
+      "rate": 6.044107478731525e+50,
+      "rateMeaning": "represented trials / computation second (not explicit throughput)",
+      "rssBefore": 37748736,
+      "rssAfter": 37748736,
+      "actualRandomIncrements": 49
+    }
+  ],
+  "notes": [
+    "No GPU, physics, or WebGL benchmark was run.",
+    "RSS before/after is process memory, not a peak-memory profile.",
+    "Large aggregate N/second is represented population divided by computation time, NOT explicit geometric throughput."
+  ]
+}

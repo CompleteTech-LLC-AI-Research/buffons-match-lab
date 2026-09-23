@@ -1,0 +1,17 @@
+
+> buffons-match-lab@1.0.0 validate
+> node scripts/validate.mjs
+
+one                   N=1                                                 C=0                                                 explicit   0.20 ms
+box                   N=40                                                C=13                                                explicit   0.45 ms
+demonstration         N=163                                               C=40                                                explicit   0.48 ms
+thousand              N=1000                                              C=306                                               explicit   2.60 ms
+million               N=1000000                                           C=318140                                            explicit   253.19 ms
+ten-million-explicit  N=10000000                                          C=3181014                                           explicit   2234.94 ms
+truck                 N=8000000                                           C=2545504                                           explicit   1789.94 ms
+billion               N=1000000000                                        C=318297790                                         aggregate  1.71 ms
+trillion              N=1000000000000                                     C=318309882144                                      aggregate  1.48 ms
+all-hypothetical      N=1000000000000000000000000                         C=318309886183063290469595                          aggregate  1.14 ms
+extreme               N=1000000000000000000000000000000000000000000000000 C=318309886183790671537767244441432260423055865964  aggregate  1.96 ms
+
+28 tests passed; 2 skipped. 24 ratio/seed checks passed. Distribution mean-difference z=1.318.

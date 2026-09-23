@@ -1,0 +1,11 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {verifyManifest} from '../src/core/manifest.js';
+const dir=new URL('../validation/browser-exports/',import.meta.url),read=name=>fs.readFileSync(new URL(name,dir));
+const m=JSON.parse(read('run.json'));assert.ok(await verifyManifest(m),'Browser portable hash matches independent Node WebCrypto verifier');
+const lines=read('convergence.csv').toString().trim().split(/\r?\n/),parse=line=>line.slice(1,-1).split('","').map(s=>s.replaceAll('""','"'));
+const header=parse(lines[0]),last=parse(lines.at(-1)),row=Object.fromEntries(header.map((h,i)=>[h,last[i]]));
+assert.equal(row.n,m.n);assert.equal(row.crossings,m.crossings);assert.equal(row.pi,m.pi);assert.equal(row.ci_low,m.ciLow??'');assert.equal(row.ci_high,m.ciHigh??'');assert.equal(row.absolute_error,m.absoluteError??'');
+assert.ok(read('board.png').subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
+assert.ok(read('chart.svg').toString().startsWith('<svg'));assert.ok(read('report.html').toString().includes(m.pi));
+assert.deepEqual(JSON.parse(read('config.json')),m.config);
+fs.writeFileSync(new URL('../validation/export-verification.json',import.meta.url),JSON.stringify({passed:true,checks:['Actual browser manifest verified by Node WebCrypto','CSV final count, crossings, estimate, bounds and error match manifest','PNG signature verified','SVG document present','HTML report contains actual estimate','Exported configuration matches actual result'],runId:m.id,n:m.n,crossings:m.crossings},null,2)+'\n');
+console.log('Actual browser exports verified: native SHA-256, exact CSV fields, PNG, SVG, report and configuration.');

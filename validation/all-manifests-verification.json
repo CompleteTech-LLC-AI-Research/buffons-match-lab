@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "file": "all-hypothetical.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "1000000000000000000000000",
+      "crossings": "318309886183063290469595"
+    },
+    {
+      "file": "billion.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "1000000000",
+      "crossings": "318297790"
+    },
+    {
+      "file": "box.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "40",
+      "crossings": "13"
+    },
+    {
+      "file": "demonstration.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "163",
+      "crossings": "40"
+    },
+    {
+      "file": "extreme.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "1000000000000000000000000000000000000000000000000",
+      "crossings": "318309886183790671537767244441432260423055865964"
+    },
+    {
+      "file": "million.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "1000000",
+      "crossings": "318140"
+    },
+    {
+      "file": "one.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "1",
+      "crossings": "0"
+    },
+    {
+      "file": "ten-million-explicit.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "10000000",
+      "crossings": "3181014"
+    },
+    {
+      "file": "thousand.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "1000",
+      "crossings": "306"
+    },
+    {
+      "file": "trillion.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "1000000000000",
+      "crossings": "318309882144"
+    },
+    {
+      "file": "truck.json",
+      "manifestValid": true,
+      "checkpointCSVExact": true,
+      "n": "8000000",
+      "crossings": "2545504"
+    }
+  ]
+}
