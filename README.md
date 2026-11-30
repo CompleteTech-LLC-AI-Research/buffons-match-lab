@@ -1,16 +1,14 @@
 # Buffon’s Match Lab
 
-**An interactive numerical laboratory, with an optional Three.js / Rapier implementation.**
+Explore Buffon’s needle experiment with an offline Canvas app or an optional Three.js and Rapier simulation. Start with one match, repeat the 163-match demonstration, or sample hypothetical populations through **10^48**. The lab labels geometric trials, simulated physical drops, and aggregate draws separately.
 
-### Local updates — September 23, 2026
+- **Start immediately:** open the [standalone HTML](Buffons-Match-Lab.html) locally for the Canvas and numerical modes.
+- **Use the 3D simulation:** follow [the Node.js setup](#run-the-installable-application) to install the pinned libraries.
+- **Check the evidence:** read the [implementation map](docs/IMPLEMENTATION_STATUS.md) and [validation report](validation/VALIDATION_REPORT.md).
 
-The current checkout includes a persistent Light / Dark / System selector (default: System), a corrected Rapier ESM import, and removal of the former 1,000-body physical-mode cap. All 31 automated tests pass with the pinned dependencies installed, including three Rapier tests and an actual 1,200-body creation/stepping check. Syntax checks pass for 28 JavaScript modules. Browser checks cover theme selection, persistence, live system-theme changes, and mobile layout in both editions. This is not a physical calibration or a large-population performance benchmark.
+### Validation history
 
-The supplied package's validation reports and release-status notes below describe its original packaging environment; their statements that Rapier was not executed are historical. `SHA256SUMS.txt` describes the files published in this repository.
-
-Start with one wooden match, repeat the 163-match demonstration, or explore hypothetical populations through **10^48**. The program keeps actual geometric trials, physical-drop code, and model-based aggregate draws visibly distinct.
-
-> **Release status:** the numerical engine and offline Canvas application have been tested. The Three.js / Rapier adapters are implemented, but their dependencies could not be downloaded in the packaging environment, so their real integration was **not executed**. This is a development build, **not completion of every requirement in the supplied 87-section specification**, a physically calibrated instrument, or a production-readiness certification. See [the implementation map](docs/IMPLEMENTATION_STATUS.md) and [the validation report](validation/VALIDATION_REPORT.md).
+The September 23, 2026 update recorded 31 passing tests, including three Rapier tests and a 1,200-body creation and stepping check. That update also recorded syntax checks for 28 JavaScript modules and browser checks for theme selection, persistence, and mobile layout. The original packaged report predates the Rapier check. The lab remains a development build with no physical calibration or production certification. See `SHA256SUMS.txt` for the published artifact checksums.
 
 ## Open it now — no installation
 
@@ -25,7 +23,7 @@ The standalone file is **the numerical / Canvas edition only**. It does not cont
 Install **Node.js 22 or newer**, open a terminal in this directory, and run:
 
 ```sh
-npm install --ignore-scripts
+npm ci --ignore-scripts
 npm start
 ```
 
@@ -35,7 +33,7 @@ Open the local address printed by the server, normally:
 http://127.0.0.1:4173
 ```
 
-The exact direct dependencies are Three.js `0.180.0` and `@dimforge/rapier3d-compat` `0.17.3`. They are **not bundled in this ZIP**. Installation needs access to the npm registry. A genuine npm lockfile will be created by installation; no invented lockfile or integrity values are supplied.
+The exact direct dependencies are Three.js `0.180.0` and `@dimforge/rapier3d-compat` `0.17.3`. The Git checkout includes a lockfile. Installation downloads the pinned packages from the npm registry.
 
 Windows users can run `start-windows.cmd`. On macOS or Linux:
 
