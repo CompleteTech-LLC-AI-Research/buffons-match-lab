@@ -1,0 +1,76 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "fingerprint": "66ae2a8b0bad67da15870b750d6adf163651c3d70932c4872411586614114f34",
+ "inputs": {
+  "description": "Interactive Buffon's needle laboratory with Monte Carlo experiments, Rapier rigid-body physics, and reproducible exports",
+  "icon_sha256": "570dda79456bbd27422c3d9fec83e2846528c67bdae50eba87805067dbab8c4c",
+  "language": "HTML",
+  "license": "NOASSERTION",
+  "override_sha256": null,
+  "owner": "CompleteTech-LLC-AI-Research",
+  "repo": "buffons-match-lab",
+  "topics": [
+   "complete-tech",
+   "javascript",
+   "monte-carlo",
+   "physics-simulation",
+   "reproducible-research",
+   "statistics",
+   "visualization"
+  ],
+  "type": "research",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 111212,
+   "chips": [
+    {
+     "box": [
+      520,
+      241.6,
+      171.3,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Buffon's needle"
+    },
+    {
+     "box": [
+      703.3,
+      241.6,
+      143.7,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Monte Carlo"
+    },
+    {
+     "box": [
+      859.0,
+      241.6,
+      119.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Rapier 3D"
+    }
+   ],
+   "fingerprint": "66ae2a8b0bad67da15870b750d6adf163651c3d70932c4872411586614114f34",
+   "icon_source": "cli",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1382829724,
+   "scale": 2,
+   "sha256": "5e659fe557f172620bc665a55d9d3bac2ce896ebad22f1a48c5eb06a27fb3dfb"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
