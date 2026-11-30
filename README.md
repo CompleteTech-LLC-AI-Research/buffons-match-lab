@@ -1,3 +1,5 @@
+![A matchstick crossing the middle of three parallel lines, with a gold dot at the intersection](docs/images/banner.png)
+
 # Buffon’s Match Lab
 
 Explore Buffon’s needle experiment with an offline Canvas app or an optional Three.js and Rapier simulation. Start with one match, repeat the 163-match demonstration, or sample hypothetical populations through **10^48**. The lab labels geometric trials, simulated physical drops, and aggregate draws separately.
