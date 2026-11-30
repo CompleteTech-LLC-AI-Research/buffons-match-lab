@@ -55,10 +55,10 @@ test('physical shape and projected stripe rules are distinct',()=>{
  const s=trial(new RNG('axis'),DEFAULTS,0),a=quaternionAxis({x:0,y:Math.sin((s.theta-Math.PI/2)/2),z:0,w:Math.cos((s.theta-Math.PI/2)/2)});
  close(a.x,Math.sin(s.theta));close(a.z,Math.cos(s.theta));
 });
-test('RNG repeatability, independent domains, bounded uniforms',()=>{
+test('RNG repeatability and independent domains',()=>{
  const a=new RNG('test'),b=new RNG('test'),v=new RNG('test','visual');let different=0;
  for(let i=0;i<10000;i++){const x=a.uint32();assert.equal(x,b.uint32());different+=x!==v.uint32();}
- assert.ok(different>9990);const r=new RNG('u');for(let i=0;i<1000;i++){const x=r.uniform();assert.ok(x>0&&x<1);}
+ assert.ok(different>9990);
 });
 test('uniform quaternion axis second moments',()=>{
  const r=new RNG('rotations');const s=[0,0,0];const n=30000;

@@ -1,15 +1,72 @@
-import test from 'node:test';import assert from 'node:assert/strict';
-import {LocalCompute} from '../src/core/local-worker.js';import {runToCompletion} from '../src/core/experiment.js';
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function until(predicate,timeout=4000){const start=performance.now();return new Promise((resolve,reject)=>{function tick(){if(predicate())return resolve();if(performance.now()-start>timeout)return reject(new Error('Channel wait timed out'));setTimeout(tick,5);}tick();});}
-test('cooperative channel executes real trials and reports zero dedicated workers',async()=>{
- const config={quantity:'10000',seed:'channel-run',renderLimit:1};const expected=runToCompletion(config);const w=new LocalCompute();let result=null;w.onmessage=({data})=>{if(data.type==='progress')result=data.payload;};w.postMessage({type:'start',config});await until(()=>result?.done);assert.equal(result.crossings,expected.crossings);assert.equal(result.workers,0);w.terminate();
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {LocalCompute} from '../src/core/local-worker.js';
+import {runToCompletion} from '../src/core/experiment.js';
+
+function cooperativeWorker(t) {
+ const pending = [];
+ t.mock.method(globalThis, 'setTimeout', callback => pending.push(callback));
+ const worker = new LocalCompute();
+ t.after(() => worker.terminate());
+
+ function flush() {
+  for (let i = 0; pending.length && i < 1000; i++) pending.shift()();
+  assert.equal(pending.length, 0, 'cooperative worker should reach an idle state');
+ }
+
+ return {worker, flush};
+}
+
+test('cooperative worker pauses, resumes deterministic trials and cancels pending work', t => {
+ const config = {quantity:'1200', seed:'channel-pause', renderLimit:1, batchSize:100};
+ const expected = runToCompletion(config);
+ const {worker, flush} = cooperativeWorker(t);
+ const messages = [];
+ let nextCommand = 'pause';
+
+ worker.onmessage = ({data}) => {
+  messages.push(data);
+  if (data.type === 'progress' && nextCommand) {
+   const type = nextCommand;
+   nextCommand = null;
+   worker.postMessage({type});
+  }
+ };
+
+ worker.postMessage({type:'start', config});
+ assert.equal(messages.length, 0, 'progress is delivered asynchronously');
+ flush();
+ assert.deepEqual(messages.map(m => m.type), ['progress']);
+ assert.equal(messages[0].payload.done, false);
+
+ worker.postMessage({type:'resume'});
+ flush();
+ const finished = messages.at(-1).payload;
+ assert.equal(finished.done, true);
+ assert.equal(finished.workers, 0);
+ assert.equal(finished.n, expected.n);
+ assert.equal(finished.crossings, expected.crossings);
+
+ messages.length = 0;
+ nextCommand = 'cancel';
+ worker.postMessage({type:'start', config});
+ flush();
+ assert.deepEqual(messages.map(m => m.type), ['progress', 'cancelled']);
+ assert.equal(messages[1].payload.n, messages[0].payload.n);
+ assert.equal(messages[1].payload.cancelled, true);
+ assert.equal(messages[1].payload.done, false);
 });
-test('pause/resume and cancellation do not silently finish or change deterministic outcomes',async()=>{
- const config={quantity:'20000',seed:'channel-pause',renderLimit:1,batchSize:100};const expected=runToCompletion(config);const w=new LocalCompute();let result=null,cancelled=false;
- w.onmessage=({data})=>{if(data.type==='progress')result=data.payload;if(data.type==='cancelled')cancelled=true;};w.postMessage({type:'start',config});await until(()=>result);w.postMessage({type:'pause'});await sleep(20);const n=result.n;await sleep(25);assert.equal(result.n,n);assert.equal(result.done,false);w.postMessage({type:'resume'});await until(()=>result.done);assert.equal(result.crossings,expected.crossings);
- w.postMessage({type:'start',config:{...config,quantity:'1000000000',backend:'explicit'}});await sleep(10);w.postMessage({type:'cancel'});await until(()=>cancelled);w.terminate();
-});
-test('study channel returns requested independent seeded replicates',async()=>{
- const w=new LocalCompute();let rows;w.onmessage=({data})=>{if(data.type==='study')rows=data.payload;};w.postMessage({type:'study',config:{quantity:'163',seed:'channel-study',renderLimit:1},repetitions:12});await until(()=>rows);assert.equal(rows.length,12);assert.equal(new Set(rows.map(r=>r.seed)).size,12);assert.ok(new Set(rows.map(r=>r.crossings)).size>1);w.terminate();
+
+test('study channel returns requested independent seeded replicates', t => {
+ const {worker, flush} = cooperativeWorker(t);
+ let rows;
+ worker.onmessage = ({data}) => {
+  if (data.type === 'study') rows = data.payload;
+ };
+ worker.postMessage({type:'study', config:{quantity:'163', seed:'channel-study', renderLimit:1}, repetitions:12});
+ flush();
+
+ assert.equal(rows?.length, 12);
+ assert.equal(new Set(rows.map(r => r.seed)).size, 12);
+ assert.ok(new Set(rows.map(r => r.crossings)).size > 1);
 });
