@@ -22,6 +22,18 @@
   "visibility": "public"
  },
  "outputs": {
+  "README.md": {
+   "bytes": 13687,
+   "fingerprint": "66ae2a8b0bad67da15870b750d6adf163651c3d70932c4872411586614114f34",
+   "repository_id": 1382829724,
+   "sha256": "6190858008e443306bedc136bb9fa346aac2733b33a6b1c95db86f867b8d45ce",
+   "staged_description": {
+    "live_description_sha256": "92b4d2e6cef57dc8b8120384d132cb5442e2280bd7f6a8f98d695071535c9b03",
+    "sha256": "beb124a59de83c3ad57fac36285694e31087a422039643db45560af9987e6eb6",
+    "text": "Interactive Buffon's needle laboratory with Monte Carlo experiments, Rapier rigid-body physics, and reproducible exports."
+   },
+   "tagline_sha256": "136e60d0aedbf653e4ffb8bbce542eafeff4e0094951993e12cccae346077f4e"
+  },
   "banner.png": {
    "bytes": 111212,
    "chips": [
@@ -68,6 +80,17 @@
    "repository_id": 1382829724,
    "scale": 2,
    "sha256": "5e659fe557f172620bc665a55d9d3bac2ce896ebad22f1a48c5eb06a27fb3dfb"
+  },
+  "card.svg": {
+   "bytes": 22625,
+   "fingerprint": "5df1b265ebdbc3087af9a47c61fbde4aa57f0da8a0301e97fd99eb98e658a0fb",
+   "repository_id": 1382829724,
+   "sha256": "511c5a70a04577508d6d13c331b64b482c2f6724cefb2d5ab3b3c97d4370cfcc",
+   "staged_description": {
+    "live_description_sha256": "92b4d2e6cef57dc8b8120384d132cb5442e2280bd7f6a8f98d695071535c9b03",
+    "sha256": "beb124a59de83c3ad57fac36285694e31087a422039643db45560af9987e6eb6",
+    "text": "Interactive Buffon's needle laboratory with Monte Carlo experiments, Rapier rigid-body physics, and reproducible exports."
+   }
   }
  },
  "schema": 1,

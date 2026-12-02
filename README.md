@@ -1,6 +1,32 @@
-![A matchstick crossing the middle of three parallel lines, with a gold dot at the intersection](docs/images/banner.png)
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="buffons-match-lab by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech AI Research** · [All repositories](https://github.com/CompleteTech-LLC-AI-Research) · [Docs](docs/) · [Contributing](https://github.com/CompleteTech-LLC-AI-Research/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/CompleteTech-LLC-AI-Research/.github/blob/main/SECURITY.md)
+<!-- showcase:nav:end -->
+
+<div align="center">
 
 # Buffon’s Match Lab
+
+<!-- showcase:badges:start -->
+![Language HTML](https://img.shields.io/badge/language-HTML-1E3A8A)
+![Type Research](https://img.shields.io/badge/type-Research-005ADD)
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=dd91cf6bab27f332c6f91b720658fbe9c9f321adbae364f4e964adaaf8812421 -->
+**Interactive Buffon's needle laboratory with Monte Carlo experiments, Rapier rigid-body physics, and reproducible exports.**
+<!-- showcase:tagline:end -->
+
+</div>
+
+---
+
+## About
 
 Explore Buffon’s needle experiment with an offline Canvas app or an optional Three.js and Rapier simulation. Start with one match, repeat the 163-match demonstration, or sample hypothetical populations through **10^48**. The lab labels geometric trials, simulated physical drops, and aggregate draws separately.
 
@@ -12,7 +38,13 @@ Explore Buffon’s needle experiment with an offline Canvas app or an optional T
 
 The September 23, 2026 update recorded 31 passing tests, including three Rapier tests and a 1,200-body creation and stepping check. That update also recorded syntax checks for 28 JavaScript modules and browser checks for theme selection, persistence, and mobile layout. The original packaged report predates the Rapier check. The lab remains a development build with no physical calibration or production certification. See `SHA256SUMS.txt` for the published artifact checksums.
 
-## Open it now — no installation
+## Method
+
+The standalone browser lab runs the numerical and Canvas modes. The installable app adds a Three.js view and an optional Rapier simulation. The [implementation map](docs/IMPLEMENTATION_STATUS.md) identifies which capabilities each mode supports.
+
+## Notes
+
+### Open it now — no installation
 
 Unzip this package and open **`Buffons-Match-Lab.html`** in a modern desktop browser.
 
@@ -20,7 +52,7 @@ This self-contained edition runs the real ideal Monte Carlo and aggregate implem
 
 The standalone file is **the numerical / Canvas edition only**. It does not contain or remotely download the optional 3D libraries. Browser restrictions can prevent persistent local storage when opening a file; exporting configuration JSON remains the portable way to save settings.
 
-## Run the installable application
+### Run the installable application
 
 Install **Node.js 22 or newer**, open a terminal in this directory, and run:
 
@@ -47,7 +79,7 @@ The launchers attempt dependency installation and then open the local applicatio
 
 `npm start` also works without installation: it uses the labeled Canvas preview and disables actual physical drops. When the libraries are installed, the local app attempts GPU-instanced WebGL rendering. A WebGL initialization error returns to the Canvas renderer, not to a fabricated physical solver.
 
-## What the modes mean
+### What the modes mean
 
 | Selection | Computation | Important interpretation |
 |---|---|---|
@@ -60,7 +92,7 @@ For the default `L = 45 mm` and `D = 90 mm`, the estimate is `N/C`. Other spacin
 
 The sidebar contains configurable box, case, pallet, and truck assumptions. Defaults are **40 × 100 × 100 × 20 = 8,000,000 matches per truckload**, solely a scenario convention. “All matches ever created” starts at an editable hypothetical value; it is not a historical manufacturing estimate.
 
-## Using the laboratory
+### Using the laboratory
 
 Physical mode has no fixed 1,000-body limit. Every requested match uses a real Rapier body; available browser memory and simulation time determine practical capacity. The existing physical timeout still applies, and unresolved bodies are reported without being counted as settled. Counts must fit JavaScript's exact integer range (up to 9,007,199,254,740,991); this precision boundary is not a claim that such a run fits in memory.
 
@@ -72,7 +104,7 @@ The five charts show convergence, error scaling, orientation, line-relative posi
 
 The confidence challenge uses an anytime-valid, conservative alpha-spending Hoeffding rule. It does not stop just because the estimate briefly looks close to π. Its planning projection is a separate fixed-sample approximation, not a promise of the stopping time.
 
-## Exports and reproducibility
+### Exports and reproducibility
 
 **Export run** provides a SHA-256-protected JSON manifest, checkpoint CSV, SVG chart, current-board PNG, self-contained HTML report, and configuration JSON. The repeated-study panel has a separate study export. Named configurations can be stored locally, and hosted installations can encode settings in a URL. The standalone edition shares configuration JSON rather than inventing a hosted URL.
 
@@ -80,7 +112,7 @@ Counts in JSON are **decimal strings**. Keep them as strings or arbitrary-precis
 
 A manifest hash detects changes relative to the recorded hash. It is **not a digital signature** and does not authenticate the author. Reproduction requires the same source version, algorithm, configuration, and compatible runtime. Cross-browser transcendental arithmetic and cross-hardware physics determinism are not promised. Camera, rendering quality, and recorded-sample limits do not consume the experimental RNG stream.
 
-## Run the checks
+### Run the checks
 
 ```sh
 npm test
@@ -108,13 +140,13 @@ The default screenshot harness executes the actual standalone application inside
 
 After installing the 3D dependencies, run the test suite again. The two gated Rapier tests should execute rather than skip. Their presence is not evidence they have already passed. Perform the additional checks in [next steps](docs/NEXT_STEPS.md) before treating physical outcomes or visual fidelity as validated.
 
-## Delivered evidence
+### Delivered evidence
 
 The package contains **28 passing automated tests**, **2 skipped Rapier integration tests**, **24 ratio/seed checks**, independent Python checks of **19 interval/estimator cases** and **seven one-million-trial geometric experiments**, plus **47 browser checks**. Exact logs, seeds, configuration, environmental details, and results are in `validation/`.
 
 There are real browser captures for 1, 40, 163, 1,000, 1,000,000, one configurable truckload, 1,000,000,000, 10^12, hypothetical 10^24, and the supported 10^48 limit, plus study and mobile views. **No physical-drop screenshot is supplied**, because that integration was not run.
 
-## Layout
+### Layout
 
 ```text
 Buffons-Match-Lab.html     Self-contained numerical / Canvas edition
@@ -130,3 +162,25 @@ docs/                     Scientific notes, architecture, full requirement map a
 ```
 
 The most consequential remaining work is real-engine verification and empirical physical calibration, production-quality photorealism, GPU statistical computation, multi-worker execution, and the deferred research / presentation features enumerated in the requirement map. The numerical app remains usable without claiming those features exist.
+
+## License
+
+The application implementation and documentation supplied with this project are licensed under the [MIT License](LICENSE). See [third-party notices](docs/THIRD_PARTY_NOTICES.md) for attribution and dependency notices. The original specification and third-party packages retain their own terms.
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->
