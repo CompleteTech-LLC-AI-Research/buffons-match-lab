@@ -130,3 +130,7 @@ docs/                     Scientific notes, architecture, full requirement map a
 ```
 
 The most consequential remaining work is real-engine verification and empirical physical calibration, production-quality photorealism, GPU statistical computation, multi-worker execution, and the deferred research / presentation features enumerated in the requirement map. The numerical app remains usable without claiming those features exist.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The license covers the application implementation and documentation, not the original specification or third-party packages; see [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
