@@ -1,20 +1,64 @@
 {
- "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
- "fingerprint": "66ae2a8b0bad67da15870b750d6adf163651c3d70932c4872411586614114f34",
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Interactive Buffon's needle laboratory with Monte Carlo experiments, Rapier rigid-body physics, and reproducible exports.",
+   "icon_sha256": "570dda79456bbd27422c3d9fec83e2846528c67bdae50eba87805067dbab8c4c",
+   "language": "HTML",
+   "license": "NOASSERTION",
+   "override_sha256": "b0ada972bd7e8869a1f556e357c0d6cf984383f39fdfb2071f38c8aff5db61fe",
+   "owner": "CompleteTech-LLC-AI-Research",
+   "repo": "buffons-match-lab",
+   "topics": [
+    "ai-research",
+    "complete-tech",
+    "completetech",
+    "javascript",
+    "monte-carlo",
+    "physics-simulation",
+    "reproducible-research",
+    "research",
+    "statistics",
+    "visualization"
+   ],
+   "type": "research",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "dbc40c292e4637a35ee6c6672172e412ec662415255d4e0a6f001b6f9cc54fd7"
+   },
+   "docs/images/banner.png": {
+    "sha256": "69dd9ec6ca9466479ed228d9133a631ac43ab27d22d3074592b3ee59879ae724"
+   },
+   "docs/images/card.svg": {
+    "sha256": "ce4fd27c844b220dc9922ea08f9b1905e865e3523417088b17cd56f34b6c7946"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "25e1ce3442a786ea21a017b4f0b659a45b081e1b03d96f1ce149aaa85e9aad29",
  "inputs": {
-  "description": "Interactive Buffon's needle laboratory with Monte Carlo experiments, Rapier rigid-body physics, and reproducible exports",
+  "description": "Interactive Buffon's needle laboratory with Monte Carlo experiments, Rapier rigid-body physics, and reproducible exports.",
   "icon_sha256": "570dda79456bbd27422c3d9fec83e2846528c67bdae50eba87805067dbab8c4c",
   "language": "HTML",
   "license": "NOASSERTION",
-  "override_sha256": null,
+  "override_sha256": "b0ada972bd7e8869a1f556e357c0d6cf984383f39fdfb2071f38c8aff5db61fe",
   "owner": "CompleteTech-LLC-AI-Research",
   "repo": "buffons-match-lab",
   "topics": [
+   "ai-research",
    "complete-tech",
+   "completetech",
    "javascript",
    "monte-carlo",
    "physics-simulation",
    "reproducible-research",
+   "research",
    "statistics",
    "visualization"
   ],
@@ -23,51 +67,78 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 111212,
+   "bytes": 109294,
    "chips": [
     {
      "box": [
       520,
-      241.6,
-      171.3,
+      243.0,
+      150.7,
       38
      ],
      "kind": "key",
-     "source": "cli",
-     "text": "Buffon's needle"
+     "source": "override",
+     "text": "Works offline"
     },
     {
      "box": [
-      703.3,
-      241.6,
-      143.7,
+      682.7,
+      243.0,
+      117.1,
       38
      ],
      "kind": "attr",
-     "source": "cli",
-     "text": "Monte Carlo"
+     "source": "manifest",
+     "text": "Node 22+"
     },
     {
      "box": [
-      859.0,
-      241.6,
-      119.3,
+      811.8,
+      243.0,
+      91.6,
       38
      ],
      "kind": "attr",
-     "source": "cli",
-     "text": "Rapier 3D"
+     "source": "readme",
+     "text": "Offline"
     }
    ],
-   "fingerprint": "66ae2a8b0bad67da15870b750d6adf163651c3d70932c4872411586614114f34",
-   "icon_source": "cli",
+   "fingerprint": "25e1ce3442a786ea21a017b4f0b659a45b081e1b03d96f1ce149aaa85e9aad29",
+   "icon_source": "repo",
    "px": [
     2560,
     720
    ],
    "repository_id": 1382829724,
    "scale": 2,
-   "sha256": "5e659fe557f172620bc665a55d9d3bac2ce896ebad22f1a48c5eb06a27fb3dfb"
+   "sha256": "69dd9ec6ca9466479ed228d9133a631ac43ab27d22d3074592b3ee59879ae724"
+  },
+  "card.svg": {
+   "bytes": 22969,
+   "fingerprint": "25e1ce3442a786ea21a017b4f0b659a45b081e1b03d96f1ce149aaa85e9aad29",
+   "repository_id": 1382829724,
+   "sha256": "ce4fd27c844b220dc9922ea08f9b1905e865e3523417088b17cd56f34b6c7946"
+  }
+ },
+ "provenance": {
+  "fingerprint": "25e1ce3442a786ea21a017b4f0b659a45b081e1b03d96f1ce149aaa85e9aad29",
+  "first_run_at": "2026-12-28T23:18:19Z",
+  "last_changed_at": "2026-12-28T23:18:19Z",
+  "last_run_at": "2026-12-28T23:18:19Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-LLC-AI-Research/buffons-match-lab",
+   "kind": "repo"
   }
  },
  "schema": 1,
